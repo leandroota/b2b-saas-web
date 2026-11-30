@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { smoothPath } from "./chart-utils";
+import { HERO_NUMBER, smoothPath } from "./chart-utils";
 import { CountUp } from "./count-up";
 import { useChartReveal } from "./use-chart-reveal";
 
@@ -67,12 +67,12 @@ export function VelocityLineChart({ points, className }: VelocityLineChartProps)
         <div ref={ref} className={cn("flex flex-col gap-4", className)}>
             <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
                 <div>
-                    <p className="font-mono text-5xl font-bold tracking-tighter text-foreground">
+                    <p className="text-[4.5rem] sm:text-[5.5rem]">
                         {hover === null
-                            ? <CountUp value={cur.done} active={active} reduced={reduced} />
-                            : cur.done}
+                            ? <CountUp value={cur.done} active={active} reduced={reduced} className={HERO_NUMBER} />
+                            : <span className={HERO_NUMBER}>{cur.done}</span>}
                     </p>
-                    <p className="text-sm font-semibold text-foreground/80">tarefas concluídas · {cur.longLabel}</p>
+                    <p className="mt-2 text-sm font-semibold text-foreground/80">tarefas concluídas · {cur.longLabel}</p>
                 </div>
                 <p className="text-sm text-foreground/75">Média das semanas <span className="font-mono font-bold text-foreground">{avg}</span></p>
             </div>

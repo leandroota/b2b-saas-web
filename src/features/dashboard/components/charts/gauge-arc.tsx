@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { animate, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { CHART_DURATION, CHART_EASE, arcPath, polar } from "./chart-utils";
+import { CHART_DURATION, CHART_EASE, HERO_NUMBER, HERO_UNIT, arcPath, polar } from "./chart-utils";
 import { CountUp } from "./count-up";
 import { useChartReveal } from "./use-chart-reveal";
 
@@ -96,8 +96,8 @@ export function GaugeArc({ value, expected, label, className }: GaugeArcProps) {
                 <text x={CX + R} y={CY + 30} textAnchor="middle" className="fill-current text-[11px] font-semibold text-foreground/65">100</text>
             </svg>
             <div className="pointer-events-none absolute inset-x-0 bottom-3 text-center">
-                <p className="font-mono text-6xl font-bold tracking-tighter text-foreground">
-                    <CountUp value={value} active={active} reduced={reduced} suffix="%" />
+                <p className="text-[4.25rem]">
+                    <CountUp value={value} active={active} reduced={reduced} suffix="%" className={HERO_NUMBER} suffixClassName={HERO_UNIT} />
                 </p>
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-foreground/70">{label}</p>
             </div>

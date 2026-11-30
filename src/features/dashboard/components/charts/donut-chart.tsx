@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { CHART_STAGGER, arcPath } from "./chart-utils";
+import { CHART_STAGGER, HERO_NUMBER, arcPath } from "./chart-utils";
 import { CountUp } from "./count-up";
 import { useChartReveal } from "./use-chart-reveal";
 
@@ -127,11 +127,11 @@ export function DonutChart({
               })}
           </svg>
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-            <p className="font-mono text-4xl font-bold tracking-tighter text-foreground">
+            <p className="text-[3.5rem]">
               {hot ? (
-                <span>{hot.value}</span>
+                <span className={HERO_NUMBER}>{hot.value}</span>
               ) : (
-                <CountUp value={total} active={active} reduced={reduced} />
+                <CountUp value={total} active={active} reduced={reduced} className={HERO_NUMBER} />
               )}
             </p>
             <p className="mt-0.5 max-w-[90px] text-[10px] font-bold uppercase tracking-[0.12em] text-foreground/70">

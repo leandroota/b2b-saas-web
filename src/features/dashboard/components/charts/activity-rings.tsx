@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { CHART_STAGGER, pct } from "./chart-utils";
+import { CHART_STAGGER, HERO_NUMBER, HERO_UNIT, pct } from "./chart-utils";
 import { CountUp } from "./count-up";
 import { useChartReveal } from "./use-chart-reveal";
 
@@ -76,10 +76,10 @@ export function ActivityRings({ rings, centerValue, centerLabel, className }: Ac
                     })}
                 </svg>
                 <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <p className="font-mono text-5xl sm:text-6xl font-bold tracking-tighter text-foreground">
-                        <CountUp value={centerValue} active={active} reduced={reduced} suffix="%" />
+                    <p className="text-[4.5rem] sm:text-[5.5rem]">
+                        <CountUp value={centerValue} active={active} reduced={reduced} suffix="%" className={HERO_NUMBER} suffixClassName={HERO_UNIT} />
                     </p>
-                    <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground/70">{centerLabel}</p>
+                    <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-foreground/75">{centerLabel}</p>
                 </div>
             </div>
 

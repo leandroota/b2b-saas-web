@@ -54,3 +54,8 @@ export function smoothPath(pts: Pt[]): string {
 }
 
 export const pct = (ratio: number) => Math.round(ratio * 100);
+
+/** Número de destaque: gradiente sutil, dígitos tabulares, apertado. */
+export const HERO_NUMBER =
+    "inline-block py-[0.1em] font-mono font-bold leading-none tracking-[-0.06em] tabular-nums bg-gradient-to-b from-foreground to-foreground/70 bg-clip-text text-transparent";
+export const HERO_UNIT = "ml-0.5 align-top text-[0.42em] font-semibold tracking-normal";
