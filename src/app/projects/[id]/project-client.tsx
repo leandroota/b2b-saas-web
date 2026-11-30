@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState, useMemo } from "react";
 import {
     Users,
     Settings2,
@@ -28,7 +28,6 @@ import { ProjectMethodology } from "@/features/projects/lib/project-schema";
 import { Badge } from "@/components/ui/badge";
 import { KanbanBoard } from "@/features/projects/components/kanban-board";
 import { TaskListView } from "@/features/projects/components/task-list-view";
-import { Task } from "@/features/projects/lib/task-schema";
 import { WikiView } from "@/features/wiki/components/wiki-view";
 import { ProjectFiles } from "@/features/projects/components/project-files";
 import { ProjectAICockpit } from "@/features/projects/components/project-ai-cockpit";
@@ -116,67 +115,12 @@ const mockProjects: Record<string, { name: string, methodology: ProjectMethodolo
     }
 };
 
-// Mock tasks for initial state
-const MOCK_TASKS: Task[] = [
-    {
-        id: "T-01",
-        title: "Definir paleta de cores primária para Light Mode",
-        description: "",
-        status: "TODO",
-        priority: "HIGH",
-        assigneeId: "user_01",
-        projectId: "proj_01",
-        workspaceId: "wksp_01",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        labels: ["UI/UX"]
-    },
-    {
-        id: "T-02",
-        title: "Refatorar componentes de formulário para Zod 3.0",
-        description: "",
-        status: "IN_PROGRESS",
-        priority: "MEDIUM",
-        assigneeId: "user_02",
-        projectId: "proj_01",
-        workspaceId: "wksp_01",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        labels: ["Refactor"]
-    },
-    {
-        id: "T-03",
-        title: "Implementar testes de acessibilidade no Header",
-        description: "",
-        status: "REVIEW",
-        priority: "URGENT",
-        assigneeId: "user_03",
-        projectId: "proj_01",
-        workspaceId: "wksp_01",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        labels: ["QA"]
-    },
-    {
-        id: "T-04",
-        title: "Documentação inicial da arquitetura FSD",
-        description: "",
-        status: "DONE",
-        priority: "LOW",
-        assigneeId: "user_01",
-        projectId: "proj_01",
-        workspaceId: "wksp_01",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        labels: ["Docs"]
-    }
-];
-
 export default function ProjectPage() {
     const params = useParams();
     const id = params.id as string;
     const router = useRouter();
-    const { currentUser, projects } = useAppStore();
+    const { projects, boardTasks } = useAppStore();
+    const projectTasks = useMemo(() => boardTasks.filter((t) => t.projectId === id), [boardTasks, id]);
 
     // Fallback to avoid error if id not in mock
     const projectData = mockProjects[id] || mockProjects["proj_01"];
@@ -315,9 +259,9 @@ export default function ProjectPage() {
                                         </div>
                                     </div>
                                 ) : activeTab === "kanban" ? (
-                                    <KanbanBoard tasks={MOCK_TASKS} />
+                                    <KanbanBoard projectId={id} />
                                 ) : activeTab === "list" ? (
-                                    <TaskListView tasks={MOCK_TASKS} />
+                                    <TaskListView tasks={projectTasks} />
                                 ) : activeTab === "wiki" ? (
                                     <WikiView />
                                 ) : activeTab === "files" ? (
@@ -352,7 +296,7 @@ export default function ProjectPage() {
             <div className="hidden lg:flex h-full overflow-hidden border-l border-border bg-card/5">
                 {/* 3.1 Contextual Insights */}
                 <div className="w-[380px] shrink-0 relative">
-                    <ExecutionInsights />
+                    <ExecutionInsights projectId={id} />
                 </div>
             </div>
         </div>

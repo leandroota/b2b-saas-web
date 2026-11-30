@@ -1,4 +1,6 @@
 import { create } from 'zustand';
+import type { Task, TaskStatus } from '@/features/projects/lib/task-schema';
+import { SEED_BOARD_TASKS, SEED_WIP_LIMITS, getProgress } from '@/features/projects/lib/kanban';
 import { Community, CommunityPost } from '@/features/communities/lib/community-schema';
 
 export type UserRole = 'ADMIN' | 'MEMBER';
@@ -124,6 +126,26 @@ interface AppState {
 
     // Task Actions
     startTask: (taskId: string) => void;
+
+    // Kanban (tarefas do quadro de cada projeto; ordem do array = ordem nas colunas)
+    boardTasks: Task[];
+    wipLimits: Record<string, Partial<Record<TaskStatus, number>>>;
+    moveBoardTask: (taskId: string, toStatus: TaskStatus, beforeId?: string | null) => void;
+    addBoardTask: (input: NewBoardTask) => string;
+    updateBoardTask: (taskId: string, patch: Partial<Omit<Task, 'id' | 'projectId'>>) => void;
+    deleteBoardTask: (taskId: string) => void;
+    setWipLimit: (projectId: string, status: TaskStatus, limit: number | null) => void;
+}
+
+export type NewBoardTask = Pick<Task, 'title' | 'projectId' | 'status' | 'priority'> &
+    Partial<Pick<Task, 'description' | 'assigneeId' | 'labels'>>;
+
+/** Mantém o completionRate do projeto em sincronia com as tarefas do quadro. */
+function syncProgress(projects: AppState['projects'], tasks: Task[], projectId: string) {
+    const mine = tasks.filter((t) => t.projectId === projectId);
+    if (mine.length === 0) return projects;
+    const { percent } = getProgress(mine);
+    return projects.map((p) => (p.id === projectId ? { ...p, completionRate: percent } : p));
 }
 
 export const useAppStore = create<AppState>((set) => ({
@@ -252,6 +274,58 @@ export const useAppStore = create<AppState>((set) => ({
                 },
             ],
         };
+    }),
+
+    boardTasks: SEED_BOARD_TASKS,
+    wipLimits: SEED_WIP_LIMITS,
+
+    moveBoardTask: (taskId, toStatus, beforeId = null) => set((state) => {
+        const task = state.boardTasks.find((t) => t.id === taskId);
+        if (!task) return state;
+        const moved: Task = { ...task, status: toStatus, updatedAt: new Date().toISOString() };
+        const rest = state.boardTasks.filter((t) => t.id !== taskId);
+        let index = beforeId ? rest.findIndex((t) => t.id === beforeId) : -1;
+        if (index === -1) {
+            // fim da coluna de destino (logo após a última tarefa dela), ou fim da lista
+            let last = -1;
+            rest.forEach((t, i) => { if (t.projectId === task.projectId && t.status === toStatus) last = i; });
+            index = last === -1 ? rest.length : last + 1;
+        }
+        const boardTasks = [...rest.slice(0, index), moved, ...rest.slice(index)];
+        return { boardTasks, projects: syncProgress(state.projects, boardTasks, task.projectId) };
+    }),
+    addBoardTask: (input) => {
+        let id = '';
+        set((state) => {
+            const max = state.boardTasks.reduce((m, t) => Math.max(m, parseInt(t.id.replace(/\D/g, ''), 10) || 0), 0);
+            id = `T-${String(max + 1).padStart(2, '0')}`;
+            const now = new Date().toISOString();
+            const task: Task = {
+                description: '', labels: [], ...input,
+                id, workspaceId: state.workspaceId ?? 'wksp_01', createdAt: now, updatedAt: now, checklist: [],
+            };
+            const boardTasks = [...state.boardTasks, task];
+            return { boardTasks, projects: syncProgress(state.projects, boardTasks, input.projectId) };
+        });
+        return id;
+    },
+    updateBoardTask: (taskId, patch) => set((state) => {
+        const task = state.boardTasks.find((t) => t.id === taskId);
+        if (!task) return state;
+        const boardTasks = state.boardTasks.map((t) =>
+            t.id === taskId ? { ...t, ...patch, updatedAt: new Date().toISOString() } : t);
+        return { boardTasks, projects: syncProgress(state.projects, boardTasks, task.projectId) };
+    }),
+    deleteBoardTask: (taskId) => set((state) => {
+        const task = state.boardTasks.find((t) => t.id === taskId);
+        if (!task) return state;
+        const boardTasks = state.boardTasks.filter((t) => t.id !== taskId);
+        return { boardTasks, projects: syncProgress(state.projects, boardTasks, task.projectId) };
+    }),
+    setWipLimit: (projectId, status, limit) => set((state) => {
+        const current = { ...(state.wipLimits[projectId] ?? {}) };
+        if (limit === null || limit < 1) delete current[status]; else current[status] = Math.floor(limit);
+        return { wipLimits: { ...state.wipLimits, [projectId]: current } };
     }),
 
     // Initial Mock Data

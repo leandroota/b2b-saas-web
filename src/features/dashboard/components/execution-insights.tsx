@@ -15,11 +15,14 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
+import { getProgress } from "@/features/projects/lib/kanban";
 import { useAppStore } from "@/store/use-app-store";
 import { Hash, MessageSquare } from "lucide-react";
 
-export function ExecutionInsights() {
-    const { openConversation, openMessaging } = useAppStore();
+export function ExecutionInsights({ projectId }: { projectId?: string }) {
+    const { openConversation, openMessaging, boardTasks } = useAppStore();
+    const board = projectId ? boardTasks.filter((t) => t.projectId === projectId) : [];
+    const progress = getProgress(board);
 
     const TEAM_MEMBERS = [
         { id: "user_1", name: "Felipe Designer", avatar: "https://i.pravatar.cc/100?u=user1", role: "UI Designer", context: "Flyproj Dashboard", status: "online" as const },
@@ -88,17 +91,17 @@ export function ExecutionInsights() {
                     <div className="p-6 rounded-[2rem] bg-background border border-border shadow-2xl shadow-primary/5 space-y-6">
                         <div className="space-y-2 text-center">
                             <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Progresso Total</p>
-                            <h4 className="text-4xl font-black font-mono tracking-tighter">74<span className="text-primary text-xl">%</span></h4>
-                            <Progress value={74} className="h-1.5" />
+                            <h4 className="text-4xl font-black font-mono tracking-tighter" aria-live="polite">{progress.percent}<span className="text-primary text-xl">%</span></h4>
+                            <Progress value={progress.percent} className="h-1.5" />
                         </div>
 
                         <div className="grid grid-cols-2 gap-4">
                             <div className="p-3 rounded-2xl bg-muted/30 text-center space-y-1">
-                                <p className="text-2xl font-black font-mono">14</p>
+                                <p className="text-2xl font-black font-mono">{progress.open}</p>
                                 <p className="text-[8px] font-black uppercase tracking-widest text-muted-foreground">Abertos</p>
                             </div>
                             <div className="p-3 rounded-2xl bg-muted/30 text-center space-y-1">
-                                <p className="text-2xl font-black font-mono">128</p>
+                                <p className="text-2xl font-black font-mono">{progress.done}</p>
                                 <p className="text-[8px] font-black uppercase tracking-widest text-muted-foreground">Fechados</p>
                             </div>
                         </div>

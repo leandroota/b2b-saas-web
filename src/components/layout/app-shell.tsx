@@ -9,6 +9,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { MessageSquare, MessagesSquare } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { FocusModeOverlay } from "@/features/focus/components/focus-mode-overlay";
 
 // Last unread preview — mirrors the first unread in MOCK_DM_CONVS
 const LAST_UNREAD = {
@@ -128,6 +129,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </main>
             </div>
             {floatingChat}
+            <FocusModeOverlay />
         </div>
     );
 }
