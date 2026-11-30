@@ -1,5 +1,6 @@
 "use client";
 
+import { useParams } from "next/navigation";
 import {
     Sheet,
     SheetContent,
@@ -8,26 +9,34 @@ import {
     SheetTitle,
 } from "@/components/ui/sheet";
 import { CreateTaskForm } from "./create-task-form";
+import type { TaskStatus } from "../lib/task-schema";
 
 interface CreateTaskSheetProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
-    defaultStatus?: string;
+    projectId?: string;
+    defaultStatus?: TaskStatus;
+    onCreated?: (taskId: string, status: TaskStatus) => void;
 }
 
-export function CreateTaskSheet({ open, onOpenChange, defaultStatus }: CreateTaskSheetProps) {
+export function CreateTaskSheet({ open, onOpenChange, projectId, defaultStatus, onCreated }: CreateTaskSheetProps) {
+    const params = useParams();
+    const pid = projectId ?? (params.id as string);
+
     return (
         <Sheet open={open} onOpenChange={onOpenChange}>
-            <SheetContent className="sm:max-w-md border-l border-border bg-card shadow-2xl">
-                <SheetHeader className="mb-6">
-                    <SheetTitle className="font-mono text-xl">Nova Tarefa</SheetTitle>
-                    <SheetDescription>
-                        Descreva o trabalho a ser feito e defina prioridades.
-                    </SheetDescription>
+            <SheetContent className="w-full overflow-y-auto border-l border-border bg-card shadow-2xl sm:max-w-md">
+                <SheetHeader>
+                    <SheetTitle className="font-mono text-xl">Nova tarefa</SheetTitle>
+                    <SheetDescription>Descreva o trabalho e escolha a coluna, a prioridade e quem cuida.</SheetDescription>
                 </SheetHeader>
                 <CreateTaskForm
-                    onSuccess={() => onOpenChange(false)}
+                    projectId={pid}
                     defaultStatus={defaultStatus}
+                    onCreated={(id, status) => {
+                        onOpenChange(false);
+                        onCreated?.(id, status);
+                    }}
                 />
             </SheetContent>
         </Sheet>

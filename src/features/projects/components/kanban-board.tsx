@@ -1,486 +1,320 @@
 "use client";
 
-import { useState } from "react";
-import { Plus, MoreHorizontal, GripVertical, Paperclip, MessageCircle, Clock, PlayCircle, MessageSquare, ChevronDown } from "lucide-react";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+    DndContext,
+    DragOverlay,
+    KeyboardSensor,
+    MouseSensor,
+    TouchSensor,
+    closestCorners,
+    useSensor,
+    useSensors,
+    type Announcements,
+    type DragEndEvent,
+    type DragOverEvent,
+    type DragStartEvent,
+    type ScreenReaderInstructions,
+} from "@dnd-kit/core";
+import { arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
+import { AlertTriangle, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
-import { Task, TaskStatus } from "../lib/task-schema";
-import { CreateTaskSheet } from "./create-task-sheet";
-import { useAppStore } from "@/store/use-app-store";
-import { useEffect } from "react";
+import { cn } from "@/lib/utils";
 import { KanbanSkeleton } from "@/components/layout/skeletons";
-import {
-    Dialog,
-    DialogContent,
-    DialogHeader,
-    DialogTitle,
-    DialogDescription,
-} from "@/components/ui/dialog";
-import {
-    Select,
-    SelectTrigger,
-    SelectValue,
-    SelectContent,
-    SelectItem,
-} from "@/components/ui/select";
+import { useAppStore } from "@/store/use-app-store";
+import { COLUMNS, PEOPLE, PRIORITIES, avatarUrl, columnLabel } from "../lib/kanban";
+import type { Task, TaskPriority, TaskStatus } from "../lib/task-schema";
+import { TaskCardView } from "./kanban-card";
+import { KanbanColumn } from "./kanban-column";
+import { CreateTaskSheet } from "./create-task-sheet";
+import { TaskDetailSheet } from "./task-detail-sheet";
 
-const COLUMNS: { id: TaskStatus; label: string }[] = [
-    { id: "BACKLOG", label: "Backlog" },
-    { id: "TODO", label: "A Fazer" },
-    { id: "IN_PROGRESS", label: "Em Progresso" },
-    { id: "REVIEW", label: "Revisão" },
-    { id: "DONE", label: "Concluído" },
-];
+type Items = Record<TaskStatus, string[]>;
 
-interface KanbanBoardProps {
-    tasks: Task[];
-}
+const instructions: ScreenReaderInstructions = {
+    draggable:
+        "Para mover a tarefa, pressione espaço. Use as setas para escolher a coluna e a posição, espaço para soltar e Esc para cancelar. Enter abre os detalhes.",
+};
 
-export function KanbanBoard({ tasks }: KanbanBoardProps) {
-    const [isLoading, setIsLoading] = useState(true);
-    // Basic state to hold tasks, in a real app this would use a more robust state manager or optimistic UI
-    const [boardTasks, setBoardTasks] = useState(tasks);
-    const [selectedTask, setSelectedTask] = useState<Task | null>(null);
-    const [detailsOpen, setDetailsOpen] = useState(false);
-    const [isEditing, setIsEditing] = useState(false);
-    const [editedId, setEditedId] = useState("");
-    const [editedTitle, setEditedTitle] = useState("");
-    const [editedDescription, setEditedDescription] = useState("");
-    const [editedPriority, setEditedPriority] = useState<"LOW" | "MEDIUM" | "HIGH" | "URGENT">("MEDIUM");
-    const [editedSubtitle, setEditedSubtitle] = useState("");
-    const [commentInput, setCommentInput] = useState("");
-    const [comments, setComments] = useState<Record<string, string[]>>({});
+export function KanbanBoard({ projectId }: { projectId: string }) {
+    const [ready, setReady] = useState(false);
+    const boardTasks = useAppStore((s) => s.boardTasks);
+    const wipLimits = useAppStore((s) => s.wipLimits[projectId]);
+    const moveBoardTask = useAppStore((s) => s.moveBoardTask);
+    const setWipLimit = useAppStore((s) => s.setWipLimit);
+    const setProjectContext = useAppStore((s) => s.setProjectContext);
+
+    const [people, setPeople] = useState<string[]>([]);
+    const [priorities, setPriorities] = useState<TaskPriority[]>([]);
+    const [openId, setOpenId] = useState<string | null>(null);
+    const [createOpen, setCreateOpen] = useState(false);
+    const [createStatus, setCreateStatus] = useState<TaskStatus>("TODO");
+    const [activeId, setActiveId] = useState<string | null>(null);
+    const [override, setOverride] = useState<Items | null>(null);
+    const [message, setMessage] = useState("");
+    const [wipAlert, setWipAlert] = useState<string | null>(null);
+    const ignoreClickUntil = useRef(0);
 
     useEffect(() => {
-        const timer = setTimeout(() => setIsLoading(false), 800);
-        return () => clearTimeout(timer);
+        const t = setTimeout(() => setReady(true), 400);
+        return () => clearTimeout(t);
     }, []);
 
-    // UI State for task creation
-    const [createTaskOpen, setCreateTaskOpen] = useState(false);
-    const [defaultStatus, setDefaultStatus] = useState<TaskStatus>("TODO");
-    const { setProjectContext, openMessaging } = useAppStore();
+    const projectTasks = useMemo(() => boardTasks.filter((t) => t.projectId === projectId), [boardTasks, projectId]);
+    const tasksById = useMemo(() => new Map(projectTasks.map((t) => [t.id, t])), [projectTasks]);
+    const filtered = people.length > 0 || priorities.length > 0;
 
-    // Broadcast project context for AI
+    const baseItems = useMemo<Items>(() => {
+        const items = Object.fromEntries(COLUMNS.map((c) => [c.id, [] as string[]])) as Items;
+        for (const t of projectTasks) {
+            if (people.length && !people.includes(t.assigneeId ?? "")) continue;
+            if (priorities.length && !priorities.includes(t.priority)) continue;
+            items[t.status].push(t.id);
+        }
+        return items;
+    }, [projectTasks, people, priorities]);
+    const items = override ?? baseItems;
+
+    const totals = useMemo(() => {
+        const c = Object.fromEntries(COLUMNS.map((col) => [col.id, 0])) as Record<TaskStatus, number>;
+        projectTasks.forEach((t) => c[t.status]++);
+        return c;
+    }, [projectTasks]);
+
+    // Contexto para a IA
     useEffect(() => {
         setProjectContext({
-            id: "active-proj", // Simplificação por enquanto
-            name: "Projeto Atual",
-            taskCount: boardTasks.length,
-            inProgressCount: boardTasks.filter(t => t.status === "IN_PROGRESS").length,
-            blockedCount: boardTasks.filter(t => t.priority === "URGENT").length, // Usando URGENt como proxy de bloqueio
+            id: projectId,
+            name: "Projeto atual",
+            taskCount: projectTasks.length,
+            inProgressCount: totals.IN_PROGRESS,
+            blockedCount: projectTasks.filter((t) => t.priority === "URGENT" && t.status !== "DONE").length,
         });
-    }, [boardTasks, setProjectContext]);
+    }, [projectId, projectTasks, totals, setProjectContext]);
 
-    if (isLoading) return <KanbanSkeleton />;
-
-    const handleCreateTask = (status: TaskStatus) => {
-        setDefaultStatus(status);
-        setCreateTaskOpen(true);
-    };
-
-    const getPriorityColor = (priority: string) => {
-        switch (priority) {
-            case "URGENT": return "bg-destructive/10 text-destructive border-destructive/20";
-            case "HIGH": return "bg-orange-500/10 text-orange-500 border-orange-500/20";
-            case "MEDIUM": return "bg-primary/10 text-primary border-primary/20";
-            default: return "bg-muted text-muted-foreground border-muted-foreground/20";
+    // Aviso de WIP: dispara quando uma coluna passa a ter mais tarefas do que o limite
+    const prevTotals = useRef<Record<TaskStatus, number> | null>(null);
+    useEffect(() => {
+        const prev = prevTotals.current;
+        prevTotals.current = totals;
+        if (!prev || !wipLimits) return;
+        for (const col of COLUMNS) {
+            const limit = wipLimits[col.id];
+            if (limit !== undefined && totals[col.id] > limit && totals[col.id] > prev[col.id]) {
+                const text = `${col.label} passou do limite: ${totals[col.id]} tarefas para um limite de ${limit}.`;
+                setWipAlert(text);
+                setMessage(text);
+                const t = setTimeout(() => setWipAlert(null), 8000);
+                return () => clearTimeout(t);
+            }
         }
+    }, [totals, wipLimits]);
+
+    const sensors = useSensors(
+        useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
+        useSensor(TouchSensor, { activationConstraint: { delay: 250, tolerance: 8 } }),
+        useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates, keyboardCodes: { start: ["Space"], cancel: ["Escape"], end: ["Space"] } }),
+    );
+
+    const findContainer = (list: Items, id: string): TaskStatus | undefined =>
+        (COLUMNS.find((c) => c.id === id)?.id) ?? COLUMNS.find((c) => list[c.id].includes(id))?.id;
+    const title = (id: string | number) => tasksById.get(String(id))?.title ?? String(id);
+
+    const announcements: Announcements = {
+        onDragStart: ({ active }) => `Tarefa ${title(active.id)} levantada.`,
+        onDragOver: ({ active, over }) => {
+            if (!over) return `Tarefa ${title(active.id)} fora de qualquer coluna.`;
+            const col = findContainer(items, String(over.id));
+            if (!col) return undefined;
+            const pos = Math.max(items[col].indexOf(String(active.id)), 0) + 1;
+            return `Tarefa ${title(active.id)} sobre a coluna ${columnLabel(col)}, posição ${pos}.`;
+        },
+        onDragEnd: ({ active, over }) => {
+            const col = over && findContainer(items, String(over.id));
+            if (!col) return `Tarefa ${title(active.id)} solta no lugar original.`;
+            return `Tarefa ${title(active.id)} solta na coluna ${columnLabel(col)}.`;
+        },
+        onDragCancel: ({ active }) => `Movimento cancelado. Tarefa ${title(active.id)} voltou ao lugar original.`,
     };
-    const getPriorityLabel = (priority: string) => {
-        switch (priority) {
-            case "URGENT": return "Urgente";
-            case "HIGH": return "Alta";
-            case "MEDIUM": return "Média";
-            case "LOW": return "Baixa";
-            default: return priority;
+
+    const handleDragStart = ({ active }: DragStartEvent) => {
+        setActiveId(String(active.id));
+        setOverride(baseItems);
+    };
+
+    const handleDragOver = ({ active, over }: DragOverEvent) => {
+        if (!over) return;
+        setOverride((prev) => {
+            const cur = prev ?? baseItems;
+            const from = findContainer(cur, String(active.id));
+            const to = findContainer(cur, String(over.id));
+            if (!from || !to || from === to) return cur;
+            const overItems = cur[to];
+            let index = overItems.length;
+            if (!COLUMNS.some((c) => c.id === over.id)) {
+                const overIndex = overItems.indexOf(String(over.id));
+                const translated = active.rect.current.translated;
+                const below = translated && translated.top > over.rect.top + over.rect.height / 2;
+                index = overIndex + (below ? 1 : 0);
+            }
+            return {
+                ...cur,
+                [from]: cur[from].filter((i) => i !== active.id),
+                [to]: [...overItems.slice(0, index), String(active.id), ...overItems.slice(index)],
+            };
+        });
+    };
+
+    const handleDragEnd = ({ active, over }: DragEndEvent) => {
+        const id = String(active.id);
+        let final = override ?? baseItems;
+        if (over) {
+            const from = findContainer(final, id);
+            const to = findContainer(final, String(over.id));
+            if (from && from === to) {
+                const a = final[from].indexOf(id);
+                const o = final[to].indexOf(String(over.id));
+                if (o >= 0 && a !== o) final = { ...final, [from]: arrayMove(final[from], a, o) };
+            }
         }
-    };
-
-    const handleOpenDetails = (task: Task) => {
-        setSelectedTask(task);
-        setIsEditing(false);
-        setEditedId(task.id);
-        setEditedTitle(task.title);
-        setEditedDescription(task.description || "");
-        setEditedPriority(task.priority as any);
-        setEditedSubtitle(task.labels[0] || "");
-        setDetailsOpen(true);
-    };
-
-    const handleStartTask = (taskId: string) => {
-        setBoardTasks(prev =>
-            prev.map(t =>
-                t.id === taskId
-                    ? { ...t, status: "IN_PROGRESS" as TaskStatus, updatedAt: new Date().toISOString() }
-                    : t
-            )
-        );
-        setSelectedTask(prev => (prev && prev.id === taskId ? { ...prev, status: "IN_PROGRESS" as TaskStatus } : prev));
-    };
-
-    const handleFinishTask = (taskId: string) => {
-        setBoardTasks(prev =>
-            prev.map(t =>
-                t.id === taskId
-                    ? { ...t, status: "DONE" as TaskStatus, updatedAt: new Date().toISOString() }
-                    : t
-            )
-        );
-        setSelectedTask(prev => (prev && prev.id === taskId ? { ...prev, status: "DONE" as TaskStatus } : prev));
-    };
-
-    const handleSaveEdits = () => {
-        if (!selectedTask) return;
-        const oldId = selectedTask.id;
-        const updated = {
-            ...selectedTask,
-            id: editedId || selectedTask.id,
-            title: editedTitle || selectedTask.title,
-            description: editedDescription,
-            priority: editedPriority,
-            labels: editedSubtitle ? [editedSubtitle, ...selectedTask.labels.slice(1)] : selectedTask.labels,
-            updatedAt: new Date().toISOString(),
-        };
-        setBoardTasks(prev => prev.map(t => (t.id === selectedTask.id ? updated : t)));
-        setSelectedTask(updated);
-        // Move comentários para o novo ID, se ele mudou
-        if (oldId !== updated.id) {
-            setComments(prev => {
-                const current = prev[oldId] || [];
-                const { [oldId]: _removed, ...rest } = prev;
-                return { ...rest, [updated.id]: current };
-            });
+        const col = findContainer(final, id);
+        if (col) {
+            const idx = final[col].indexOf(id);
+            moveBoardTask(id, col, final[col][idx + 1] ?? null);
+            setMessage(`Tarefa ${title(id)} agora está em ${columnLabel(col)}, posição ${idx + 1} de ${final[col].length}.`);
         }
-        setIsEditing(false);
+        ignoreClickUntil.current = Date.now() + 200;
+        setActiveId(null);
+        setOverride(null);
     };
 
-    const handleAddComment = () => {
-        if (!selectedTask || !commentInput.trim()) return;
-        setComments(prev => ({
-            ...prev,
-            [selectedTask.id]: [...(prev[selectedTask.id] || []), commentInput.trim()],
-        }));
-        setCommentInput("");
+    const handleDragCancel = () => {
+        ignoreClickUntil.current = Date.now() + 200;
+        setActiveId(null);
+        setOverride(null);
     };
 
-    const handleOpenChat = () => {
-        if (!selectedTask) return;
-        openMessaging();
-        // Em uma futura integração, poderíamos abrir uma conversa específica já com esse card vinculado.
+    const openCreate = (status: TaskStatus) => {
+        setCreateStatus(status);
+        setCreateOpen(true);
     };
+
+    const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
+    const visibleCount = Object.values(baseItems).reduce((n, l) => n + l.length, 0);
+    const activeTask: Task | undefined = activeId ? tasksById.get(activeId) : undefined;
+    const highlighted = activeId && override ? findContainer(override, activeId) : undefined;
+
+    if (!ready) return <KanbanSkeleton />;
+
+    const chip = "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary";
 
     return (
-        <div className="h-full flex flex-col overflow-hidden">
-            <ScrollArea className="w-full h-full whitespace-nowrap bg-background/50">
-                <div className="flex gap-6 p-8 h-full min-h-[calc(100vh-14rem)]">
-                    {COLUMNS.map((column) => (
-                        <div key={column.id} className="w-[300px] flex flex-col gap-4">
-                            <div className="flex items-center justify-between px-2 shrink-0">
-                                <div className="flex items-center gap-2">
-                                    <h3 className="text-sm font-mono font-bold tracking-tight uppercase text-foreground/70">
-                                        {column.label}
-                                    </h3>
-                                    <Badge variant="secondary" className="px-1.5 py-0 text-[10px] bg-muted/50 text-muted-foreground shrink-0 rounded-full h-4 min-w-4 flex items-center justify-center">
-                                        {boardTasks.filter(t => t.status === column.id).length}
-                                    </Badge>
-                                </div>
-                                <Button
-                                    variant="ghost"
-                                    size="icon-sm"
-                                    className="size-8 text-muted-foreground hover:text-foreground"
-                                    onClick={() => handleCreateTask(column.id)}
-                                >
-                                    <Plus className="size-4" />
-                                </Button>
-                            </div>
+        <div className="flex h-full flex-col overflow-hidden">
+            <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2 px-4 pb-3 sm:px-8" role="group" aria-label="Filtros do quadro">
+                <div className="flex items-center gap-1.5" role="group" aria-label="Filtrar por pessoa">
+                    <span className="mr-1 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Pessoa</span>
+                    {PEOPLE.map((p) => {
+                        const on = people.includes(p.id);
+                        return (
+                            <button
+                                key={p.id}
+                                type="button"
+                                aria-pressed={on}
+                                aria-label={p.name}
+                                title={p.name}
+                                onClick={() => setPeople(toggle(people, p.id))}
+                                className={cn("rounded-full outline-none ring-offset-2 ring-offset-background transition focus-visible:ring-2 focus-visible:ring-primary", on ? "ring-2 ring-primary" : "opacity-70 hover:opacity-100")}
+                            >
+                                <Avatar className="size-8">
+                                    <AvatarImage src={avatarUrl(p.id)} alt="" />
+                                    <AvatarFallback className="text-[10px]">{p.name.slice(0, 1)}</AvatarFallback>
+                                </Avatar>
+                            </button>
+                        );
+                    })}
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por prioridade">
+                    <span className="mr-1 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Prioridade</span>
+                    {PRIORITIES.map((p) => {
+                        const on = priorities.includes(p.id);
+                        return (
+                            <button
+                                key={p.id}
+                                type="button"
+                                aria-pressed={on}
+                                onClick={() => setPriorities(toggle(priorities, p.id))}
+                                className={cn(chip, on ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground/80 hover:bg-muted")}
+                            >
+                                {p.label}
+                            </button>
+                        );
+                    })}
+                </div>
+                {filtered && (
+                    <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs" onClick={() => { setPeople([]); setPriorities([]); }}>
+                        <X className="size-3" /> Limpar filtros
+                    </Button>
+                )}
+                <span className="font-mono text-[11px] text-muted-foreground" aria-live="polite">
+                    {filtered ? `${visibleCount} de ${projectTasks.length} tarefas` : `${projectTasks.length} tarefas`}
+                </span>
+                <Button size="sm" className="ml-auto h-8 gap-1.5 text-xs font-bold" onClick={() => openCreate("TODO")}>
+                    <Plus className="size-3.5" /> Nova tarefa
+                </Button>
+            </div>
 
-                            <div className="flex-1 flex flex-col gap-3 min-h-[100px]">
-                                {boardTasks
-                                    .filter((task) => task.status === column.id)
-                                    .map((task) => (
-                                        <Card
-                                            key={task.id}
-                                            className="group cursor-pointer hover:ring-1 hover:ring-primary/20 transition-all shadow-sm border-border bg-card overflow-hidden"
-                                            onClick={() => handleOpenDetails(task)}
-                                        >
-                                            <CardContent className="p-4 space-y-3">
-                                                <div className="flex items-start justify-between gap-2">
-                                                    <div className="space-y-1">
-                                                        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-muted-foreground/70">
-                                                            {task.id}
-                                                        </span>
-                                                        <h4 className="text-sm font-medium leading-tight text-foreground line-clamp-2 whitespace-normal">
-                                                            {task.title}
-                                                        </h4>
-                                                    </div>
-                                                    <Button
-                                                        variant="ghost"
-                                                        size="icon-xs"
-                                                        className="size-6 opacity-0 group-hover:opacity-100 transition-opacity"
-                                                        onClick={(e) => {
-                                                            e.stopPropagation();
-                                                            handleOpenDetails(task);
-                                                        }}
-                                                    >
-                                                        <MoreHorizontal className="size-3 text-muted-foreground" />
-                                                    </Button>
-                                                </div>
+            {wipAlert && (
+                <div role="alert" className="mx-4 mb-3 flex shrink-0 items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-900 dark:text-amber-200 sm:mx-8">
+                    <AlertTriangle className="size-4 shrink-0" aria-hidden />
+                    <span className="flex-1">{wipAlert}</span>
+                    <Button variant="ghost" size="icon-xs" aria-label="Fechar aviso" onClick={() => setWipAlert(null)}><X className="size-3" /></Button>
+                </div>
+            )}
 
-                                                <div className="flex items-center justify-between gap-3 pt-1">
-                                                    <div className="flex items-center gap-2">
-                                                        <Badge variant="outline" className={`text-[10px] px-1.5 py-0 uppercase tracking-wider font-mono ${getPriorityColor(task.priority)}`}>
-                                                            {getPriorityLabel(task.priority)}
-                                                        </Badge>
-                                                        {task.labels.length > 0 && (
-                                                            <span className="text-[10px] text-muted-foreground font-mono italic">
-                                                                #{task.labels[0]}
-                                                            </span>
-                                                        )}
-                                                    </div>
-
-                                                    <Avatar className="size-6 border border-background shadow-sm">
-                                                        <AvatarImage src={`https://avatar.vercel.sh/${task.assigneeId || 'guest'}`} />
-                                                        <AvatarFallback className="text-[8px]">U</AvatarFallback>
-                                                    </Avatar>
-                                                </div>
-                                            </CardContent>
-                                        </Card>
-                                    ))}
-
-                                <Button
-                                    variant="ghost"
-                                    size="sm"
-                                    className="w-full justify-start text-muted-foreground hover:text-foreground text-xs gap-2 h-9 border-dashed border border-transparent hover:border-border mt-1"
-                                    onClick={() => handleCreateTask(column.id)}
-                                >
-                                    <Plus className="size-3" />
-                                    Adicionar Tarefa
-                                </Button>
-                            </div>
-                        </div>
+            <DndContext
+                sensors={sensors}
+                collisionDetection={closestCorners}
+                accessibility={{ announcements, screenReaderInstructions: instructions }}
+                onDragStart={handleDragStart}
+                onDragOver={handleDragOver}
+                onDragEnd={handleDragEnd}
+                onDragCancel={handleDragCancel}
+            >
+                <div className="flex min-h-0 flex-1 snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden px-4 pb-6 sm:snap-none sm:px-8">
+                    {COLUMNS.map((col) => (
+                        <KanbanColumn
+                            key={col.id}
+                            id={col.id}
+                            label={col.label}
+                            taskIds={items[col.id]}
+                            tasksById={tasksById}
+                            total={totals[col.id]}
+                            limit={wipLimits?.[col.id]}
+                            filtered={filtered}
+                            highlighted={highlighted === col.id}
+                            onAdd={openCreate}
+                            onOpen={setOpenId}
+                            onSetLimit={(s, l) => setWipLimit(projectId, s, l)}
+                            shouldIgnoreClick={() => Date.now() < ignoreClickUntil.current}
+                        />
                     ))}
                 </div>
-                <ScrollBar orientation="horizontal" />
-            </ScrollArea>
+                <DragOverlay dropAnimation={{ duration: 180 }}>
+                    {activeTask ? <TaskCardView task={activeTask} overlay /> : null}
+                </DragOverlay>
+            </DndContext>
+
+            <div role="status" aria-live="polite" className="sr-only">{message}</div>
 
             <CreateTaskSheet
-                open={createTaskOpen}
-                onOpenChange={setCreateTaskOpen}
-                defaultStatus={defaultStatus}
+                open={createOpen}
+                onOpenChange={setCreateOpen}
+                projectId={projectId}
+                defaultStatus={createStatus}
+                onCreated={(id, status) => setMessage(`Tarefa ${id} criada em ${columnLabel(status)}.`)}
             />
-
-            <Dialog open={detailsOpen} onOpenChange={setDetailsOpen}>
-                <DialogContent className="sm:max-w-[720px] bg-card border-border p-0 overflow-hidden">
-                    {selectedTask && (
-                        <>
-                            <DialogHeader className="px-8 pt-6 pb-4 border-b border-border/50 bg-card/60">
-                                <div className="flex items-center justify-between gap-4">
-                                    <div className="space-y-1">
-                                        <DialogTitle className="flex items-center gap-2 text-base">
-                                            {isEditing ? (
-                                                <input
-                                                    className="w-20 px-2 py-0.5 rounded-md bg-muted text-[10px] font-mono font-black uppercase tracking-[0.2em] text-muted-foreground border border-border focus:outline-none focus:border-primary"
-                                                    value={editedId}
-                                                    onChange={(e) => setEditedId(e.target.value)}
-                                                />
-                                            ) : (
-                                                <span
-                                                    className="px-2 py-0.5 rounded-md bg-muted text-[10px] font-mono font-black uppercase tracking-[0.2em] text-muted-foreground cursor-text"
-                                                    onClick={() => setIsEditing(true)}
-                                                >
-                                                    {selectedTask.id}
-                                                </span>
-                                            )}
-                                            {isEditing ? (
-                                                <input
-                                                    className="bg-transparent border-b border-border text-sm font-semibold leading-tight focus:outline-none focus:border-primary px-1 flex-1"
-                                                    value={editedTitle}
-                                                    onChange={(e) => setEditedTitle(e.target.value)}
-                                                />
-                                            ) : (
-                                                <span
-                                                    className="text-sm font-semibold leading-tight cursor-text"
-                                                    onClick={() => setIsEditing(true)}
-                                                >
-                                                    {selectedTask.title}
-                                                </span>
-                                            )}
-                                        </DialogTitle>
-                                        <DialogDescription className="flex flex-col gap-1 text-[11px] font-mono uppercase tracking-widest text-muted-foreground">
-                                            {isEditing ? (
-                                                <input
-                                                    className="bg-transparent border-b border-border text-[10px] font-mono tracking-widest focus:outline-none focus:border-primary px-1"
-                                                    placeholder="Subtítulo / etiqueta principal"
-                                                    value={editedSubtitle}
-                                                    onChange={(e) => setEditedSubtitle(e.target.value)}
-                                                />
-                                            ) : (
-                                                <span
-                                                    className="cursor-text"
-                                                    onClick={() => setIsEditing(true)}
-                                                >
-                                                    {editedSubtitle || "Detalhes da tarefa e contexto do projeto."}
-                                                </span>
-                                            )}
-                                        </DialogDescription>
-                                    </div>
-                                    <Select
-                                        value={editedPriority}
-                                        onValueChange={(val) => setEditedPriority(val as any)}
-                                    >
-                                        <SelectTrigger className="h-8 w-36 bg-background/60 border-border px-0">
-                                            <div className={`flex items-center gap-1.5 w-full justify-between px-2 text-[10px] font-mono uppercase tracking-widest ${getPriorityColor(editedPriority)}`}>
-                                                <span>{getPriorityLabel(editedPriority)}</span>
-                                                <ChevronDown className="size-3" />
-                                            </div>
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            <SelectItem value="LOW">Baixa</SelectItem>
-                                            <SelectItem value="MEDIUM">Média</SelectItem>
-                                            <SelectItem value="HIGH">Alta</SelectItem>
-                                            <SelectItem value="URGENT">Urgente</SelectItem>
-                                        </SelectContent>
-                                    </Select>
-                                </div>
-                            </DialogHeader>
-
-                            <div className="space-y-6 p-8 pt-6 h-full flex flex-col">
-                                <div className="space-y-3">
-                                    <h3 className="text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-muted-foreground">
-                                        Descrição
-                                    </h3>
-                                    {isEditing ? (
-                                        <textarea
-                                            className="w-full min-h-[200px] text-sm leading-relaxed text-foreground bg-background/40 border border-border rounded-xl px-3 py-2 resize-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
-                                            value={editedDescription}
-                                            onChange={(e) => setEditedDescription(e.target.value)}
-                                        />
-                                    ) : (
-                                        <div
-                                            className="h-[200px] overflow-y-auto border-l-2 border-border/60 pl-3 py-1 cursor-text"
-                                            onClick={() => setIsEditing(true)}
-                                        >
-                                            <p className="text-sm leading-relaxed text-muted-foreground whitespace-pre-wrap">
-                                                {selectedTask.description && selectedTask.description.trim().length > 0
-                                                    ? selectedTask.description
-                                                    : "Esta tarefa ainda não possui uma descrição detalhada. Use o campo de descrição para orientar o time sobre o contexto, critérios de aceite e riscos principais."}
-                                            </p>
-                                        </div>
-                                    )}
-                                </div>
-
-                                <div className="space-y-5">
-                                    <div className="space-y-3">
-                                        <h3 className="text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-muted-foreground flex items-center gap-2">
-                                            <Paperclip className="size-3" />
-                                            Arquivos anexos
-                                        </h3>
-                                        <div className="rounded-xl border border-dashed border-border/60 bg-background/40 p-3 text-[11px] text-muted-foreground flex items-center justify-between">
-                                            <span>Nenhum arquivo anexado (mock).</span>
-                                            <Button variant="outline" size="xs" className="h-7 px-2 text-[10px] uppercase tracking-[0.18em]">
-                                                Adicionar
-                                            </Button>
-                                        </div>
-                                    </div>
-
-                                    <div className="space-y-3">
-                                        <div className="flex items-center justify-between gap-2">
-                                            <h3 className="text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-muted-foreground flex items-center gap-2">
-                                                <MessageCircle className="size-3" />
-                                                Comentários
-                                            </h3>
-                                            <Button
-                                                variant="ghost"
-                                                size="icon-xs"
-                                                className="size-7 text-muted-foreground hover:text-primary"
-                                                onClick={handleOpenChat}
-                                            >
-                                                <MessageSquare className="size-3" />
-                                            </Button>
-                                        </div>
-                                        <div className="rounded-xl border border-border/60 bg-background/40 p-3 text-[11px] text-muted-foreground space-y-3 h-[200px] overflow-y-auto">
-                                            {(comments[selectedTask.id] || []).length === 0 ? (
-                                                <p className="italic text-muted-foreground/80">
-                                                    Nenhum comentário ainda. Comece a discussão abaixo.
-                                                </p>
-                                            ) : (
-                                                (comments[selectedTask.id] || []).map((c, idx) => (
-                                                    <p key={idx} className="leading-relaxed">
-                                                        {c}
-                                                    </p>
-                                                ))
-                                            )}
-                                        </div>
-                                        <div className="flex items-center gap-2 pt-1">
-                                            <input
-                                                className="flex-1 h-8 rounded-lg border border-border bg-background/60 px-3 text-[11px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
-                                                placeholder="Comente esta história..."
-                                                value={commentInput}
-                                                onChange={(e) => setCommentInput(e.target.value)}
-                                            />
-                                            <Button
-                                                variant="default"
-                                                size="xs"
-                                                className="h-8 px-3 text-[10px] font-mono uppercase tracking-[0.2em]"
-                                                onClick={handleAddComment}
-                                            >
-                                                Enviar
-                                            </Button>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="mt-auto pt-4 border-t border-border/60 flex items-center justify-between gap-4">
-                                    <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
-                                        <Clock className="size-3.5" />
-                                        <div className="flex flex-col gap-1">
-                                            <span className="font-mono uppercase tracking-[0.18em]">
-                                                Criada em {new Date(selectedTask.createdAt).toLocaleDateString()}
-                                            </span>
-                                            <span className="font-mono uppercase tracking-[0.18em] text-muted-foreground/70">
-                                                Última atualização {new Date(selectedTask.updatedAt).toLocaleDateString()}
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                        {isEditing && (
-                                            <Button
-                                                variant="outline"
-                                                size="sm"
-                                                className="gap-2 rounded-xl text-[10px] font-black uppercase tracking-[0.2em]"
-                                                onClick={handleSaveEdits}
-                                            >
-                                                Salvar
-                                            </Button>
-                                        )}
-                                        <Button
-                                            variant={selectedTask.status === "IN_PROGRESS" ? "secondary" : "default"}
-                                            size="sm"
-                                            className="gap-2 rounded-xl text-[10px] font-black uppercase tracking-[0.2em]"
-                                            onClick={() => handleStartTask(selectedTask.id)}
-                                        >
-                                            <PlayCircle className="size-4" />
-                                            {selectedTask.status === "IN_PROGRESS" ? "Em progresso" : "Iniciar"}
-                                        </Button>
-                                        <Button
-                                            variant={selectedTask.status === "DONE" ? "secondary" : "outline"}
-                                            size="sm"
-                                            className="gap-2 rounded-xl text-[10px] font-black uppercase tracking-[0.2em]"
-                                            onClick={() => handleFinishTask(selectedTask.id)}
-                                        >
-                                            Concluir
-                                        </Button>
-                                    </div>
-                                </div>
-                            </div>
-                        </>
-                    )}
-                </DialogContent>
-            </Dialog>
+            <TaskDetailSheet taskId={openId} onClose={() => setOpenId(null)} />
         </div>
     );
 }

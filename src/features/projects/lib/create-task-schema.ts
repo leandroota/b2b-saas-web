@@ -2,15 +2,12 @@ import { z } from "zod";
 import { taskPrioritySchema, taskStatusSchema } from "./task-schema";
 
 export const createTaskSchema = z.object({
-    title: z.string().min(1, "O título é obrigatório").max(100),
-    description: z.string().max(500).optional(),
-    status: taskStatusSchema.default("TODO"),
-    priority: taskPrioritySchema.default("MEDIUM"),
+    title: z.string().trim().min(1, "O título é obrigatório").max(100, "Use no máximo 100 caracteres"),
+    description: z.string().max(500, "Use no máximo 500 caracteres").optional(),
+    status: taskStatusSchema,
+    priority: taskPrioritySchema,
     assigneeId: z.string().optional(),
-    projectId: z.string(),
-    workspaceId: z.string(),
-    dueDate: z.date().optional(),
-    labels: z.array(z.string()).default([]),
+    label: z.string().trim().max(24, "Use no máximo 24 caracteres").optional(),
 });
 
 export type CreateTaskInput = z.infer<typeof createTaskSchema>;
