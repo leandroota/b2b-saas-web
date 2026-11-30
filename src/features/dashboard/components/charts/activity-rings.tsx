@@ -23,11 +23,11 @@ interface ActivityRingsProps {
     className?: string;
 }
 
-const SIZE = 260;
+const SIZE = 320;
 const C = SIZE / 2;
-const STROKE = 24;
-const GAP = 6;
-const OUTER_R = C - STROKE / 2 - 4;
+const STROKE = 20;
+const GAP = 5;
+const OUTER_R = C - STROKE / 2 - 8;
 
 /** Anéis concêntricos no estilo Fitness. O primeiro anel é o mais externo. */
 export function ActivityRings({ rings, centerValue, centerLabel, className }: ActivityRingsProps) {
@@ -36,7 +36,7 @@ export function ActivityRings({ rings, centerValue, centerLabel, className }: Ac
 
     return (
         <div ref={ref} className={cn("flex flex-1 flex-col items-center justify-center gap-6", className)}>
-            <div className="relative aspect-square w-full max-w-[280px]">
+            <div className="relative aspect-square w-full max-w-[340px]">
                 <svg
                     viewBox={`0 0 ${SIZE} ${SIZE}`}
                     role="img"
@@ -63,6 +63,7 @@ export function ActivityRings({ rings, centerValue, centerLabel, className }: Ac
                                     stroke={`url(#ring-grad-${r.key})`}
                                     strokeWidth={STROKE}
                                     strokeLinecap="round"
+                                    style={{ filter: "drop-shadow(0 4px 10px color-mix(in oklab, currentColor 40%, transparent))" }}
                                     pathLength={1}
                                     strokeDasharray={1}
                                     transform={`rotate(-90 ${C} ${C})`}
@@ -75,7 +76,7 @@ export function ActivityRings({ rings, centerValue, centerLabel, className }: Ac
                     })}
                 </svg>
                 <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <p className="font-mono text-6xl font-bold tracking-tighter text-foreground">
+                    <p className="font-mono text-5xl sm:text-6xl font-bold tracking-tighter text-foreground">
                         <CountUp value={centerValue} active={active} reduced={reduced} suffix="%" />
                     </p>
                     <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground/70">{centerLabel}</p>

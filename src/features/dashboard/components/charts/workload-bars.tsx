@@ -34,9 +34,9 @@ export function WorkloadBars({ rows, className }: WorkloadBarsProps) {
                     return (
                         <li key={r.id} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 sm:grid-cols-[10rem_1fr_auto]">
                             <span className="truncate text-sm font-semibold text-foreground">{r.name}</span>
-                            <div className="order-last col-span-2 flex h-5 items-center gap-1 sm:order-none sm:col-span-1">
+                            <div className="order-last col-span-2 flex h-6 items-center gap-1 sm:order-none sm:col-span-1">
                                 <motion.div
-                                    className="h-full origin-left rounded-full bg-gradient-to-r from-primary/60 to-primary"
+                                    className="h-full origin-left rounded-full bg-gradient-to-r from-primary/60 to-primary shadow-[0_4px_14px_-4px_var(--primary)]"
                                     style={{ width: `${(r.open / max) * 100}%`, minWidth: r.open > 0 ? 20 : 0 }}
                                     initial={{ scaleX: 0 }}
                                     animate={active ? { scaleX: 1 } : undefined}

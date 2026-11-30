@@ -100,7 +100,7 @@ export function DonutChart({
                   },
                   onMouseEnter: () => setHovered(s.key),
                   onMouseLeave: () => setHovered(null),
-                  style: { transition: "stroke-width 200ms ease-out" },
+                  style: { transition: "stroke-width 200ms ease-out", filter: "drop-shadow(0 3px 8px color-mix(in oklab, currentColor 35%, transparent))" },
                 };
                 return (
                   <g

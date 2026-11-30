@@ -15,7 +15,7 @@ export function ChartCard({ eyebrow, title, children, className, action }: Chart
     return (
         <Card
             className={cn(
-                "rounded-[28px] border-0 bg-card/60 p-6 gap-5 shadow-[0_1px_0_0_rgba(255,255,255,0.06)_inset,0_12px_40px_-16px_rgba(0,0,0,0.25)] backdrop-blur-xl ring-1 ring-foreground/10",
+                "rounded-[28px] border-0 bg-gradient-to-br from-foreground/[0.07] via-card/60 to-card/40 p-6 gap-5 shadow-[0_1px_0_0_rgba(255,255,255,0.06)_inset,0_12px_40px_-16px_rgba(0,0,0,0.25)] backdrop-blur-xl ring-1 ring-foreground/10",
                 className,
             )}
         >

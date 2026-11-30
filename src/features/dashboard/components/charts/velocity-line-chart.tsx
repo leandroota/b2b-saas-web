@@ -117,6 +117,7 @@ export function VelocityLineChart({ points, className }: VelocityLineChartProps)
                         pathLength={1}
                         strokeDasharray={1}
                         className="text-primary"
+                        style={{ filter: "drop-shadow(0 6px 10px color-mix(in oklab, currentColor 45%, transparent))" }}
                         initial={{ strokeDashoffset: 1 }}
                         animate={active ? { strokeDashoffset: 0 } : undefined}
                         transition={transition(0)}
