@@ -138,7 +138,7 @@ export function VelocityLineChart({ points, className }: VelocityLineChartProps)
                 </svg>
                 {active && (
                     <div
-                        className="pointer-events-none absolute top-0 -translate-x-1/2 -translate-y-full rounded-full bg-foreground px-3 py-1 text-xs font-bold text-background shadow-lg"
+                        className="pointer-events-none absolute top-0 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-full bg-foreground px-3 py-1 text-xs font-bold text-background shadow-lg"
                         style={{
                             left: Math.min(Math.max(xs[idx], 28), width - 28),
                             top: Math.max(ys[idx] - 14, 24),

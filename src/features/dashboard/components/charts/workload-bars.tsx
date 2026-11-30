@@ -32,9 +32,9 @@ export function WorkloadBars({ rows, className }: WorkloadBarsProps) {
                 {rows.map((r, i) => {
                     const delay = i * CHART_STAGGER;
                     return (
-                        <li key={r.id} className="grid grid-cols-[minmax(0,8.5rem)_1fr_auto] items-center gap-3 sm:grid-cols-[10rem_1fr_auto]">
+                        <li key={r.id} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 sm:grid-cols-[10rem_1fr_auto]">
                             <span className="truncate text-sm font-semibold text-foreground">{r.name}</span>
-                            <div className="flex h-5 items-center gap-1">
+                            <div className="order-last col-span-2 flex h-5 items-center gap-1 sm:order-none sm:col-span-1">
                                 <motion.div
                                     className="h-full origin-left rounded-full bg-gradient-to-r from-primary/60 to-primary"
                                     style={{ width: `${(r.open / max) * 100}%`, minWidth: r.open > 0 ? 20 : 0 }}

@@ -49,11 +49,11 @@ export function ExecutiveCharts() {
 
     return (
         <section aria-label="Gráficos executivos" className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-            <ChartCard eyebrow="Atividade" title="Anéis da semana" className="xl:col-span-5 xl:row-span-2 justify-center">
+            <ChartCard eyebrow="Atividade" title="Anéis da semana" className="xl:col-span-5 xl:row-span-2">
                 <ActivityRings rings={rings} centerValue={metrics.donePercent} centerLabel="concluído" />
             </ChartCard>
 
-            <div className="grid grid-cols-1 gap-6 xl:col-span-7 2xl:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 xl:col-span-7 xl:grid-cols-2">
                 <ChartCard eyebrow="Portfólio" title="Saúde dos projetos">
                     <DonutChart slices={health} unitLabel="projetos" title="Saúde dos projetos" />
                 </ChartCard>

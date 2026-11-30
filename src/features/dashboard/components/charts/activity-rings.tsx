@@ -35,7 +35,7 @@ export function ActivityRings({ rings, centerValue, centerLabel, className }: Ac
     const summary = rings.map((r) => `${r.label}: ${pct(r.ratio)}% (${r.detail})`).join("; ");
 
     return (
-        <div ref={ref} className={cn("flex flex-col items-center gap-6", className)}>
+        <div ref={ref} className={cn("flex flex-1 flex-col items-center justify-center gap-6", className)}>
             <div className="relative aspect-square w-full max-w-[280px]">
                 <svg
                     viewBox={`0 0 ${SIZE} ${SIZE}`}
