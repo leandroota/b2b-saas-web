@@ -14,6 +14,7 @@ import {
     type DragEndEvent,
     type DragOverEvent,
     type DragStartEvent,
+    type KeyboardCoordinateGetter,
     type ScreenReaderInstructions,
 } from "@dnd-kit/core";
 import { arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
@@ -94,27 +95,45 @@ export function KanbanBoard({ projectId }: { projectId: string }) {
     }, [projectId, projectTasks, totals, setProjectContext]);
 
     // Aviso de WIP: dispara quando uma coluna passa a ter mais tarefas do que o limite
-    const prevTotals = useRef<Record<TaskStatus, number> | null>(null);
-    useEffect(() => {
-        const prev = prevTotals.current;
-        prevTotals.current = totals;
-        if (!prev || !wipLimits) return;
-        for (const col of COLUMNS) {
-            const limit = wipLimits[col.id];
-            if (limit !== undefined && totals[col.id] > limit && totals[col.id] > prev[col.id]) {
-                const text = `${col.label} passou do limite: ${totals[col.id]} tarefas para um limite de ${limit}.`;
-                setWipAlert(text);
-                setMessage(text);
-                const t = setTimeout(() => setWipAlert(null), 8000);
-                return () => clearTimeout(t);
-            }
+    const [prevTotals, setPrevTotals] = useState(totals);
+    if (totals !== prevTotals) {
+        setPrevTotals(totals);
+        const col = wipLimits && COLUMNS.find((c) => wipLimits[c.id] !== undefined && totals[c.id] > wipLimits[c.id]! && totals[c.id] > prevTotals[c.id]);
+        if (col && wipLimits) {
+            const text = `${col.label} passou do limite: ${totals[col.id]} tarefas para um limite de ${wipLimits[col.id]}.`;
+            setWipAlert(text);
+            setMessage(text);
         }
-    }, [totals, wipLimits]);
+    }
+    useEffect(() => {
+        if (!wipAlert) return;
+        const t = setTimeout(() => setWipAlert(null), 8000);
+        return () => clearTimeout(t);
+    }, [wipAlert]);
+
+    // Setas esquerda/direita pulam de coluna; cima/baixo reordenam dentro da coluna
+    const itemsRef = useRef(items);
+    useEffect(() => {
+        itemsRef.current = items;
+    });
+    const coordinateGetter: KeyboardCoordinateGetter = (event, args) => {
+        if (event.code === "ArrowRight" || event.code === "ArrowLeft") {
+            const { active, droppableRects } = args.context;
+            if (!active) return undefined;
+            const current = COLUMNS.findIndex((c) => itemsRef.current[c.id].includes(String(active.id)));
+            const next = COLUMNS[current + (event.code === "ArrowRight" ? 1 : -1)];
+            const rect = next && droppableRects.get(next.id);
+            if (!rect) return undefined;
+            event.preventDefault();
+            return { x: rect.left + 8, y: rect.top + 8 };
+        }
+        return sortableKeyboardCoordinates(event, args);
+    };
 
     const sensors = useSensors(
         useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
         useSensor(TouchSensor, { activationConstraint: { delay: 250, tolerance: 8 } }),
-        useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates, keyboardCodes: { start: ["Space"], cancel: ["Escape"], end: ["Space"] } }),
+        useSensor(KeyboardSensor, { coordinateGetter, keyboardCodes: { start: ["Space"], cancel: ["Escape"], end: ["Space"] } }),
     );
 
     const findContainer = (list: Items, id: string): TaskStatus | undefined =>
@@ -123,18 +142,10 @@ export function KanbanBoard({ projectId }: { projectId: string }) {
 
     const announcements: Announcements = {
         onDragStart: ({ active }) => `Tarefa ${title(active.id)} levantada.`,
-        onDragOver: ({ active, over }) => {
-            if (!over) return `Tarefa ${title(active.id)} fora de qualquer coluna.`;
-            const col = findContainer(items, String(over.id));
-            if (!col) return undefined;
-            const pos = Math.max(items[col].indexOf(String(active.id)), 0) + 1;
-            return `Tarefa ${title(active.id)} sobre a coluna ${columnLabel(col)}, posição ${pos}.`;
-        },
-        onDragEnd: ({ active, over }) => {
-            const col = over && findContainer(items, String(over.id));
-            if (!col) return `Tarefa ${title(active.id)} solta no lugar original.`;
-            return `Tarefa ${title(active.id)} solta na coluna ${columnLabel(col)}.`;
-        },
+        // Posição ao passar por outra coluna é anunciada em handleDragOver (estado já atualizado)
+        onDragOver: () => undefined,
+        // O resultado final é anunciado em handleDragEnd, com a posição na coluna
+        onDragEnd: () => undefined,
         onDragCancel: ({ active }) => `Movimento cancelado. Tarefa ${title(active.id)} voltou ao lugar original.`,
     };
 
@@ -145,25 +156,24 @@ export function KanbanBoard({ projectId }: { projectId: string }) {
 
     const handleDragOver = ({ active, over }: DragOverEvent) => {
         if (!over) return;
-        setOverride((prev) => {
-            const cur = prev ?? baseItems;
-            const from = findContainer(cur, String(active.id));
-            const to = findContainer(cur, String(over.id));
-            if (!from || !to || from === to) return cur;
-            const overItems = cur[to];
-            let index = overItems.length;
-            if (!COLUMNS.some((c) => c.id === over.id)) {
-                const overIndex = overItems.indexOf(String(over.id));
-                const translated = active.rect.current.translated;
-                const below = translated && translated.top > over.rect.top + over.rect.height / 2;
-                index = overIndex + (below ? 1 : 0);
-            }
-            return {
-                ...cur,
-                [from]: cur[from].filter((i) => i !== active.id),
-                [to]: [...overItems.slice(0, index), String(active.id), ...overItems.slice(index)],
-            };
+        const cur = override ?? baseItems;
+        const from = findContainer(cur, String(active.id));
+        const to = findContainer(cur, String(over.id));
+        if (!from || !to || from === to) return;
+        const overItems = cur[to];
+        let index = overItems.length;
+        if (!COLUMNS.some((c) => c.id === over.id)) {
+            const overIndex = overItems.indexOf(String(over.id));
+            const translated = active.rect.current.translated;
+            const below = translated && translated.top > over.rect.top + over.rect.height / 2;
+            index = overIndex + (below ? 1 : 0);
+        }
+        setOverride({
+            ...cur,
+            [from]: cur[from].filter((i) => i !== active.id),
+            [to]: [...overItems.slice(0, index), String(active.id), ...overItems.slice(index)],
         });
+        setMessage(`Tarefa ${title(active.id)} sobre a coluna ${columnLabel(to)}, posição ${index + 1} de ${overItems.length + 1}.`);
     };
 
     const handleDragEnd = ({ active, over }: DragEndEvent) => {
