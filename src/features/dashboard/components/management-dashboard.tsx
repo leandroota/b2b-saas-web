@@ -16,6 +16,7 @@ import Link from "next/link";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { motion, AnimatePresence } from "framer-motion";
+import { ExecutiveCharts } from "./executive-charts";
 
 const healthConfig = {
     "on-time": { label: "No Prazo",   color: "text-emerald-500", bg: "bg-emerald-500/10 border-emerald-500/20" },
@@ -153,6 +154,9 @@ export function ManagementDashboard() {
                     </Card>
                 ))}
             </div>
+
+            {/* ─── Gráficos ─── */}
+            <ExecutiveCharts />
 
             {/* ─── Main grid ─── */}
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
