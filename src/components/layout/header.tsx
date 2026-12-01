@@ -54,15 +54,15 @@ export function Header() {
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                    "flex h-8 items-center gap-2 rounded-full px-2.5 sm:px-4 text-[13px] font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                    "flex h-8 items-center gap-2 rounded-full px-2.5 lg:px-4 text-[13px] font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary",
                     isActive
                         ? "bg-card text-foreground shadow-sm ring-1 ring-foreground/5"
                         : "text-muted-foreground hover:text-foreground"
                 )}
             >
                 <item.icon className={cn("size-[18px] shrink-0", isActive && "text-primary")} />
-                <span className="hidden sm:inline">{item.label}</span>
-                <span className="sr-only sm:hidden">{item.label}</span>
+                <span className="hidden lg:inline">{item.label}</span>
+                <span className="sr-only lg:hidden">{item.label}</span>
             </Link>
         );
     };
@@ -78,7 +78,7 @@ export function Header() {
             </Link>
 
             {/* Center Nav */}
-            <nav className="flex-1 flex items-center justify-center"><div className="flex items-center gap-0.5 rounded-full bg-muted/80 p-1">
+            <nav className="flex flex-1 items-center justify-center lg:pointer-events-none lg:absolute lg:inset-x-0"><div className="flex items-center gap-0.5 rounded-full bg-muted/80 p-1 lg:pointer-events-auto">
                 {navItems.map((item) =>
                     item.role ? (
                         <PermissionGuard key={item.href} role={item.role}>
@@ -91,7 +91,7 @@ export function Header() {
             </div></nav>
 
             {/* Right Actions */}
-            <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
+            <div className="relative z-10 ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
                 {/* Focus Mode Toggle */}
                 <Button
                     variant="ghost"
@@ -103,10 +103,11 @@ export function Header() {
                             ? "bg-primary/10 text-primary hover:bg-primary/15"
                             : "text-muted-foreground hover:text-foreground"
                     )}
-                    title="Modo Foco"
+                    title="Modo foco"
+                    aria-label="Modo foco"
                 >
                     <Zap className={cn("size-3.5", focusMode && "fill-primary")} />
-                    <span>Foco</span>
+                    <span className="hidden xl:inline">Foco</span>
                 </Button>
 
                 <Button variant="ghost" size="icon" aria-label="Buscar" className="hidden sm:inline-flex size-9 rounded-xl text-muted-foreground hover:text-foreground">
