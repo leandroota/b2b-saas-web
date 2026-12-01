@@ -29,7 +29,7 @@ export function ProjectFiles() {
 
     return (
         <div className="h-full overflow-y-auto">
-            <div className="w-full max-w-4xl space-y-6 px-4 pb-10 pt-2 sm:px-8">
+            <div className="mx-auto w-full max-w-4xl space-y-6 px-4 pb-10 pt-2 sm:px-8">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="space-y-1">
                         <h2 className="text-[22px] font-semibold leading-tight tracking-tight">Arquivos</h2>

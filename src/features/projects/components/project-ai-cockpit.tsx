@@ -45,7 +45,7 @@ export function ProjectAICockpit() {
 
     return (
         <div className="h-full overflow-y-auto">
-            <div className="grid w-full max-w-5xl gap-6 px-4 pb-10 pt-2 sm:px-8 md:grid-cols-[280px_minmax(0,1fr)]">
+            <div className="mx-auto grid w-full max-w-4xl gap-6 px-4 pb-10 pt-2 sm:px-8 md:grid-cols-[280px_minmax(0,1fr)]">
                 <div className="space-y-4">
                     <div className="space-y-1">
                         <h2 className="flex items-center gap-2 text-[22px] font-semibold leading-tight tracking-tight">

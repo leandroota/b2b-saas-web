@@ -30,7 +30,7 @@ export function TaskListView({ tasks }: TaskListViewProps) {
 
     return (
         <div className="h-full overflow-y-auto">
-            <div className="w-full max-w-5xl space-y-4 px-4 pb-10 pt-2 sm:px-8">
+            <div className="mx-auto w-full max-w-4xl space-y-4 px-4 pb-10 pt-2 sm:px-8">
                 <div className="flex items-center justify-between gap-3">
                     <p className="text-[13px] text-muted-foreground">{tasks.length} {tasks.length === 1 ? "tarefa" : "tarefas"}</p>
                     <Button className="px-5" onClick={() => setCreateTaskOpen(true)}>

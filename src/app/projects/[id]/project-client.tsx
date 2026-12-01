@@ -137,7 +137,7 @@ export default function ProjectPage() {
                     className="shrink-0 border-b border-border/50 bg-card/30 backdrop-blur-md px-4 sm:px-8 py-5 z-20"
                 >
                     <div className="flex items-center justify-between gap-4">
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-4">
                                 <div className="hidden sm:flex size-11 shrink-0 rounded-2xl bg-primary/10 items-center justify-center">
                                     <Users className="size-5 text-primary" />
@@ -202,7 +202,7 @@ export default function ProjectPage() {
                         </div>
 
                         <div className="flex shrink-0 items-center gap-3">
-                            <div className="hidden md:flex -space-x-3 mr-2">
+                            <div className="hidden 2xl:flex -space-x-3 mr-2">
                                 {[1, 2, 3].map((i) => (
                                     <Avatar key={i} className="size-9 border-4 border-background ring-2 ring-transparent hover:ring-primary/20 transition-all cursor-pointer hover:-translate-y-1">
                                         <AvatarImage src={`https://avatar.vercel.sh/${i}`} />
@@ -213,9 +213,9 @@ export default function ProjectPage() {
                                     <Plus className="size-3 text-muted-foreground" />
                                 </button>
                             </div>
-                            <Button variant="outline" aria-label="Compartilhar" className="gap-2 px-3 sm:px-4">
+                            <Button variant="outline" aria-label="Compartilhar" className="gap-2 px-3 2xl:px-4">
                                 <Share2 className="size-4" />
-                                <span className="hidden sm:inline">Compartilhar</span>
+                                <span className="hidden 2xl:inline">Compartilhar</span>
                             </Button>
                             <Button variant="secondary" size="icon" aria-label="Configurações do projeto" className="size-9">
                                 <Settings2 className="size-4" />
@@ -226,7 +226,7 @@ export default function ProjectPage() {
 
                 {/* 2. Content Area with Transitions */}
                 <div className="flex-1 overflow-hidden relative flex flex-col">
-                    <div className="w-full max-w-4xl shrink-0 px-4 sm:px-8 pt-6 pb-4">
+                    <div className="mx-auto w-full max-w-4xl shrink-0 px-4 sm:px-8 pt-6 pb-4">
                         <ProjectTabs
                             methodology={projectData.methodology}
                             activeTab={activeTab}
@@ -246,14 +246,14 @@ export default function ProjectPage() {
                             >
                                 {activeTab === "feed" ? (
                                     <div className="h-full flex flex-col overflow-hidden bg-card/5">
-                                        <div className="w-full max-w-4xl shrink-0 px-4 sm:px-8 pt-2">
+                                        <div className="mx-auto w-full max-w-4xl shrink-0 px-4 sm:px-8 pt-2">
                                             <div className="rounded-3xl bg-card ring-1 ring-foreground/10">
                                                 <Publisher />
                                             </div>
                                         </div>
                                         <div className="flex-1 relative overflow-hidden">
                                             <ScrollArea className="h-full">
-                                                <div className="w-full max-w-4xl px-4 sm:px-8 py-8 space-y-6">
+                                                <div className="mx-auto w-full max-w-4xl px-4 sm:px-8 py-8 space-y-6">
                                                     <div className="overflow-hidden rounded-3xl bg-card ring-1 ring-foreground/10">
                                                         <ActivityFeed projectId={id} title="Atividade do projeto" subtitle="Acompanhe o que acontece neste projeto em tempo real" />
                                                     </div>
@@ -292,7 +292,7 @@ export default function ProjectPage() {
             </div>
 
             {/* 3. Right Column Architecture: Integrated Intelligence Cockpit */}
-            <div className={cn("hidden h-full overflow-hidden border-l border-border bg-card/5", activeTab !== "kanban" && "xl:flex")}>
+            <div className="hidden h-full overflow-hidden border-l border-border bg-card/5 lg:flex">
                 {/* 3.1 Contextual Insights */}
                 <div className="w-[380px] shrink-0 relative">
                     <ExecutionInsights projectId={id} />

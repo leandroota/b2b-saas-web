@@ -221,7 +221,7 @@ export function KanbanBoard({ projectId }: { projectId: string }) {
 
     return (
         <div className="flex h-full flex-col overflow-hidden">
-            <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2 px-4 pb-3 sm:px-8" role="group" aria-label="Filtros do quadro">
+            <div className="mx-auto flex w-full max-w-4xl shrink-0 flex-wrap items-center gap-x-5 gap-y-2 px-4 pb-3 sm:px-8" role="group" aria-label="Filtros do quadro">
                 <div className="flex items-center gap-1.5" role="group" aria-label="Filtrar por pessoa">
                     <span className="mr-1 text-xs font-medium text-muted-foreground">Pessoa</span>
                     {PEOPLE.map((p) => {
@@ -291,7 +291,8 @@ export function KanbanBoard({ projectId }: { projectId: string }) {
                 onDragEnd={handleDragEnd}
                 onDragCancel={handleDragCancel}
             >
-                <div className="flex min-h-0 flex-1 snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden px-4 pb-6 sm:snap-none sm:px-8">
+                <div className="flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto overflow-y-hidden px-4 pb-6 sm:snap-none sm:px-8">
+                  <div className="mx-auto flex min-h-0 gap-4">
                     {COLUMNS.map((col) => (
                         <KanbanColumn
                             key={col.id}
@@ -309,6 +310,7 @@ export function KanbanBoard({ projectId }: { projectId: string }) {
                             shouldIgnoreClick={() => Date.now() < ignoreClickUntil.current}
                         />
                     ))}
+                  </div>
                 </div>
                 <DragOverlay dropAnimation={{ duration: 180 }}>
                     {activeTask ? <TaskCardView task={activeTask} overlay /> : null}

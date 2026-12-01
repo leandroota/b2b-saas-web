@@ -78,7 +78,7 @@ export function ProjectOverview({ projectId }: { projectId: string }) {
 
     if (tasks.length === 0) {
         return (
-            <div className="mx-auto w-full max-w-5xl px-4 py-16 text-center sm:px-8">
+            <div className="mx-auto w-full max-w-4xl px-4 py-16 text-center sm:px-8">
                 <p className="text-[17px] font-semibold">Este projeto ainda não tem tarefas</p>
                 <p className="mt-1 text-sm text-muted-foreground">Crie a primeira tarefa no Kanban para ver o andamento aqui</p>
             </div>
@@ -87,7 +87,7 @@ export function ProjectOverview({ projectId }: { projectId: string }) {
 
     return (
         <div ref={ref} className="h-full overflow-y-auto">
-            <div className="mx-auto w-full max-w-5xl space-y-6 px-4 pb-10 pt-2 sm:px-8">
+            <div className="mx-auto w-full max-w-4xl space-y-6 px-4 pb-10 pt-2 sm:px-8">
                 <div className="grid grid-cols-3 gap-3 sm:gap-6">
                     <Stat label="Progresso" value={percent} suffix="%" hint={`${done} de ${tasks.length} tarefas concluídas`} active={active} reduced={reduced} />
                     <Stat label="Em aberto" value={open} hint={open === 1 ? "tarefa a entregar" : "tarefas a entregar"} active={active} reduced={reduced} />
