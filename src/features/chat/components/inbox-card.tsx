@@ -14,7 +14,7 @@ export function InboxCard() {
                 "group relative w-full p-5 rounded-2xl flex flex-col gap-4 transition-all active:scale-[0.99] outline-none overflow-hidden border text-left",
                 isMessagingOpen
                     ? "bg-secondary border-secondary shadow-[0_10px_30px_rgba(var(--secondary),0.3)]"
-                    : "bg-gradient-to-br from-primary/10 to-secondary/10 border-primary/20 hover:border-primary/40"
+                    : "bg-primary/10 border-primary/20 hover:border-primary/40"
             )}
             onClick={openMessaging}
         >

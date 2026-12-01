@@ -111,10 +111,6 @@ export function NextTasks() {
                                 <ChevronRight className="size-4 text-primary" />
                             </div>
 
-                            {/* Background Glow for Urgent */}
-                            {isUrgent && (
-                                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-50 pointer-events-none" />
-                            )}
                         </motion.div>
                     );
                 })}

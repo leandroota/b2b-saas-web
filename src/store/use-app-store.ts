@@ -160,7 +160,7 @@ export const useAppStore = create<AppState>((set) => ({
         id: "u1",
         name: "Luiz Augusto",
         email: "luiz.augusto@flyproj.com.br",
-        role: "MEMBER",
+        role: "ADMIN",
         jobTitle: "Product Designer",
         jobObjective: "Criar experiências centradas no usuário que equilibrem estética, usabilidade e impacto de negócio.",
     },

@@ -65,3 +65,7 @@ Revisão feita sobre o arquivo com o trabalho em andamento do dono (escolha de m
 
 ## Ajuste de layout do projeto (pedido do dono)
 A coluna lateral do projeto (Metas da semana, Status do projeto, Próximas entregas) voltou a aparecer também no Kanban, a partir de 1024 px de largura (eu a tinha ocultado nessa aba para dar espaço ao quadro). A barra de abas e o conteúdo de todas as abas (Atividades, Backlog, Visão geral, Arquivos, Agentes IA e a barra de filtros do Kanban) ficam centralizados na mesma coluna de 896 px; o quadro do Kanban é centralizado quando cabe na tela e rola na horizontal quando não cabe. No cabeçalho do projeto, avatares e o texto "Compartilhar" só aparecem a partir de 1536 px, para o título não colidir com os botões em telas médias.
+
+## Ajustes finais pedidos pelo dono
+- **Sem degradê nos cartões:** o componente `Card`, o `ChartCard` do dashboard e o cartão do inbox perderam o degradê diagonal (escuro no canto superior esquerdo, claro no inferior direito) e o desfoque; ficaram com fundo liso, anel fino e sombra leve. Conferido por script que nenhum elemento grande das telas principais tem `background-image` em degradê (exceto a capa do perfil e o hero do grupo, que são imagens de capa).
+- **Visão de Admin como padrão:** o papel inicial do usuário é Administrador (antes Membro). O menu do avatar continua permitindo "Trocar para Member".
