@@ -20,7 +20,7 @@ Status: **Pendente** · **Em revisão** · **Feita**. Prioridade: P0 (uso diári
 | 9 | Detalhe da tarefa (painel lateral) | sheet | Pendente |
 | 10 | Criar tarefa (painel lateral) | sheet | Pendente |
 | 11 | Tarefas: Meu feed (perfil e capa) | `/tasks?tab=feed` | Pendente |
-| 12 | Grupos: lista | `/communities` | Pendente |
+| 12 | Grupos: lista | `/communities` | Feita |
 | 13 | Grupo: detalhe | `/communities/[id]` | Pendente |
 | 14 | Mensagens (gaveta de chat) | drawer | Pendente |
 | 15 | Notificações (painel do sino) | dropdown | Pendente |
@@ -41,3 +41,4 @@ Status: **Pendente** · **Em revisão** · **Feita**. Prioridade: P0 (uso diári
 ## Notas por tela (P1)
 - **8. Visão geral / Backlog / Lista:** a aba Visão geral era um "Em construção" com botão sem ação e texto técnico. Virou uma visão real (progresso, em aberto, atenção, tarefas por status, carga por pessoa, o que pede atenção), com os mesmos gráficos do Dashboard. O Backlog, que também caía no "Em construção", agora lista as tarefas em Backlog e A fazer. A lista de tarefas (Backlog e Lista) saiu da tabela cinza com data "12 Out" e contador "2 comentários" inventados, caixas de seleção sem função e rótulos em caixa alta; virou cartão com status, prioridade e responsável. Objetivos continua indisponível, agora com texto honesto e saída para a Visão geral.
 - **7. Cabeçalho e coluna lateral do projeto:** o cabeçalho foi refeito na revisão do Kanban; falta revisar a coluna lateral de insights (Metas da semana, Status do projeto, Próximas entregas), que usa dados fixos no código.
+- **12. Grupos: lista:** o quadro de estatísticas (6 / 2 / 209 em caixa alta) virou uma linha de apoio no título; seções "Seus grupos" e "Descobrir" com título de 22 px (eram 12 px); categorias em cápsula segmentada em vez de nove botões com borda; cartão com nome 17 px, categoria e membros em uma linha e ação única (Participar ou Sair), sem as hashtags e a pílula de categoria; estado de participação com ícone e texto, não só cor.

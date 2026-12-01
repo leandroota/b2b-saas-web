@@ -1,11 +1,9 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Users, MessageSquare, Lock } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Check, Lock, MessageSquare } from "lucide-react";
 import { Community } from "../lib/community-schema";
-import { cn } from "@/lib/utils";
 import Link from "next/link";
 
 interface CommunityCardProps {
@@ -17,99 +15,46 @@ interface CommunityCardProps {
 
 export function CommunityCard({ community, isJoined, onJoin, onLeave }: CommunityCardProps) {
     return (
-        <Link href={`/communities/${community.id}`} className="block group">
-        <Card className={cn(
-            "border-border bg-card/50 hover:bg-card transition-all duration-300 hover:shadow-lg hover:border-primary/20 cursor-pointer",
-            isJoined && "border-primary/20 bg-primary/5"
-        )}>
-            <CardContent className="p-5 space-y-4">
-                {/* Header */}
-                <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                        <div className={cn(
-                            "size-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 shadow-inner transition-transform group-hover:scale-105",
-                            isJoined ? "bg-primary/10 border border-primary/20" : "bg-muted/50 border border-border"
-                        )}>
-                            {community.emoji}
-                        </div>
-                        <div className="min-w-0">
-                            <div className="flex items-center gap-2">
-                                <h3 className="text-sm font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors truncate">
-                                    {community.name}
-                                </h3>
-                                {community.isPrivate && (
-                                    <Lock className="size-3 text-muted-foreground shrink-0" />
-                                )}
-                            </div>
-                            <Badge
-                                variant="secondary"
-                                className="text-[11px] font-bold mt-1 px-2 py-0.5 bg-muted/60 text-muted-foreground border-border/50"
-                            >
-                                {community.category}
-                            </Badge>
-                        </div>
+        <Link href={`/communities/${community.id}`} className="group block h-full rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <Card className="h-full gap-4 px-6 py-6 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_16px_48px_-20px_rgba(0,0,0,0.35)]">
+                <div className="flex items-center gap-3.5">
+                    <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-muted text-2xl" aria-hidden>
+                        {community.emoji}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                        <h3 className="flex items-center gap-1.5 text-[17px] font-semibold leading-tight tracking-tight">
+                            <span className="truncate group-hover:text-primary transition-colors">{community.name}</span>
+                            {community.isPrivate && <Lock className="size-3.5 shrink-0 text-muted-foreground" aria-label="Grupo privado" />}
+                        </h3>
+                        <p className="mt-1 text-[13px] text-muted-foreground">
+                            {community.category} · {community.memberCount} membros
+                        </p>
                     </div>
-
-                    {isJoined && (
-                        <Badge className="text-[11px] font-semibold px-2 py-0.5 bg-primary/10 text-primary border-primary/20 shrink-0">
-                            Membro
-                        </Badge>
-                    )}
                 </div>
 
-                {/* Description */}
-                <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
-                    {community.description}
-                </p>
+                <p className="line-clamp-2 flex-1 text-[13px] leading-relaxed text-muted-foreground">{community.description}</p>
 
-                {/* Tags */}
-                {community.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5">
-                        {community.tags.slice(0, 3).map((tag) => (
-                            <span
-                                key={tag}
-                                className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-muted/40 text-muted-foreground border border-border/40"
-                            >
-                                #{tag}
-                            </span>
-                        ))}
-                    </div>
-                )}
-
-                {/* Footer */}
-                <div className="flex items-center justify-between pt-1 border-t border-border/50">
-                    <div className="flex items-center gap-4">
-                        <span className="flex items-center gap-1.5 text-[11px] font-bold text-muted-foreground">
-                            <Users className="size-3" />
-                            {community.memberCount} membros
-                        </span>
-                        <span className="flex items-center gap-1.5 text-[11px] font-bold text-muted-foreground">
-                            <MessageSquare className="size-3" />
-                            {community.postCount} posts
-                        </span>
-                    </div>
-
+                <div className="flex items-center justify-between border-t border-border/60 pt-4">
+                    <span className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
+                        {isJoined
+                            ? <><Check className="size-4 text-emerald-700 dark:text-emerald-400" aria-hidden /> Participando</>
+                            : <><MessageSquare className="size-4" aria-hidden /> {community.postCount} posts</>}
+                    </span>
                     {isJoined ? (
                         <Button
                             variant="ghost"
-                            size="sm"
                             onClick={e => { e.preventDefault(); onLeave(community.id); }}
-                            className="h-7 px-3 text-[11px] font-semibold text-muted-foreground hover:text-destructive hover:bg-destructive/5 transition-all"
+                            className="text-muted-foreground hover:text-red-700 dark:hover:text-red-400"
                         >
                             Sair
                         </Button>
                     ) : (
-                        <Button
-                            size="sm"
-                            onClick={e => { e.preventDefault(); onJoin(community.id); }}
-                            className="h-7 px-3 text-[11px] font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm active:scale-95 transition-all"
-                        >
+                        <Button onClick={e => { e.preventDefault(); onJoin(community.id); }} className="px-5">
                             Participar
                         </Button>
                     )}
                 </div>
-            </CardContent>
-        </Card>
+            </Card>
         </Link>
     );
 }
