@@ -58,8 +58,8 @@ import { Publisher } from "@/features/social/components/publisher";
 
 const STATUS_OPTIONS = [
     { label: "Todas", value: "ALL" },
-    { label: "A Fazer", value: "TODO" },
-    { label: "Em Progresso", value: "IN_PROGRESS" },
+    { label: "A fazer", value: "TODO" },
+    { label: "Em progresso", value: "IN_PROGRESS" },
     { label: "Em Revisão", value: "REVIEW" },
     { label: "Concluído", value: "DONE" },
 ];
@@ -90,7 +90,7 @@ const TEAMS_DATA: TeamEntry[] = [
         emoji: "🎨",
         type: "time",
         description: "Designers UX/UI responsáveis pela experiência do produto",
-        color: "text-primary", borderColor: "border-primary/20", bgColor: "bg-primary/5", badgeColor: "bg-primary/10 text-primary border-primary/20",
+        color: "text-primary", borderColor: "border-primary/20", bgColor: "bg-primary/5", badgeColor: "bg-primary/10 text-primary border-transparent",
         members: [
             { id: "user_1",  name: "Felipe Designer", role: "UI Designer",        level: "lead"   },
             { id: "user_6",  name: "João Pereira",     role: "UX Research",        level: "senior" },
@@ -340,13 +340,15 @@ export function UserTaskCenter() {
 
     const getPriorityColor = (priority: string) => {
         switch (priority) {
-            case "URGENT": return "bg-destructive/10 text-destructive border-destructive/20";
-            case "HIGH": return "bg-amber-500/10 text-amber-800 dark:text-amber-400 border-amber-500/20";
+            case "URGENT": return "bg-red-500/10 text-red-700 dark:text-red-400 border-transparent";
+            case "HIGH": return "bg-amber-500/10 text-amber-800 dark:text-amber-400 border-transparent";
             case "MEDIUM": return "bg-primary/10 text-primary border-primary/20";
-            default: return "bg-muted text-muted-foreground border-muted-foreground/20";
+            default: return "bg-muted text-muted-foreground border-transparent";
         }
     };
 
+    const PRIORITY_LABEL: Record<string, string> = { URGENT: "Urgente", HIGH: "Alta", MEDIUM: "Média", LOW: "Baixa" };
+    const STATUS_LABEL: Record<string, string> = { BACKLOG: "Backlog", TODO: "A fazer", IN_PROGRESS: "Em progresso", REVIEW: "Em revisão", DONE: "Concluído" };
     const getProjectName = (id: string) => projects.find(p => p.id === id)?.name || "Geral";
 
     const taskStats = useMemo(() => ({
@@ -367,7 +369,7 @@ export function UserTaskCenter() {
         <div className="flex-1 flex flex-col min-h-0 bg-background overflow-y-auto">
 
             {/* ── Cover + Profile Header ─────────────────────────────────── */}
-            <div className="relative group/cover shrink-0 h-[380px] flex flex-col justify-end">
+            <div className="relative group/cover shrink-0 min-h-[240px] flex flex-col justify-end">
                 {/* Cover backdrop */}
                 <div
                     className={cn(
@@ -442,11 +444,11 @@ export function UserTaskCenter() {
 
                 {/* Profile identity */}
                 <div className="max-w-[1440px] mx-auto w-full px-8 relative">
-                    <div className="flex items-center justify-between gap-6 pb-6 border-b border-white/10">
+                    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 pb-6">
                         <div className="flex items-center gap-5">
                             {/* Avatar */}
                             <div className="relative group/avatar shrink-0">
-                                <Avatar className="size-28 rounded-full border-4 border-background shadow-2xl ring-1 ring-border/50">
+                                <Avatar className="size-20 rounded-full border-4 border-background shadow-xl ring-1 ring-border/50">
                                     <AvatarImage src={`https://i.pravatar.cc/200?u=${currentUser.id}`} />
                                     <AvatarFallback className="text-2xl font-semibold bg-primary/10 text-primary">
                                         {currentUser.name?.[0] ?? "U"}
@@ -462,38 +464,38 @@ export function UserTaskCenter() {
                                 <EditableField
                                     value={currentUser.name}
                                     onSave={(v) => updateCurrentUser({ name: v })}
-                                    className="text-4xl font-bold font-mono tracking-tighter text-white drop-shadow-lg block mb-1"
-                                    inputClassName="text-3xl font-bold font-mono tracking-tighter"
+                                    className="text-[28px] font-bold leading-tight tracking-tight text-white drop-shadow-lg block"
+                                    inputClassName="text-2xl font-bold tracking-tight"
                                 />
                                 <EditableField
                                     value={currentUser.jobTitle ?? ""}
                                     onSave={(v) => updateCurrentUser({ jobTitle: v })}
-                                    className="text-sm font-bold text-white/80 drop-shadow block mb-1"
-                                    inputClassName="text-sm font-bold"
+                                    className="text-[15px] font-medium text-white/85 drop-shadow block"
+                                    inputClassName="text-[15px] font-medium"
                                 />
                                 <EditableField
                                     value={currentUser.jobObjective ?? ""}
                                     onSave={(v) => updateCurrentUser({ jobObjective: v })}
                                     as="textarea"
-                                    className="text-xs text-white/60 max-w-lg block leading-relaxed"
+                                    className="text-[13px] text-white/75 max-w-lg block leading-relaxed mt-1"
                                     inputClassName="text-xs leading-relaxed"
                                 />
-                                <p className="text-[11px] text-white/75 font-bold mt-2">
+                                <p className="text-xs text-white/75 mt-1.5">
                                     {currentUser.email}
                                 </p>
                             </div>
                         </div>
 
                         {/* Quick stats */}
-                        <div className="flex gap-8 px-8 py-3 mb-2 rounded-2xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm border border-white/20 shadow-lg shadow-black/20 shrink-0">
+                        <div className="flex gap-7 px-6 py-3 rounded-2xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm shadow-lg shadow-black/20 shrink-0">
                             {[
                                 { label: "Tarefas", val: taskStats.total, color: "text-primary" },
                                 { label: "Pendentes", val: taskStats.pending, color: "text-amber-800 dark:text-amber-400" },
-                                { label: "Concluídas", val: taskStats.done, color: "text-green-600" },
+                                { label: "Concluídas", val: taskStats.done, color: "text-emerald-700 dark:text-emerald-400" },
                             ].map(st => (
                                 <div key={st.label} className="text-center">
-                                    <p className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 mb-1">{st.label}</p>
-                                    <p className={cn("text-2xl font-semibold font-mono tracking-tighter", st.color)}>{st.val}</p>
+                                    <p className="text-xs font-medium text-zinc-600 dark:text-zinc-300 mb-0.5">{st.label}</p>
+                                    <p className={cn("text-2xl font-semibold tabular-nums", st.color)}>{st.val}</p>
                                 </div>
                             ))}
                         </div>
@@ -503,11 +505,11 @@ export function UserTaskCenter() {
 
             {/* ── Tab navigation ────────────────────────────────────────── */}
             <Tabs defaultValue={initialTab} className="flex-1 flex flex-col min-h-0">
-                <div className="sticky top-0 z-20 bg-background/80 backdrop-blur-md border-b border-border/40">
-                    <div className="max-w-[1440px] mx-auto px-6 sm:px-8">
-                        <TabsList className="h-12 bg-transparent gap-0 p-0 rounded-none">
+                <div className="sticky top-0 z-20 bg-background/80 backdrop-blur-xl">
+                    <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-4">
+                        <TabsList className="h-11 w-fit max-w-full justify-start overflow-x-auto scrollbar-hide rounded-full bg-muted p-1 gap-1">
                             {[
-                                { value: "feed", label: "Meu Feed" },
+                                { value: "feed", label: "Meu feed" },
                                 { value: "tasks", label: "Tarefas" },
                                 { value: "agenda", label: "Agenda" },
                                 { value: "team", label: "Equipe" },
@@ -516,7 +518,7 @@ export function UserTaskCenter() {
                                 <TabsTrigger
                                     key={tab.value}
                                     value={tab.value}
-                                    className="h-12 px-5 rounded-lg border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-primary/5 bg-transparent text-[11px] font-semibold text-muted-foreground transition-all"
+                                    className="h-full shrink-0 rounded-full px-4 text-[13px] font-medium text-muted-foreground transition-all hover:text-foreground data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm"
                                 >
                                     {tab.label}
                                 </TabsTrigger>
@@ -675,159 +677,126 @@ export function UserTaskCenter() {
                 {/* ── Tarefas ─────────────────────────────────────────────── */}
                 <TabsContent value="tasks" className="flex-1 flex flex-col mt-0 data-[state=inactive]:hidden">
                     {/* Toolbar */}
-                    <div className="border-b border-border/40 py-4">
-                        <div className="max-w-[1440px] mx-auto px-6 sm:px-8 flex items-center justify-between gap-6">
-                            <div className="flex items-center gap-4 flex-1">
-                                <div className="relative flex-1 max-w-md group">
-                                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
-                                    <Input
-                                        aria-label="Filtrar por nome de tarefa..."
-                                        placeholder="Filtrar por nome de tarefa..."
-                                        className="pl-10 bg-muted/30 border-border/50 h-11 rounded-xl text-sm font-medium focus-visible:ring-primary/20"
-                                        value={searchQuery}
-                                        onChange={(e) => setSearchQuery(e.target.value)}
-                                    />
-                                </div>
-
-                                <div className="flex items-center gap-2">
-                                    <DropdownMenu>
-                                        <DropdownMenuTrigger>
-                                            <div role="button" className="rounded-xl border border-border/50 font-bold text-[11px] gap-2 h-11 px-4 flex items-center justify-center cursor-pointer hover:bg-muted/30 transition-colors">
-                                                <FolderKanban className="size-3.5 text-primary" />
-                                                Projeto: <span className="text-primary font-semibold ml-1">{projectFilter === "ALL" ? "Todos" : getProjectName(projectFilter)}</span>
-                                                <ChevronDown className="size-3.5 opacity-50 ml-2" />
-                                            </div>
-                                        </DropdownMenuTrigger>
-                                        <DropdownMenuContent className="w-56 rounded-2xl p-2 border-border/50 scrollbar-hide">
-                                            <DropdownMenuGroup>
-                                                <DropdownMenuItem onClick={() => setProjectFilter("ALL")} className="rounded-xl">Todos os Projetos</DropdownMenuItem>
-                                                <DropdownMenuSeparator />
-                                                {projects.map(p => (
-                                                    <DropdownMenuItem key={p.id} onClick={() => setProjectFilter(p.id)} className="rounded-xl px-3 py-2 flex items-center gap-2">
-                                                        <div className={cn("size-2 rounded-full", p.color)} />
-                                                        <span className="text-xs font-bold">{p.name}</span>
-                                                    </DropdownMenuItem>
-                                                ))}
-                                            </DropdownMenuGroup>
-                                        </DropdownMenuContent>
-                                    </DropdownMenu>
-
-                                    <DropdownMenu>
-                                        <DropdownMenuTrigger>
-                                            <div role="button" className="rounded-xl border border-border/50 font-bold text-[11px] gap-2 h-11 px-4 flex items-center justify-center cursor-pointer hover:bg-muted/30 transition-colors">
-                                                <Filter className="size-3.5 text-muted-foreground" />
-                                                Status: <span className="text-foreground font-semibold ml-1">{STATUS_OPTIONS.find(s => s.value === statusFilter)?.label}</span>
-                                                <ChevronDown className="size-3.5 opacity-50 ml-2" />
-                                            </div>
-                                        </DropdownMenuTrigger>
-                                        <DropdownMenuContent className="w-56 rounded-2xl p-2 border-border/50">
-                                            <DropdownMenuGroup>
-                                                {STATUS_OPTIONS.map(s => (
-                                                    <DropdownMenuItem key={s.value} onClick={() => setStatusFilter(s.value)} className="rounded-xl">{s.label}</DropdownMenuItem>
-                                                ))}
-                                            </DropdownMenuGroup>
-                                        </DropdownMenuContent>
-                                    </DropdownMenu>
-                                </div>
+                    <div className="py-1">
+                        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 flex flex-wrap items-center gap-3">
+                            <div className="relative flex-1 min-w-[220px] max-w-md">
+                                <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                                <Input
+                                    aria-label="Filtrar por nome de tarefa"
+                                    placeholder="Filtrar por nome de tarefa"
+                                    className="pl-10"
+                                    value={searchQuery}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                />
                             </div>
 
-                            <Button className="h-11 rounded-xl px-6 font-semibold text-[11px] shadow-sm transition-all active:scale-95">
-                                <Plus className="size-4 mr-2" />
-                                Nova Tarefa
+                            <DropdownMenu>
+                                <DropdownMenuTrigger className="flex h-10 items-center gap-2 rounded-full bg-muted px-4 text-[13px] font-medium outline-none hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-primary">
+                                    <FolderKanban className="size-4 text-muted-foreground" />
+                                    <span className="text-muted-foreground">Projeto</span>
+                                    <span>{projectFilter === "ALL" ? "Todos" : getProjectName(projectFilter)}</span>
+                                    <ChevronDown className="size-4 text-muted-foreground" />
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent className="w-56 rounded-2xl p-2 border-border/50 scrollbar-hide">
+                                    <DropdownMenuGroup>
+                                        <DropdownMenuItem onClick={() => setProjectFilter("ALL")} className="rounded-xl">Todos os projetos</DropdownMenuItem>
+                                        <DropdownMenuSeparator />
+                                        {projects.map(p => (
+                                            <DropdownMenuItem key={p.id} onClick={() => setProjectFilter(p.id)} className="rounded-xl px-3 py-2">
+                                                <span className="text-sm font-medium">{p.name}</span>
+                                            </DropdownMenuItem>
+                                        ))}
+                                    </DropdownMenuGroup>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+
+                            <DropdownMenu>
+                                <DropdownMenuTrigger className="flex h-10 items-center gap-2 rounded-full bg-muted px-4 text-[13px] font-medium outline-none hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-primary">
+                                    <Filter className="size-4 text-muted-foreground" />
+                                    <span className="text-muted-foreground">Status</span>
+                                    <span>{STATUS_OPTIONS.find(s => s.value === statusFilter)?.label}</span>
+                                    <ChevronDown className="size-4 text-muted-foreground" />
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent className="w-56 rounded-2xl p-2 border-border/50">
+                                    <DropdownMenuGroup>
+                                        {STATUS_OPTIONS.map(s => (
+                                            <DropdownMenuItem key={s.value} onClick={() => setStatusFilter(s.value)} className="rounded-xl">{s.label}</DropdownMenuItem>
+                                        ))}
+                                    </DropdownMenuGroup>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+
+                            <Button className="ml-auto px-5">
+                                <Plus className="size-4" />
+                                Nova tarefa
                             </Button>
                         </div>
                     </div>
 
                     {/* Task list */}
-                    <div className="max-w-[1440px] mx-auto px-6 sm:px-8 py-6 w-full">
+                    <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 w-full">
                         {filteredTasks.length > 0 ? (
-                            <div>
-                                {/* ── Column header ── */}
-                                <div className="flex items-center gap-4 px-4 pb-2 border-b border-border/30 mb-2">
-                                    <div className="size-10 shrink-0" />
-                                    <div className="flex-1 text-[11px] font-semibold text-muted-foreground">Tarefa</div>
-                                    <div className="w-[110px] shrink-0 text-center text-[11px] font-semibold text-muted-foreground">Prioridade</div>
-                                    <div className="w-[160px] shrink-0 text-center text-[11px] font-semibold text-muted-foreground">Status</div>
-                                    <div className="w-[88px] shrink-0" />
+                            <Card className="gap-0 py-2">
+                                <div className="hidden sm:grid grid-cols-[minmax(0,1fr)_110px_150px_96px] gap-4 px-6 pb-2 pt-2 border-b border-border/60 text-xs font-medium text-muted-foreground">
+                                    <span>Tarefa</span>
+                                    <span>Prioridade</span>
+                                    <span>Status</span>
+                                    <span className="sr-only">Ações</span>
                                 </div>
-
-                                {/* ── Rows ── */}
-                                <div className="space-y-1.5">
+                                <ul>
                                     {filteredTasks.map((task) => (
-                                        <div
+                                        <li
                                             key={task.id}
-                                            className="group flex items-center gap-4 px-4 py-3 rounded-2xl bg-card/30 border border-border/50 hover:border-primary/30 hover:bg-muted/30 transition-all duration-200"
+                                            className="group grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_110px_150px_96px] items-center gap-x-4 gap-y-2 px-6 py-3.5 border-b border-border/40 last:border-0 hover:bg-muted/50 focus-within:bg-muted/50 transition-colors"
                                         >
-                                            {/* ID */}
-                                            <div className="size-10 shrink-0 rounded-xl bg-background flex items-center justify-center border border-border group-hover:border-primary/20 transition-all font-mono text-[11px] font-semibold text-muted-foreground">
-                                                {task.id}
+                                            <div className="min-w-0">
+                                                <h3 className="truncate text-sm font-medium group-hover:text-primary transition-colors">{task.title}</h3>
+                                                <p className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-muted-foreground">
+                                                    <span>{task.id}</span>
+                                                    <span aria-hidden>·</span>
+                                                    <span className="truncate">{getProjectName(task.projectId)}</span>
+                                                    {task.dueDate && (<><span aria-hidden>·</span><span className="flex items-center gap-1"><Calendar className="size-3" />{task.dueDate}</span></>)}
+                                                </p>
                                             </div>
 
-                                            {/* Title + meta */}
-                                            <div className="flex-1 min-w-0">
-                                                <div className="flex items-center gap-2.5 mb-1">
-                                                    <h3 className="text-sm font-semibold tracking-tight group-hover:text-primary transition-colors truncate">
-                                                        {task.title}
-                                                    </h3>
-                                                    <Badge variant="outline" className="shrink-0 h-4 px-1.5 text-[11px] font-mono border-primary/20 text-primary tracking-tighter">
-                                                        {getProjectName(task.projectId)}
-                                                    </Badge>
-                                                </div>
-                                                <div className="flex items-center gap-4 text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">
-                                                    <span className="flex items-center gap-1.5">
-                                                        <Calendar className="size-3" />
-                                                        {task.dueDate || "Sem data"}
-                                                    </span>
-                                                    <span className="flex items-center gap-1.5">
-                                                        <MessageSquare className="size-3" />
-                                                        2 comentários
-                                                    </span>
-                                                </div>
-                                            </div>
-
-                                            {/* Priority — fixed width, center-aligned */}
-                                            <div className="w-[110px] shrink-0 flex justify-center">
-                                                <Badge variant="outline" className={cn("text-[11px] font-semibold border px-2.5 h-5", getPriorityColor(task.priority))}>
-                                                    {task.priority}
+                                            <div className="sm:order-none">
+                                                <Badge variant="outline" className={cn("text-[11px] font-semibold px-2.5", getPriorityColor(task.priority))}>
+                                                    {PRIORITY_LABEL[task.priority] ?? task.priority}
                                                 </Badge>
                                             </div>
 
-                                            {/* Status — fixed width, center-aligned */}
-                                            <div className="w-[160px] shrink-0 flex items-center justify-center gap-2">
+                                            <div className="flex items-center gap-2 text-[13px]">
                                                 {getStatusIcon(task.status)}
-                                                <span className="text-[11px] font-semibold tracking-tight whitespace-nowrap">
-                                                    {task.status.replace(/_/g, " ")}
-                                                </span>
+                                                <span className="whitespace-nowrap">{STATUS_LABEL[task.status] ?? task.status}</span>
                                             </div>
 
-                                            {/* Actions — fixed width */}
-                                            <div className="w-[88px] shrink-0 flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 transition-all">
+                                            <div className="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">
                                                 {task.status === 'TODO' && (
                                                     <Button
                                                         variant="ghost"
                                                         size="sm"
-                                                        className="h-7 px-2.5 rounded-xl gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10"
+                                                        className="h-8 px-3 gap-1 text-[13px] text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10"
                                                         onClick={() => { startTask(task.id); router.push('/'); }}
                                                     >
-                                                        <Play className="size-3 fill-current" />
+                                                        <Play className="size-3.5 fill-current" />
                                                         Iniciar
                                                     </Button>
                                                 )}
-                                                <Button variant="ghost" size="icon" aria-label="Mais ações da tarefa" className="size-8 rounded-xl hover:bg-primary/5">
+                                                <Button variant="ghost" size="icon" aria-label="Mais ações da tarefa" className="size-8">
                                                     <MoreHorizontal className="size-4 text-muted-foreground" />
                                                 </Button>
                                             </div>
-                                        </div>
+                                        </li>
                                     ))}
-                                </div>
-                            </div>
+                                </ul>
+                            </Card>
                         ) : (
-                            <div className="flex flex-col items-center justify-center py-24 bg-card/10 border border-dashed border-border/50 rounded-[2rem]">
+                            <div className="flex flex-col items-center justify-center py-20 text-center">
                                 <div className="size-16 rounded-2xl bg-muted/20 flex items-center justify-center mb-4">
                                     <List className="size-8 text-muted-foreground" />
                                 </div>
-                                <h3 className="text-lg font-semibold font-mono tracking-tight mb-1">Nenhuma tarefa encontrada</h3>
-                                <p className="text-xs text-muted-foreground font-bold uppercase tracking-[0.04em]">Tente ajustar seus filtros ou busca</p>
+                                <h3 className="text-[17px] font-semibold mb-1">Nenhuma tarefa encontrada</h3>
+                                <p className="text-sm text-muted-foreground">Ajuste a busca ou os filtros para ver mais resultados</p>
                             </div>
                         )}
                     </div>
@@ -992,7 +961,7 @@ export function UserTaskCenter() {
                                                             </span>
                                                         )}
                                                         {ev.type === "online" && ev.link && (
-                                                            <a href={ev.link} className="flex items-center gap-1 text-[11px] font-bold text-primary/60 uppercase tracking-[0.04em] hover:text-primary transition-colors" onClick={e => e.stopPropagation()}>
+                                                            <a href={ev.link} className="inline-flex min-h-8 items-center gap-1 text-[13px] font-medium text-primary hover:underline transition-colors" onClick={e => e.stopPropagation()}>
                                                                 <ExternalLink className="size-3 shrink-0" />
                                                                 Acessar link
                                                             </a>
@@ -1102,7 +1071,7 @@ export function UserTaskCenter() {
                                                     <div className="size-12 rounded-2xl flex items-center justify-center text-2xl bg-background/60 border border-border/30 shadow-sm">
                                                         {team.emoji}
                                                     </div>
-                                                    <Badge className={cn("text-[11px] font-semibold px-2 py-0.5 border shrink-0 mt-0.5", team.badgeColor)}>
+                                                    <Badge className="shrink-0 mt-0.5 border-transparent bg-primary/10 text-primary">
                                                         {team.type === "time" ? "Time" : "Squad"}
                                                     </Badge>
                                                 </div>

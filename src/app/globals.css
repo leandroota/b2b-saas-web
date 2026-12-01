@@ -59,7 +59,7 @@
   --popover-foreground: oklch(0.2 0.006 260);
 
   /* Azul do sistema (acento único); texto branco com contraste AA */
-  --primary: oklch(0.52 0.22 258);
+  --primary: oklch(0.48 0.22 258);
   --primary-foreground: oklch(0.99 0 0);
 
   --secondary: oklch(0.955 0.003 260);
@@ -73,17 +73,17 @@
 
   --border: oklch(0.91 0.004 260);
   --input: oklch(0.91 0.004 260);
-  --ring: oklch(0.52 0.22 258);
+  --ring: oklch(0.48 0.22 258);
   --radius: 0.75rem;
 
   --sidebar: oklch(0.972 0.003 260);
   --sidebar-foreground: oklch(0.2 0.006 260);
-  --sidebar-primary: oklch(0.52 0.22 258);
+  --sidebar-primary: oklch(0.48 0.22 258);
   --sidebar-primary-foreground: oklch(0.99 0 0);
   --sidebar-accent: oklch(0.955 0.003 260);
   --sidebar-accent-foreground: oklch(0.25 0.006 260);
   --sidebar-border: oklch(0.91 0.004 260);
-  --sidebar-ring: oklch(0.52 0.22 258);
+  --sidebar-ring: oklch(0.48 0.22 258);
 }
 
 .dark {
