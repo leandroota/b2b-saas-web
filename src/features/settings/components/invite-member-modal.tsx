@@ -19,7 +19,7 @@ import {
     SelectTrigger,
     SelectValue
 } from "@/components/ui/select";
-import { Mail, Shield, UserPlus, Check } from "lucide-react";
+import { Mail, Shield, Check } from "lucide-react";
 
 interface InviteMemberModalProps {
     open: boolean;
@@ -46,75 +46,73 @@ export function InviteMemberModal({ open, onOpenChange }: InviteMemberModalProps
         }, 1200);
     };
 
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="sm:max-w-[480px] bg-card border-border p-0 overflow-hidden">
-                <DialogHeader className="p-8 border-b border-border/50 bg-card/50">
-                    <div className="size-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 mb-4">
-                        <UserPlus className="size-6 text-primary" />
-                    </div>
-                    <DialogTitle className="text-xl font-mono uppercase tracking-widest">Convidar Novo Membro</DialogTitle>
-                    <DialogDescription>
+            <DialogContent className="gap-0 overflow-hidden rounded-3xl border-border bg-card p-0 sm:max-w-[460px]">
+                <DialogHeader className="px-6 pb-4 pt-6">
+                    <DialogTitle className="text-[22px] font-bold tracking-tight">Convidar membro</DialogTitle>
+                    <DialogDescription className="text-[15px]">
                         Envie um convite por e-mail para colaborar no workspace.
                     </DialogDescription>
                 </DialogHeader>
 
-                <div className="p-8 space-y-6">
+                <div className="space-y-5 px-6 pb-6">
                     {isSuccess ? (
-                        <div className="flex flex-col items-center justify-center py-8 space-y-4 animate-in zoom-in-95 duration-300">
-                            <div className="size-16 rounded-full bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
-                                <Check className="size-8 text-emerald-500" />
+                        <div role="status" className="flex flex-col items-center justify-center space-y-3 py-8 text-center">
+                            <div className="flex size-14 items-center justify-center rounded-full bg-emerald-500/15">
+                                <Check className="size-7 text-emerald-800 dark:text-emerald-400" aria-hidden />
                             </div>
-                            <h3 className="text-lg font-bold">Convite Enviado!</h3>
-                            <p className="text-sm text-muted-foreground text-center">Um e-mail de confirmação foi enviado para <br /><strong>{email}</strong>.</p>
+                            <h3 className="text-[17px] font-semibold">Convite enviado</h3>
+                            <p className="text-sm text-muted-foreground">Enviamos um e-mail para <strong className="font-medium text-foreground">{email}</strong>.</p>
                         </div>
                     ) : (
                         <>
-                            <div className="space-y-4">
-                                <div className="space-y-2">
-                                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">E-mail do Colaborador</Label>
-                                    <div className="relative">
-                                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-                                        <Input
-                                            placeholder="exemplo@empresa.com"
-                                            className="pl-10 bg-background/50 h-11"
-                                            value={email}
-                                            onChange={(e) => setEmail(e.target.value)}
-                                        />
-                                    </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="inv-email" className="text-[15px] font-semibold">E-mail</Label>
+                                <div className="relative">
+                                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+                                    <Input
+                                        id="inv-email"
+                                        type="email"
+                                        autoFocus
+                                        placeholder="nome@empresa.com"
+                                        className="pl-10"
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                    />
                                 </div>
-
-                                <div className="space-y-2">
-                                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Cargo Inicial</Label>
-                                    <Select value={role} onValueChange={(val) => val && setRole(val)}>
-                                        <SelectTrigger className="bg-background/50 h-11">
-                                            <SelectValue placeholder="Selecione um cargo" />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            <SelectItem value="MEMBER">Membro (Colaborador)</SelectItem>
-                                            <SelectItem value="ADMIN">Administrador (Gestor)</SelectItem>
-                                        </SelectContent>
-                                    </Select>
-                                </div>
+                                {email && !emailValid && <p role="alert" className="text-[13px] font-medium text-red-700 dark:text-red-400">Digite um e-mail válido</p>}
                             </div>
 
-                            <div className="p-4 rounded-lg bg-primary/5 border border-primary/10 flex gap-3 text-xs text-primary/80">
-                                <Shield className="size-4 shrink-0" />
-                                <p>Administradores têm acesso total às configurações e faturamento do workspace.</p>
+                            <div className="space-y-2">
+                                <Label htmlFor="inv-role" className="text-[15px] font-semibold">Papel inicial</Label>
+                                <Select value={role} onValueChange={(val) => val && setRole(val)}>
+                                    <SelectTrigger id="inv-role" className="h-10 w-full rounded-xl border-transparent bg-muted">
+                                        <SelectValue placeholder="Selecione um papel">{role === "ADMIN" ? "Administrador" : "Membro"}</SelectValue>
+                                    </SelectTrigger>
+                                    <SelectContent className="rounded-2xl">
+                                        <SelectItem value="MEMBER">Membro</SelectItem>
+                                        <SelectItem value="ADMIN">Administrador</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                                {role === "ADMIN" && (
+                                    <p className="flex gap-2 text-[13px] text-muted-foreground">
+                                        <Shield className="mt-0.5 size-4 shrink-0" aria-hidden />
+                                        Administradores têm acesso total às configurações e ao faturamento do workspace.
+                                    </p>
+                                )}
                             </div>
                         </>
                     )}
                 </div>
 
                 {!isSuccess && (
-                    <DialogFooter className="p-6 bg-muted/30 border-t border-border/50">
-                        <Button variant="ghost" onClick={() => onOpenChange(false)} className="font-bold uppercase text-[10px] tracking-widest">Cancelar</Button>
-                        <Button
-                            disabled={!email || isSending}
-                            onClick={handleInvite}
-                            className="font-bold uppercase text-[10px] tracking-widest px-8"
-                        >
-                            {isSending ? "Enviando..." : "Enviar Convite"}
+                    <DialogFooter className="border-t border-border/60 bg-transparent px-6 py-4">
+                        <Button variant="ghost" onClick={() => onOpenChange(false)}>Cancelar</Button>
+                        <Button disabled={!emailValid || isSending} onClick={handleInvite} className="px-6">
+                            {isSending ? "Enviando…" : "Enviar convite"}
                         </Button>
                     </DialogFooter>
                 )}

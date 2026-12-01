@@ -192,9 +192,9 @@ export default function CommunityDetailPage() {
         return (
             <div className="flex flex-col items-center justify-center h-full gap-4">
                 <div className="text-5xl">😕</div>
-                <p className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Grupo não encontrado</p>
+                <p className="text-sm font-bold text-muted-foreground">Grupo não encontrado</p>
                 <Link href="/communities">
-                    <Button variant="ghost" className="gap-2 font-black uppercase text-[10px] tracking-widest">
+                    <Button variant="ghost" className="gap-2 font-semibold text-[11px]">
                         <ArrowLeft className="size-4" /> Voltar para Grupos
                     </Button>
                 </Link>
@@ -256,7 +256,7 @@ export default function CommunityDetailPage() {
                     <div className="pt-4 pb-2">
                         <button
                             onClick={() => router.back()}
-                            className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-white/60 hover:text-white/90 transition-colors"
+                            className="flex min-h-8 items-center gap-1.5 text-[13px] font-medium text-white/80 hover:text-white transition-colors"
                         >
                             <ArrowLeft className="size-3.5" />
                             Grupos
@@ -264,33 +264,33 @@ export default function CommunityDetailPage() {
                     </div>
 
                     {/* Community identity */}
-                    <div className="flex items-end justify-between gap-6 pb-6 pt-2">
-                        <div className="flex items-end gap-5">
+                    <div className="flex flex-col gap-5 pb-6 pt-2 md:flex-row md:items-end md:justify-between md:gap-6">
+                        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:gap-5">
                             {/* Big emoji */}
-                            <div className="size-20 rounded-3xl bg-white/10 border border-white/20 backdrop-blur-sm flex items-center justify-center text-5xl shadow-2xl shrink-0">
+                            <div className="size-16 sm:size-20 rounded-3xl bg-white/10 border border-white/20 backdrop-blur-sm flex items-center justify-center text-4xl sm:text-5xl shadow-2xl shrink-0">
                                 {community.emoji}
                             </div>
                             <div className="pb-1">
                                 <div className="flex items-center gap-2 mb-1">
-                                    <span className="text-[9px] font-black uppercase tracking-[0.2em] text-white/50">
+                                    <span className="text-[13px] font-medium text-white/80">
                                         {community.category}
                                     </span>
                                     {community.isPrivate && (
-                                        <span className="flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-white/40">
+                                        <span className="flex items-center gap-1 text-[11px] font-semibold text-white/75">
                                             <Lock className="size-2.5" /> Privado
                                         </span>
                                     )}
                                 </div>
-                                <h1 className="text-2xl font-black uppercase tracking-tight text-white leading-none mb-2">
+                                <h1 className="text-[28px] sm:text-[34px] font-bold tracking-tight text-white leading-tight mb-2">
                                     {community.name}
                                 </h1>
-                                <p className="text-sm text-white/70 font-medium leading-relaxed max-w-xl">
+                                <p className="text-[15px] text-white/85 leading-relaxed max-w-xl">
                                     {community.description}
                                 </p>
                                 {community.tags.length > 0 && (
                                     <div className="flex flex-wrap gap-1.5 mt-3">
                                         {community.tags.map(tag => (
-                                            <span key={tag} className="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md bg-white/10 text-white/60 border border-white/10">
+                                            <span key={tag} className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-white/15 text-white/90">
                                                 #{tag}
                                             </span>
                                         ))}
@@ -300,17 +300,17 @@ export default function CommunityDetailPage() {
                         </div>
 
                         {/* Stats + action */}
-                        <div className="flex flex-col items-end gap-3 shrink-0 pb-1">
-                            <div className="flex items-center gap-4">
-                                <span className="flex items-center gap-1.5 text-[10px] font-bold text-white/60">
+                        <div className="flex flex-col items-start gap-3 shrink-0 pb-1 md:items-end">
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                                <span className="flex items-center gap-1.5 text-[13px] font-medium text-white/85">
                                     <Users className="size-3.5" />
                                     {community.memberCount} membros
                                 </span>
-                                <span className="flex items-center gap-1.5 text-[10px] font-bold text-white/60">
+                                <span className="flex items-center gap-1.5 text-[13px] font-medium text-white/85">
                                     <MessageSquare className="size-3.5" />
                                     {posts.length} posts
                                 </span>
-                                <span className="flex items-center gap-1.5 text-[10px] font-bold text-white/60">
+                                <span className="flex items-center gap-1.5 text-[13px] font-medium text-white/85">
                                     <Calendar className="size-3.5" />
                                     {upcomingEvents.length} eventos
                                 </span>
@@ -318,19 +318,17 @@ export default function CommunityDetailPage() {
                             {isJoined ? (
                                 <Button
                                     variant="outline"
-                                    size="sm"
                                     onClick={() => leaveCommunity(community.id)}
-                                    className="h-9 px-5 rounded-xl font-black uppercase text-[10px] tracking-widest bg-white/10 border-white/20 text-white hover:bg-red-500/20 hover:border-red-400/40 hover:text-red-300 transition-all"
+                                    className="px-5 bg-white/10 border-white/25 text-white hover:bg-white/20 hover:text-white"
                                 >
-                                    Sair do Grupo
+                                    Sair do grupo
                                 </Button>
                             ) : (
                                 <Button
-                                    size="sm"
                                     onClick={() => joinCommunity(community.id)}
-                                    className="h-9 px-5 rounded-xl bg-white text-black font-black uppercase text-[10px] tracking-widest hover:bg-white/90 shadow-lg"
+                                    className="px-5 bg-white text-black hover:bg-white/90"
                                 >
-                                    <Plus className="size-3.5 mr-1.5" />
+                                    <Plus className="size-4" />
                                     Participar
                                 </Button>
                             )}
@@ -340,28 +338,22 @@ export default function CommunityDetailPage() {
             </div>
 
             {/* ── Sticky tab bar ────────────────────────────────────────────── */}
-            <div className="shrink-0 border-b border-border/50 bg-background/90 backdrop-blur-md sticky top-0 z-10">
-                <div className="max-w-[1440px] mx-auto px-6 sm:px-8">
-                    <div className="flex items-center gap-1">
+            <div className="shrink-0 bg-background/80 backdrop-blur-xl sticky top-0 z-10">
+                <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-3">
+                    <div role="tablist" aria-label="Seções do grupo" className="flex w-fit max-w-full items-center gap-1 overflow-x-auto scrollbar-hide rounded-full bg-muted p-1">
                         {TABS.map(t => (
                             <button
                                 key={t.key}
+                                role="tab"
+                                aria-selected={tab === t.key}
                                 onClick={() => setTab(t.key)}
                                 className={cn(
-                                    "flex items-center gap-2 px-4 py-3.5 text-[10px] font-black uppercase tracking-widest transition-all relative",
-                                    tab === t.key
-                                        ? "text-primary"
-                                        : "text-muted-foreground hover:text-foreground"
+                                    "flex h-9 shrink-0 items-center gap-2 rounded-full px-4 text-[13px] font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                                    tab === t.key ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
                                 )}
                             >
-                                <t.icon className="size-3.5" />
+                                <t.icon className="size-4" />
                                 {t.label}
-                                {tab === t.key && (
-                                    <motion.div
-                                        layoutId="tab-indicator"
-                                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-t-full"
-                                    />
-                                )}
                             </button>
                         ))}
                     </div>
@@ -389,27 +381,27 @@ export default function CommunityDetailPage() {
 
                                         {/* Composer */}
                                         {isJoined && (
-                                            <Card className="border-border/50 bg-card/50">
-                                                <CardContent className="p-4 space-y-3">
+                                            <Card className="py-0">
+                                                <CardContent className="p-5 space-y-3">
                                                     <div className="flex gap-3">
                                                         <Avatar className="size-9 shrink-0 mt-0.5">
                                                             <AvatarImage src={`https://i.pravatar.cc/100?u=${currentUser.id}`} />
-                                                            <AvatarFallback className="text-xs font-black">{currentUser.name[0]}</AvatarFallback>
+                                                            <AvatarFallback className="text-xs font-semibold">{currentUser.name[0]}</AvatarFallback>
                                                         </Avatar>
                                                         <textarea
                                                             value={postContent}
                                                             onChange={e => setPostContent(e.target.value)}
                                                             placeholder={`Compartilhe algo com ${community.name}...`}
-                                                            className="flex-1 min-h-[80px] resize-none rounded-xl border border-border/50 bg-background/50 p-3 text-sm font-medium placeholder:text-muted-foreground/30 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/30 transition-all"
+                                                            className="flex-1 min-h-[72px] resize-none rounded-2xl bg-muted px-4 py-3 text-sm placeholder:text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                                         />
                                                     </div>
                                                     <div className="flex justify-end">
                                                         <Button
                                                             onClick={handlePost}
                                                             disabled={!postContent.trim()}
-                                                            className="h-8 px-4 rounded-xl bg-primary text-primary-foreground text-[10px] font-black uppercase tracking-widest gap-2 disabled:opacity-30"
+                                                            className="px-5 disabled:opacity-40"
                                                         >
-                                                            <Send className="size-3" />
+                                                            <Send className="size-4" />
                                                             Publicar
                                                         </Button>
                                                     </div>
@@ -421,7 +413,7 @@ export default function CommunityDetailPage() {
                                         {posts.length === 0 ? (
                                             <div className="flex flex-col items-center py-20 gap-3">
                                                 <span className="text-5xl">{community.emoji}</span>
-                                                <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/40">
+                                                <p className="text-xs font-semibold text-muted-foreground">
                                                     {isJoined ? "Seja o primeiro a postar!" : "Entre no grupo para ver e criar posts"}
                                                 </p>
                                             </div>
@@ -436,16 +428,16 @@ export default function CommunityDetailPage() {
                                                                 <div className="flex items-center gap-3">
                                                                     <Avatar className="size-9">
                                                                         <AvatarImage src={`https://i.pravatar.cc/100?u=${post.userId}`} />
-                                                                        <AvatarFallback className="text-xs font-black">{post.userName[0]}</AvatarFallback>
+                                                                        <AvatarFallback className="text-xs font-semibold">{post.userName[0]}</AvatarFallback>
                                                                     </Avatar>
                                                                     <div>
-                                                                        <p className="text-[11px] font-black uppercase tracking-tight">{post.userName}</p>
-                                                                        <p className="text-[9px] font-bold text-muted-foreground/50 uppercase tracking-widest">
+                                                                        <p className="text-[11px] font-semibold tracking-tight">{post.userName}</p>
+                                                                        <p className="text-xs font-medium text-muted-foreground">
                                                                             {post.userRole} · {formatDistanceToNow(new Date(post.createdAt), { addSuffix: true, locale: ptBR })}
                                                                         </p>
                                                                     </div>
                                                                 </div>
-                                                                <button className="size-7 rounded-lg flex items-center justify-center text-muted-foreground/30 hover:text-muted-foreground transition-colors">
+                                                                <button className="size-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-muted-foreground transition-colors">
                                                                     <Bookmark className="size-3.5" />
                                                                 </button>
                                                             </div>
@@ -482,7 +474,7 @@ export default function CommunityDetailPage() {
                                                                                         preload="metadata"
                                                                                     />
                                                                                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                                                                        <div className="size-12 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all">
+                                                                                        <div className="size-12 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 transition-all">
                                                                                             <Play className="size-5 text-white ml-0.5" />
                                                                                         </div>
                                                                                     </div>
@@ -507,20 +499,20 @@ export default function CommunityDetailPage() {
                                                                 <button
                                                                     onClick={() => toggleLike(post.id)}
                                                                     className={cn(
-                                                                        "flex items-center gap-1.5 h-8 px-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all",
+                                                                        "flex items-center gap-1.5 h-8 px-3 rounded-xl text-[11px] font-semibold transition-all",
                                                                         liked
-                                                                            ? "text-red-500 bg-red-500/10"
+                                                                            ? "text-red-700 dark:text-red-400 bg-red-500/10"
                                                                             : "text-muted-foreground hover:text-red-500 hover:bg-red-500/10"
                                                                     )}
                                                                 >
                                                                     <Heart className={cn("size-3.5", liked && "fill-current")} />
                                                                     {post.likesCount + (liked ? 1 : 0)}
                                                                 </button>
-                                                                <button className="flex items-center gap-1.5 h-8 px-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all">
+                                                                <button className="flex items-center gap-1.5 h-8 px-3 rounded-xl text-[11px] font-semibold text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all">
                                                                     <MessageSquare className="size-3.5" />
                                                                     {post.commentsCount}
                                                                 </button>
-                                                                <button className="flex items-center gap-1.5 h-8 px-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-all ml-auto">
+                                                                <button className="flex items-center gap-1.5 h-8 px-3 rounded-xl text-[11px] font-semibold text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-all ml-auto">
                                                                     <Share2 className="size-3.5" />
                                                                     Compartilhar
                                                                 </button>
@@ -540,8 +532,8 @@ export default function CommunityDetailPage() {
                                             <Card className="border-border/40 bg-card/30">
                                                 <CardContent className="p-4">
                                                     <div className="flex items-center justify-between mb-3">
-                                                        <p className="text-[10px] font-black uppercase tracking-widest text-primary">Próximos eventos</p>
-                                                        <button onClick={() => setTab("agenda")} className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40 hover:text-primary transition-colors flex items-center gap-1">
+                                                        <p className="text-[15px] font-semibold text-foreground">Próximos eventos</p>
+                                                        <button onClick={() => setTab("agenda")} className="min-h-8 text-[13px] font-medium text-primary hover:underline transition-colors flex items-center gap-1">
                                                             Ver todos <ChevronRight className="size-2.5" />
                                                         </button>
                                                     </div>
@@ -550,16 +542,16 @@ export default function CommunityDetailPage() {
                                                             <div key={ev.id} className="flex gap-3 p-2.5 rounded-xl bg-muted/20 hover:bg-muted/40 transition-colors cursor-pointer" onClick={() => setTab("agenda")}>
                                                                 <div className={cn(
                                                                     "size-8 rounded-xl flex items-center justify-center shrink-0",
-                                                                    ev.type === "online" ? "bg-blue-500/10" : "bg-emerald-500/10"
+                                                                    ev.type === "online" ? "bg-primary/10" : "bg-emerald-500/10"
                                                                 )}>
                                                                     {ev.type === "online"
-                                                                        ? <Monitor className="size-4 text-blue-500" />
-                                                                        : <MapPin className="size-4 text-emerald-500" />
+                                                                        ? <Monitor className="size-4 text-primary" />
+                                                                        : <MapPin className="size-4 text-emerald-700 dark:text-emerald-400" />
                                                                     }
                                                                 </div>
                                                                 <div className="min-w-0">
-                                                                    <p className="text-[10px] font-black uppercase tracking-tight line-clamp-1">{ev.title}</p>
-                                                                    <p className="text-[9px] font-bold text-muted-foreground/50 uppercase tracking-widest mt-0.5">
+                                                                    <p className="text-[11px] font-semibold tracking-tight line-clamp-1">{ev.title}</p>
+                                                                    <p className="text-xs font-medium text-muted-foreground mt-0.5">
                                                                         {format(ev.date, "dd/MM", { locale: ptBR })} · {ev.time}
                                                                     </p>
                                                                 </div>
@@ -574,8 +566,8 @@ export default function CommunityDetailPage() {
                                         <Card className="border-border/40 bg-card/30">
                                             <CardContent className="p-4">
                                                 <div className="flex items-center justify-between mb-3">
-                                                    <p className="text-[10px] font-black uppercase tracking-widest">Membros</p>
-                                                    <button onClick={() => setTab("membros")} className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40 hover:text-primary transition-colors flex items-center gap-1">
+                                                    <p className="text-[11px] font-semibold">Membros</p>
+                                                    <button onClick={() => setTab("membros")} className="min-h-8 text-[13px] font-medium text-primary hover:underline transition-colors flex items-center gap-1">
                                                         Ver todos <ChevronRight className="size-2.5" />
                                                     </button>
                                                 </div>
@@ -585,16 +577,16 @@ export default function CommunityDetailPage() {
                                                             <div className="relative shrink-0">
                                                                 <Avatar className="size-7">
                                                                     <AvatarImage src={`https://i.pravatar.cc/100?u=${m.id}`} />
-                                                                    <AvatarFallback className="text-[9px] font-black">{m.name[0]}</AvatarFallback>
+                                                                    <AvatarFallback className="text-[11px] font-semibold">{m.name[0]}</AvatarFallback>
                                                                 </Avatar>
                                                                 {m.online && <span className="absolute bottom-0 right-0 size-2 rounded-full bg-emerald-500 border-2 border-background" />}
                                                             </div>
                                                             <div className="min-w-0 flex-1">
-                                                                <p className="text-[10px] font-black uppercase tracking-tight truncate">{m.name}</p>
-                                                                <p className="text-[8px] font-bold text-muted-foreground/40 uppercase tracking-widest truncate">{m.role}</p>
+                                                                <p className="text-[11px] font-semibold tracking-tight truncate">{m.name}</p>
+                                                                <p className="text-xs font-medium text-muted-foreground truncate">{m.role}</p>
                                                             </div>
                                                             {m.online && (
-                                                                <span className="text-[8px] font-black uppercase tracking-widest text-emerald-500">online</span>
+                                                                <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">online</span>
                                                             )}
                                                         </div>
                                                     ))}
@@ -611,12 +603,12 @@ export default function CommunityDetailPage() {
                                     {allMedia.length === 0 ? (
                                         <div className="flex flex-col items-center py-24 gap-3">
                                             <ImageIcon className="size-12 text-muted-foreground/15" />
-                                            <p className="text-xs font-black uppercase tracking-widest text-muted-foreground/30">Nenhuma mídia compartilhada</p>
+                                            <p className="text-xs font-semibold text-muted-foreground">Nenhuma mídia compartilhada</p>
                                         </div>
                                     ) : (
                                         <>
                                             <div className="flex items-center justify-between mb-5">
-                                                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">
+                                                <p className="text-[11px] font-semibold text-muted-foreground">
                                                     {allMedia.length} arquivo{allMedia.length !== 1 ? "s" : ""} compartilhado{allMedia.length !== 1 ? "s" : ""}
                                                 </p>
                                             </div>
@@ -630,7 +622,7 @@ export default function CommunityDetailPage() {
                                                         {m.type === "video" ? (
                                                             <div className="w-full h-full flex items-center justify-center bg-black/50">
                                                                 <Video className="size-8 text-white/50" />
-                                                                <span className="absolute bottom-2 left-2 text-[8px] font-black uppercase tracking-widest text-white/60 bg-black/40 px-1.5 py-0.5 rounded-md">Vídeo</span>
+                                                                <span className="absolute bottom-2 left-2 text-[11px] font-semibold text-white/60 bg-black/40 px-1.5 py-0.5 rounded-md">Vídeo</span>
                                                             </div>
                                                         ) : (
                                                             <img
@@ -639,13 +631,13 @@ export default function CommunityDetailPage() {
                                                                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                                                             />
                                                         )}
-                                                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all flex items-end p-2 opacity-0 group-hover:opacity-100">
+                                                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all flex items-end p-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100">
                                                             <div className="flex items-center gap-1.5">
                                                                 <Avatar className="size-5">
                                                                     <AvatarImage src={`https://i.pravatar.cc/100?u=${m.post.userId}`} />
-                                                                    <AvatarFallback className="text-[7px] font-black">{m.post.userName[0]}</AvatarFallback>
+                                                                    <AvatarFallback className="text-[7px] font-semibold">{m.post.userName[0]}</AvatarFallback>
                                                                 </Avatar>
-                                                                <span className="text-[8px] font-black text-white/80 uppercase tracking-wide">{m.post.userName.split(" ")[0]}</span>
+                                                                <span className="text-[11px] font-semibold text-white/80">{m.post.userName.split(" ")[0]}</span>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -662,15 +654,15 @@ export default function CommunityDetailPage() {
 
                                     {/* Upcoming */}
                                     <div>
-                                        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary mb-4">
+                                        <p className="text-[11px] font-semibold text-primary mb-4">
                                             Próximos eventos · {upcomingEvents.length}
                                         </p>
                                         {upcomingEvents.length === 0 ? (
                                             <div className="flex flex-col items-center py-12 gap-3 border border-dashed border-border/40 rounded-2xl">
                                                 <Calendar className="size-8 text-muted-foreground/15" />
-                                                <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/30">Nenhum evento agendado</p>
+                                                <p className="text-[11px] font-semibold text-muted-foreground">Nenhum evento agendado</p>
                                                 {isJoined && (
-                                                    <button className="flex items-center gap-2 h-8 px-4 rounded-xl border border-border/50 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:border-primary/30 hover:text-primary transition-all">
+                                                    <button className="flex items-center gap-2 h-8 px-4 rounded-xl border border-border/50 text-[11px] font-semibold text-muted-foreground hover:border-primary/30 hover:text-primary transition-all">
                                                         <Plus className="size-3.5" />
                                                         Criar evento
                                                     </button>
@@ -698,7 +690,7 @@ export default function CommunityDetailPage() {
                                     {/* Past */}
                                     {pastEvents.length > 0 && (
                                         <div>
-                                            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/40 mb-4">
+                                            <p className="text-[11px] font-semibold text-muted-foreground mb-4">
                                                 Eventos anteriores · {pastEvents.length}
                                             </p>
                                             <div className="space-y-3">
@@ -716,10 +708,10 @@ export default function CommunityDetailPage() {
                                 <div>
                                     <div className="flex items-center justify-between mb-5">
                                         <div>
-                                            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">
+                                            <p className="text-[11px] font-semibold text-muted-foreground">
                                                 {community.memberCount} membros
                                             </p>
-                                            <p className="text-[9px] font-bold text-emerald-500/70 uppercase tracking-widest mt-0.5">
+                                            <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400 mt-0.5">
                                                 {members.filter(m => m.online).length} online agora
                                             </p>
                                         </div>
@@ -733,18 +725,18 @@ export default function CommunityDetailPage() {
                                                 <div className="relative">
                                                     <Avatar className="size-14 border-2 border-border/30 group-hover:border-primary/30 transition-all">
                                                         <AvatarImage src={`https://i.pravatar.cc/100?u=${m.id}`} />
-                                                        <AvatarFallback className="text-sm font-black">{m.name[0]}</AvatarFallback>
+                                                        <AvatarFallback className="text-sm font-semibold">{m.name[0]}</AvatarFallback>
                                                     </Avatar>
                                                     {m.online && (
                                                         <span className="absolute bottom-0.5 right-0.5 size-3 rounded-full bg-emerald-500 border-2 border-background" />
                                                     )}
                                                 </div>
                                                 <div className="text-center">
-                                                    <p className="text-[10px] font-black uppercase tracking-tight leading-tight">{m.name}</p>
-                                                    <p className="text-[8px] font-bold text-muted-foreground/40 uppercase tracking-widest mt-0.5 leading-tight">{m.role}</p>
+                                                    <p className="text-[11px] font-semibold tracking-tight leading-tight">{m.name}</p>
+                                                    <p className="text-xs font-medium text-muted-foreground mt-0.5 leading-tight">{m.role}</p>
                                                 </div>
                                                 {m.online && (
-                                                    <span className="text-[8px] font-black uppercase tracking-widest text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                                                    <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
                                                         online
                                                     </span>
                                                 )}
@@ -807,13 +799,13 @@ function EventCard({
         )}>
             {/* Date block */}
             <div className="shrink-0 w-12 flex flex-col items-center justify-center text-center">
-                <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">
+                <span className="text-[11px] font-semibold text-muted-foreground">
                     {format(event.date, "MMM", { locale: ptBR })}
                 </span>
-                <span className="text-2xl font-black font-mono leading-none">
+                <span className="text-2xl font-semibold font-mono leading-none">
                     {format(event.date, "dd")}
                 </span>
-                <span className="text-[9px] font-bold text-muted-foreground/40">
+                <span className="text-xs font-medium text-muted-foreground">
                     {format(event.date, "EEE", { locale: ptBR })}
                 </span>
             </div>
@@ -826,10 +818,10 @@ function EventCard({
                     <div>
                         <div className="flex items-center gap-2 mb-1">
                             <span className={cn(
-                                "flex items-center gap-1 text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full",
+                                "flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full",
                                 event.type === "online"
-                                    ? "bg-blue-500/10 text-blue-500"
-                                    : "bg-emerald-500/10 text-emerald-500"
+                                    ? "bg-primary/10 text-primary"
+                                    : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
                             )}>
                                 {event.type === "online"
                                     ? <><Monitor className="size-2.5" /> Online</>
@@ -837,15 +829,15 @@ function EventCard({
                                 }
                             </span>
                         </div>
-                        <p className="text-sm font-black uppercase tracking-tight leading-snug">{event.title}</p>
+                        <p className="text-sm font-semibold tracking-tight leading-snug">{event.title}</p>
                     </div>
                     {!past && (
                         <button
                             onClick={onToggleRsvp}
                             className={cn(
-                                "shrink-0 flex items-center gap-1.5 h-7 px-3 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all",
+                                "shrink-0 flex items-center gap-1.5 h-7 px-3 rounded-xl text-[11px] font-semibold transition-all",
                                 rsvpd
-                                    ? "bg-emerald-500/15 text-emerald-500 border border-emerald-500/20 hover:bg-red-500/10 hover:text-red-400 hover:border-red-400/20"
+                                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 hover:bg-red-500/10 hover:text-red-400 hover:border-red-400/20"
                                     : "border border-border/50 text-muted-foreground hover:border-primary/30 hover:text-primary"
                             )}
                         >
@@ -854,21 +846,21 @@ function EventCard({
                     )}
                 </div>
 
-                <p className="text-[11px] font-medium text-muted-foreground/60 leading-relaxed mb-2 line-clamp-2">
+                <p className="text-[11px] font-medium text-muted-foreground leading-relaxed mb-2 line-clamp-2">
                     {event.description}
                 </p>
 
                 <div className="flex items-center gap-3 flex-wrap">
-                    <span className="flex items-center gap-1 text-[9px] font-bold text-muted-foreground/40 uppercase tracking-widest">
+                    <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground">
                         <Clock className="size-3" />
                         {event.time} · {event.duration}
                     </span>
-                    <span className="flex items-center gap-1 text-[9px] font-bold text-muted-foreground/40 uppercase tracking-widest">
+                    <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground">
                         <Users className="size-3" />
                         {event.rsvpCount} confirmados
                     </span>
                     {event.location && (
-                        <span className="flex items-center gap-1 text-[9px] font-bold text-muted-foreground/40 uppercase tracking-widest">
+                        <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground">
                             <MapPin className="size-3" />
                             {event.location}
                         </span>
@@ -879,7 +871,7 @@ function EventCard({
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={e => e.stopPropagation()}
-                            className="flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-blue-500/60 hover:text-blue-500 transition-colors"
+                            className="flex min-h-8 items-center gap-1 text-[13px] font-medium text-primary hover:underline transition-colors"
                         >
                             <Monitor className="size-3" />
                             Acessar link

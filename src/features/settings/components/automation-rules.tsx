@@ -60,12 +60,12 @@ export function AutomationRules() {
         <div className="space-y-6">
             <div className="flex items-center justify-between">
                 <div className="space-y-1">
-                    <h3 className="text-xl font-mono font-bold uppercase tracking-tight">Motor de Regras</h3>
-                    <p className="text-sm text-muted-foreground font-medium">Automatize tarefas repetitivas com lógica If-This-Then-That.</p>
+                    <h3 className="text-xl font-mono font-bold tracking-tight">Motor de Regras</h3>
+                    <p className="text-sm text-muted-foreground font-medium">Automatize tarefas repetitivas com regras do tipo "quando acontecer isto, faça aquilo".</p>
                 </div>
-                <Button className="gap-2 h-11 font-bold uppercase tracking-widest text-[10px] px-8 bg-primary/90 hover:bg-primary transition-all">
+                <Button className="gap-2 h-11 font-bold text-[11px] px-8 bg-primary/90 hover:bg-primary transition-all">
                     <Plus className="size-4" />
-                    Nova Automação
+                    Nova automação
                 </Button>
             </div>
 
@@ -86,31 +86,32 @@ export function AutomationRules() {
                                 <div className="space-y-1 flex-1">
                                     <div className="flex items-center gap-3">
                                         <h4 className="font-bold text-base tracking-tight">{rule.name}</h4>
-                                        <Badge variant="outline" className="text-[9px] uppercase font-mono py-0 h-4 border-muted-foreground/20 text-muted-foreground">
+                                        <Badge variant="outline" className="text-[11px] font-mono py-0 h-4 border-muted-foreground/20 text-muted-foreground">
                                             {rule.category}
                                         </Badge>
                                     </div>
                                     <div className="flex items-center gap-3 text-xs text-muted-foreground font-medium">
-                                        <span className="bg-muted px-2 py-0.5 rounded border border-border/50">If</span>
+                                        <span className="rounded-md bg-muted px-2 py-0.5">Quando</span>
                                         <span className="text-foreground/80">{rule.trigger}</span>
-                                        <ArrowRight className="size-3 text-primary/50" />
-                                        <span className="bg-muted px-2 py-0.5 rounded border border-border/50">Then</span>
+                                        <ArrowRight className="size-3 text-primary" />
+                                        <span className="rounded-md bg-muted px-2 py-0.5">Então</span>
                                         <span className="text-foreground/80">{rule.action}</span>
                                     </div>
                                 </div>
                             </div>
                             <div className="flex items-center gap-4 border-l border-border/50 pl-6 shrink-0">
                                 <div className="flex flex-col items-end gap-1.5 min-w-[80px]">
-                                    <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">
-                                        {rule.enabled ? "Ativo" : "Inativo"}
+                                    <span className="text-xs font-medium text-muted-foreground">
+                                        {rule.enabled ? "Ativa" : "Inativa"}
                                     </span>
                                     <Switch
                                         checked={rule.enabled}
                                         onCheckedChange={() => toggleRule(rule.id)}
+                                        aria-label={`${rule.enabled ? "Desativar" : "Ativar"} regra ${rule.name}`}
                                         className="data-[state=checked]:bg-primary"
                                     />
                                 </div>
-                                <Button variant="ghost" size="icon-xs" className="size-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10">
+                                <Button variant="ghost" size="icon" aria-label={`Excluir regra ${rule.name}`} className="text-muted-foreground hover:text-red-700 dark:hover:text-red-400">
                                     <Trash2 className="size-4" />
                                 </Button>
                             </div>
@@ -129,7 +130,7 @@ export function AutomationRules() {
                     <div className="space-y-2">
                         <div className="flex items-center gap-2 text-primary">
                             <Workflow className="size-5" />
-                            <span className="text-xs font-mono font-bold uppercase tracking-[0.2em]">Visual Builder (BETA)</span>
+                            <span className="text-xs font-mono font-bold">Visual Builder (BETA)</span>
                         </div>
                         <h3 className="text-2xl font-bold tracking-tight">Crie fluxos complexos em segundos</h3>
                         <p className="text-muted-foreground text-sm max-w-xl leading-relaxed">
@@ -139,37 +140,37 @@ export function AutomationRules() {
 
                     <div className="flex flex-wrap items-center gap-4">
                         <div className="p-4 rounded-2xl bg-card border border-border/50 shadow-xl flex items-center gap-4 min-w-[200px]">
-                            <div className="size-10 rounded-xl bg-orange-500/10 flex items-center justify-center border border-orange-500/20">
-                                <Clock className="size-5 text-orange-500" />
+                            <div className="size-10 rounded-xl bg-amber-500/10 flex items-center justify-center border border-amber-500/20">
+                                <Clock className="size-5 text-amber-800 dark:text-amber-400" />
                             </div>
                             <div className="space-y-0.5">
-                                <p className="text-[10px] font-bold text-muted-foreground uppercase">Gatilho</p>
+                                <p className="text-[11px] font-bold text-muted-foreground">Gatilho</p>
                                 <p className="text-xs font-bold">Todo Dia às 09:00</p>
                             </div>
                         </div>
                         <ArrowRight className="size-5 text-primary/30 shrink-0" />
                         <div className="p-4 rounded-2xl bg-card border border-border/50 shadow-xl flex items-center gap-4 min-w-[200px]">
-                            <div className="size-10 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
-                                <AlertCircle className="size-5 text-blue-500" />
+                            <div className="size-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+                                <AlertCircle className="size-5 text-primary" />
                             </div>
                             <div className="space-y-0.5">
-                                <p className="text-[10px] font-bold text-muted-foreground uppercase">Condição</p>
+                                <p className="text-[11px] font-bold text-muted-foreground">Condição</p>
                                 <p className="text-xs font-bold">Se houver atrasos</p>
                             </div>
                         </div>
                         <ArrowRight className="size-5 text-primary/30 shrink-0" />
-                        <div className="p-4 rounded-2xl bg-primary border border-primary/20 shadow-xl shadow-primary/20 flex items-center gap-4 min-w-[200px]">
+                        <div className="p-4 rounded-2xl bg-primary border border-primary/20 shadow-sm flex items-center gap-4 min-w-[200px]">
                             <div className="size-10 rounded-xl bg-white/20 flex items-center justify-center border border-white/20">
-                                <Zap className="size-5 text-white" />
+                                <Zap className="size-5 text-primary-foreground" />
                             </div>
                             <div className="space-y-0.5">
-                                <p className="text-[10px] font-bold text-white/70 uppercase">Ação</p>
-                                <p className="text-xs font-bold text-white">Resumir p/ Discord</p>
+                                <p className="text-xs font-medium text-primary-foreground/85">Ação</p>
+                                <p className="text-[13px] font-semibold text-primary-foreground">Resumir no Discord</p>
                             </div>
                         </div>
                     </div>
 
-                    <Button variant="default" className="font-bold uppercase text-[10px] tracking-widest px-8 shadow-lg shadow-primary/20">
+                    <Button variant="default" className="font-bold text-[11px] px-8 shadow-sm">
                         Começar a Desenhar Planos
                     </Button>
                 </div>

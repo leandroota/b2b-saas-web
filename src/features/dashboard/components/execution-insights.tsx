@@ -54,14 +54,14 @@ export function ExecutionInsights({ projectId }: { projectId?: string }) {
                 <div className="space-y-4">
                     <div className="flex items-center gap-2 px-1">
                         <Target className="size-3.5 text-primary" />
-                        <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Metas da Semana</h3>
+                        <h3 className="text-[11px] font-semibold text-muted-foreground">Metas da Semana</h3>
                     </div>
 
                     <div className="p-6 rounded-[2rem] bg-primary/5 border border-primary/10 space-y-4 relative overflow-hidden group hover:bg-primary/[0.08] transition-colors cursor-pointer">
                         <div className="flex items-center justify-between">
                             <div className="space-y-1">
-                                <p className="text-[10px] font-bold text-primary uppercase tracking-widest">Performance</p>
-                                <h4 className="text-2xl font-black font-mono tracking-tighter">82<span className="text-primary text-sm">%</span></h4>
+                                <p className="text-[11px] font-bold text-primary uppercase tracking-[0.04em]">Performance</p>
+                                <h4 className="text-2xl font-semibold font-mono tracking-tighter">82<span className="text-primary text-sm">%</span></h4>
                             </div>
                             <div className="size-10 rounded-2xl bg-primary/20 flex items-center justify-center">
                                 <Zap className="size-5 text-primary animate-pulse" />
@@ -69,7 +69,7 @@ export function ExecutionInsights({ projectId }: { projectId?: string }) {
                         </div>
 
                         <div className="space-y-2">
-                            <div className="flex items-center justify-between text-[8px] font-black uppercase tracking-widest opacity-60">
+                            <div className="flex items-center justify-between text-[11px] font-semibold opacity-60">
                                 <span>Sprint Completion</span>
                                 <span>24/30 Tasks</span>
                             </div>
@@ -83,26 +83,26 @@ export function ExecutionInsights({ projectId }: { projectId?: string }) {
                     <div className="flex items-center justify-between px-1">
                         <div className="flex items-center gap-2">
                             <Activity className="size-3.5 text-primary" />
-                            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Status do Projeto</h3>
+                            <h3 className="text-[11px] font-semibold text-muted-foreground">Status do Projeto</h3>
                         </div>
-                        <Badge variant="outline" className="text-[8px] font-black bg-emerald-500/10 text-emerald-500 border-emerald-500/20 px-1.5 h-4">SAUDÁVEL</Badge>
+                        <Badge variant="outline" className="text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20 px-1.5 h-4">SAUDÁVEL</Badge>
                     </div>
 
-                    <div className="p-6 rounded-[2rem] bg-background border border-border shadow-2xl shadow-primary/5 space-y-6">
+                    <div className="p-6 rounded-[2rem] bg-background border border-border shadow-sm space-y-6">
                         <div className="space-y-2 text-center">
-                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Progresso Total</p>
-                            <h4 className="text-4xl font-black font-mono tracking-tighter" aria-live="polite">{progress.percent}<span className="text-primary text-xl">%</span></h4>
+                            <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">Progresso Total</p>
+                            <h4 className="text-4xl font-bold font-mono tracking-tighter" aria-live="polite">{progress.percent}<span className="text-primary text-xl">%</span></h4>
                             <Progress value={progress.percent} className="h-1.5" />
                         </div>
 
                         <div className="grid grid-cols-2 gap-4">
                             <div className="p-3 rounded-2xl bg-muted/30 text-center space-y-1">
-                                <p className="text-2xl font-black font-mono">{progress.open}</p>
-                                <p className="text-[8px] font-black uppercase tracking-widest text-muted-foreground">Abertos</p>
+                                <p className="text-2xl font-semibold font-mono">{progress.open}</p>
+                                <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">Abertos</p>
                             </div>
                             <div className="p-3 rounded-2xl bg-muted/30 text-center space-y-1">
-                                <p className="text-2xl font-black font-mono">{progress.done}</p>
-                                <p className="text-[8px] font-black uppercase tracking-widest text-muted-foreground">Fechados</p>
+                                <p className="text-2xl font-semibold font-mono">{progress.done}</p>
+                                <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">Fechados</p>
                             </div>
                         </div>
                     </div>
@@ -111,24 +111,24 @@ export function ExecutionInsights({ projectId }: { projectId?: string }) {
                 {/* 2. Upcoming Milestones */}
                 <div className="space-y-4">
                     <div className="flex items-center gap-2 px-1">
-                        <Rocket className="size-3.5 text-orange-500" />
-                        <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Próximas Entregas</h3>
+                        <Rocket className="size-3.5 text-amber-800 dark:text-amber-400" />
+                        <h3 className="text-[11px] font-semibold text-muted-foreground">Próximas Entregas</h3>
                     </div>
 
                     <div className="space-y-2">
                         {[
-                            { title: "Doc. de API V2", time: "Hoje, 17:00", color: "text-rose-500", bg: "bg-rose-500/5", border: "border-rose-500/20" },
-                            { title: "Reunião Retrospectiva", time: "Amanhã, 10:00", color: "text-indigo-500", bg: "bg-indigo-500/5", border: "border-indigo-500/20" },
+                            { title: "Doc. de API V2", time: "Hoje, 17:00", color: "text-primary", bg: "bg-primary/5", border: "border-primary/20" },
+                            { title: "Reunião Retrospectiva", time: "Amanhã, 10:00", color: "text-primary", bg: "bg-primary/5", border: "border-primary/20" },
                         ].map((item) => (
                             <div key={item.title} className={`p-4 rounded-2xl border ${item.border} ${item.bg} group cursor-pointer hover:scale-[1.02] transition-all flex items-center justify-between gap-4`}>
                                 <div className="space-y-1">
                                     <h4 className={`text-[11px] font-bold ${item.color} uppercase tracking-tight`}>{item.title}</h4>
                                     <div className="flex items-center gap-2 opacity-60">
                                         <Clock className="size-3" />
-                                        <span className="text-[9px] font-bold uppercase tracking-widest">{item.time}</span>
+                                        <span className="text-[11px] font-bold">{item.time}</span>
                                     </div>
                                 </div>
-                                <ChevronRight className="size-4 text-muted-foreground opacity-20 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                                <ChevronRight className="size-4 text-muted-foreground opacity-20 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 group-hover:translate-x-0.5 transition-all" />
                             </div>
                         ))}
                     </div>
@@ -139,9 +139,9 @@ export function ExecutionInsights({ projectId }: { projectId?: string }) {
                     <div className="flex items-center justify-between px-1">
                         <div className="flex items-center gap-2">
                             <Users className="size-3.5 text-primary" />
-                            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Quem está Online</h3>
+                            <h3 className="text-[11px] font-semibold text-muted-foreground">Quem está Online</h3>
                         </div>
-                        <span className="text-[9px] font-bold text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded-full">8 ativos</span>
+                        <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded-full">8 ativos</span>
                     </div>
 
                     <div className="flex items-center gap-2 px-1">
@@ -169,7 +169,7 @@ export function ExecutionInsights({ projectId }: { projectId?: string }) {
                             onClick={openMessaging}
                             className="size-9 rounded-full bg-muted/50 border border-dashed border-border flex items-center justify-center hover:bg-muted transition-colors"
                         >
-                            <span className="text-[10px] font-black text-muted-foreground">+4</span>
+                            <span className="text-[11px] font-semibold text-muted-foreground">+4</span>
                         </button>
                     </div>
                 </div>
@@ -178,7 +178,7 @@ export function ExecutionInsights({ projectId }: { projectId?: string }) {
                 <div className="space-y-4 pt-4 border-t border-border/40">
                     <div className="flex items-center gap-2 px-1">
                         <MessageSquare className="size-3.5 text-primary" />
-                        <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Chats do Projeto</h3>
+                        <h3 className="text-[11px] font-semibold text-muted-foreground">Chats do Projeto</h3>
                     </div>
 
                     <div className="space-y-1">
@@ -199,12 +199,12 @@ export function ExecutionInsights({ projectId }: { projectId?: string }) {
                                             <Hash className="size-4" />
                                         </div>
                                         <div className="text-left">
-                                            <p className="text-[11px] font-bold tracking-tight uppercase">{chat.name}</p>
-                                            <p className="text-[9px] text-muted-foreground font-medium uppercase tracking-widest">{chat.participants} membros</p>
+                                            <p className="text-[11px] font-bold tracking-tight">{chat.name}</p>
+                                            <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-[0.04em]">{chat.participants} membros</p>
                                         </div>
                                     </div>
                                     {chat.unread > 0 && (
-                                        <Badge className="h-4 px-1.5 rounded-full text-[8px] bg-primary font-bold animate-pulse">{chat.unread}</Badge>
+                                        <Badge className="h-4 px-1.5 rounded-full text-[11px] bg-primary font-bold animate-pulse">{chat.unread}</Badge>
                                     )}
                                 </button>
 
@@ -224,7 +224,7 @@ export function ExecutionInsights({ projectId }: { projectId?: string }) {
                                             >
                                                 <div className="flex items-center gap-2">
                                                     <div className="size-1.5 rounded-full bg-border group-hover/sub:bg-primary transition-colors" />
-                                                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider group-hover/sub:text-foreground">#{sub.name}</span>
+                                                    <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em] group-hover/sub:text-foreground">#{sub.name}</span>
                                                 </div>
                                                 {sub.unread > 0 && (
                                                     <Badge className="h-3.5 px-1 rounded-full text-[7px] bg-primary/20 text-primary font-bold">{sub.unread}</Badge>

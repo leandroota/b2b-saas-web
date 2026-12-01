@@ -70,14 +70,14 @@ export function ProjectTabs({ methodology, activeTab, onTabChange }: ProjectTabs
 
     return (
         <Tabs value={activeTab} onValueChange={onTabChange} className="w-full">
-            <TabsList className="h-11 bg-muted/30 border border-border/50 p-1 gap-1 rounded-xl w-fit flex justify-center bg-clip-padding backdrop-blur-sm mx-auto">
+            <TabsList className="h-11 w-full max-w-full justify-start overflow-x-auto scrollbar-hide rounded-full border-0 bg-muted p-1 gap-1">
                 {tabs.map((tab) => (
                     <TabsTrigger
                         key={tab.id}
                         value={tab.id}
-                        className="relative rounded-lg px-4 h-full data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm font-mono font-black text-[9px] uppercase tracking-[0.2em] transition-all hover:bg-background/50 hover:text-primary/70 gap-2"
+                        className="relative h-full flex-1 shrink-0 gap-2 rounded-full px-4 text-[13px] font-medium transition-all hover:text-foreground data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm"
                     >
-                        <tab.icon className="size-3" />
+                        <tab.icon className="size-4" />
                         {tab.label}
                     </TabsTrigger>
                 ))}

@@ -100,7 +100,7 @@ export function MessagingDrawer() {
                     <div className="flex flex-col border-b border-border/50 bg-card/30 backdrop-blur-md sticky top-0 z-10 p-6 pt-2">
                         {/* Drag Handle Bar */}
                         <div className="flex justify-center py-2 -mt-1 mb-2">
-                            <div className="flex items-center justify-center p-1.5 rounded-full hover:bg-primary/5 transition-colors cursor-grab active:cursor-grabbing text-muted-foreground/30">
+                            <div className="flex items-center justify-center p-1.5 rounded-full hover:bg-primary/5 transition-colors cursor-grab active:cursor-grabbing text-muted-foreground">
                                 <GripHorizontal className="size-4" />
                             </div>
                         </div>
@@ -111,11 +111,11 @@ export function MessagingDrawer() {
                                     <MessageSquare className="size-5" />
                                 </div>
                                 <div>
-                                    <h3 className="text-lg font-black font-mono tracking-tight uppercase">Mensagens</h3>
-                                    <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Inbox Unificado</p>
+                                    <h3 className="text-[17px] font-semibold tracking-tight">Mensagens</h3>
+                                    <p className="text-xs text-muted-foreground">Pessoas, projetos e grupos</p>
                                 </div>
                             </div>
-                            <Button variant="ghost" size="icon-xs" onClick={closeMessaging} className="size-8 text-muted-foreground hover:text-destructive hover:bg-destructive/5">
+                            <Button variant="ghost" size="icon-xs" aria-label="Fechar mensagens" onClick={closeMessaging} className="size-9 text-muted-foreground hover:text-foreground">
                                 <X className="size-4" />
                             </Button>
                         </div>
@@ -123,8 +123,9 @@ export function MessagingDrawer() {
                         <div className="relative">
                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                             <Input
-                                placeholder="Buscar conversa..."
-                                className="pl-10 bg-background/50 h-10 text-xs border-border/50 focus-visible:ring-primary/30"
+                                aria-label="Buscar conversa"
+                                placeholder="Buscar conversa"
+                                className="pl-10"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                             />
@@ -133,11 +134,11 @@ export function MessagingDrawer() {
 
                     {/* Inbox Tabs */}
                     <Tabs defaultValue="pessoas" className="flex-1 flex flex-col min-h-0">
-                        <div className="px-6 py-2 border-b border-border/50 bg-muted/20">
-                            <TabsList className="grid w-full grid-cols-3 h-9 bg-background/50 p-1">
-                                <TabsTrigger value="pessoas" className="text-[10px] font-bold uppercase tracking-wider data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all">Pessoas</TabsTrigger>
-                                <TabsTrigger value="projetos" className="text-[10px] font-bold uppercase tracking-wider data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all">Projetos</TabsTrigger>
-                                <TabsTrigger value="grupos" className="text-[10px] font-bold uppercase tracking-wider data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all">Grupos</TabsTrigger>
+                        <div className="px-6 py-3">
+                            <TabsList className="grid w-full grid-cols-3 h-10 rounded-full bg-muted p-1">
+                                <TabsTrigger value="pessoas" className="rounded-full text-[13px] font-medium text-muted-foreground data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm transition-all">Pessoas</TabsTrigger>
+                                <TabsTrigger value="projetos" className="rounded-full text-[13px] font-medium text-muted-foreground data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm transition-all">Projetos</TabsTrigger>
+                                <TabsTrigger value="grupos" className="rounded-full text-[13px] font-medium text-muted-foreground data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm transition-all">Grupos</TabsTrigger>
                             </TabsList>
                         </div>
 
@@ -148,7 +149,7 @@ export function MessagingDrawer() {
                                         <button
                                             key={conv.id}
                                             onClick={() => openConversation(conv)}
-                                            className="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-muted/50 transition-all group text-left"
+                                            className="w-full flex items-center gap-4 p-3 rounded-2xl hover:bg-muted/60 focus-visible:bg-muted/60 outline-none transition-colors group text-left"
                                         >
                                             <div className="relative">
                                                 <Avatar className="size-11 border border-border/50">
@@ -159,18 +160,18 @@ export function MessagingDrawer() {
                                                 </Avatar>
                                                 <Circle className={cn(
                                                     "absolute -bottom-0.5 -right-0.5 size-3.5 fill-current border-2 border-background rounded-full",
-                                                    conv.status === "online" ? "text-green-500" : conv.status === "away" ? "text-orange-500" : "text-muted-foreground/30"
+                                                    conv.status === "online" ? "text-green-500" : conv.status === "away" ? "text-amber-800 dark:text-amber-400" : "text-muted-foreground"
                                                 )} />
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex items-center justify-between mb-0.5">
-                                                    <p className="text-sm font-bold tracking-tight truncate">{conv.name}</p>
-                                                    <span className="text-[9px] font-mono text-muted-foreground/60">{conv.time}</span>
+                                                    <p className="text-[15px] font-semibold truncate">{conv.name}</p>
+                                                    <span className="text-xs text-muted-foreground tabular-nums shrink-0">{conv.time}</span>
                                                 </div>
-                                                <p className="text-[11px] text-muted-foreground/80 truncate font-medium">{conv.lastMsg}</p>
+                                                <p className="text-[13px] text-muted-foreground truncate">{conv.lastMsg}</p>
                                                 <div className="mt-1 flex items-center gap-2">
-                                                    <Badge variant="outline" className="text-[8px] h-3.5 px-1 border-muted-foreground/20 font-bold uppercase">{conv.role}</Badge>
-                                                    {conv.unread > 0 && <Badge className="size-4 p-0 rounded-full flex items-center justify-center text-[9px] bg-primary">{conv.unread}</Badge>}
+                                                    <span className="text-xs text-muted-foreground">{conv.role}</span>
+                                                    {conv.unread > 0 && <Badge className="h-5 min-w-5 rounded-full px-1.5 text-[11px] font-semibold">{conv.unread}</Badge>}
                                                 </div>
                                             </div>
                                         </button>
@@ -186,20 +187,20 @@ export function MessagingDrawer() {
                                         <button
                                             key={conv.id}
                                             onClick={() => openConversation(conv)}
-                                            className="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-muted/50 transition-all group text-left"
+                                            className="w-full flex items-center gap-4 p-3 rounded-2xl hover:bg-muted/60 focus-visible:bg-muted/60 outline-none transition-colors group text-left"
                                         >
                                             <div className="size-11 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary border border-secondary/20">
                                                 <Users className="size-6" />
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex items-center justify-between mb-0.5">
-                                                    <p className="text-sm font-bold tracking-tight truncate">{conv.name}</p>
-                                                    <span className="text-[9px] font-mono text-muted-foreground/60">{conv.time}</span>
+                                                    <p className="text-[15px] font-semibold truncate">{conv.name}</p>
+                                                    <span className="text-xs text-muted-foreground tabular-nums shrink-0">{conv.time}</span>
                                                 </div>
-                                                <p className="text-[11px] text-muted-foreground/80 truncate font-medium">{conv.lastMsg}</p>
+                                                <p className="text-[13px] text-muted-foreground truncate">{conv.lastMsg}</p>
                                                 <div className="mt-1 flex items-center gap-2">
-                                                    <span className="text-[9px] font-bold text-muted-foreground/50 uppercase tracking-widest">{conv.participants} membros</span>
-                                                    {conv.unread > 0 && <Badge className="h-3.5 px-1 rounded-sm text-[8px] bg-primary font-bold uppercase transition-all animate-pulse">Novo</Badge>}
+                                                    <span className="text-xs text-muted-foreground">{conv.participants} membros</span>
+                                                    {conv.unread > 0 && <Badge className="h-5 rounded-full px-2 text-[11px] font-semibold">Novo</Badge>}
                                                 </div>
                                             </div>
                                         </button>
@@ -215,21 +216,21 @@ export function MessagingDrawer() {
                                         <button
                                             key={conv.id}
                                             onClick={() => openConversation(conv)}
-                                            className="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-muted/50 transition-all group text-left"
+                                            className="w-full flex items-center gap-4 p-3 rounded-2xl hover:bg-muted/60 focus-visible:bg-muted/60 outline-none transition-colors group text-left"
                                         >
                                             <div className="size-11 rounded-xl bg-primary/5 flex items-center justify-center text-2xl border border-primary/10 shrink-0">
                                                 {conv.emoji}
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex items-center justify-between mb-0.5">
-                                                    <p className="text-sm font-bold tracking-tight truncate">{conv.name}</p>
-                                                    <span className="text-[9px] font-mono text-muted-foreground/60">{conv.time}</span>
+                                                    <p className="text-[15px] font-semibold truncate">{conv.name}</p>
+                                                    <span className="text-xs text-muted-foreground tabular-nums shrink-0">{conv.time}</span>
                                                 </div>
-                                                <p className="text-[11px] text-muted-foreground/80 truncate font-medium">{conv.lastMsg}</p>
+                                                <p className="text-[13px] text-muted-foreground truncate">{conv.lastMsg}</p>
                                                 <div className="mt-1 flex items-center gap-2">
-                                                    <Badge variant="outline" className="text-[8px] h-3.5 px-1 border-muted-foreground/20 font-bold uppercase">{conv.context}</Badge>
-                                                    <span className="text-[9px] font-bold text-muted-foreground/50 uppercase tracking-widest">{conv.participants} membros</span>
-                                                    {conv.unread > 0 && <Badge className="size-4 p-0 rounded-full flex items-center justify-center text-[9px] bg-primary ml-auto">{conv.unread}</Badge>}
+                                                    <span className="text-xs text-muted-foreground">{conv.context}</span>
+                                                    <span className="text-xs text-muted-foreground">{conv.participants} membros</span>
+                                                    {conv.unread > 0 && <Badge className="ml-auto h-5 min-w-5 rounded-full px-1.5 text-[11px] font-semibold">{conv.unread}</Badge>}
                                                 </div>
                                             </div>
                                         </button>
@@ -246,13 +247,13 @@ export function MessagingDrawer() {
                     <div className="flex flex-col border-b border-border/50 bg-card/30 backdrop-blur-md sticky top-0 z-10">
                         {/* Drag Handle Bar */}
                         <div className="flex justify-center py-1">
-                            <div className="flex items-center justify-center p-1.5 rounded-full hover:bg-primary/5 transition-colors cursor-grab active:cursor-grabbing text-muted-foreground/30">
+                            <div className="flex items-center justify-center p-1.5 rounded-full hover:bg-primary/5 transition-colors cursor-grab active:cursor-grabbing text-muted-foreground">
                                 <GripHorizontal className="size-4" />
                             </div>
                         </div>
                         <div className="h-14 flex items-center justify-between px-6">
                             <div className="flex items-center gap-3">
-                                <Button variant="ghost" size="icon-xs" onClick={backToInbox} className="size-8 -ml-2 text-muted-foreground">
+                                <Button variant="ghost" size="icon-xs" aria-label="Voltar às conversas" onClick={backToInbox} className="size-9 -ml-2 text-muted-foreground">
                                     <ChevronLeft className="size-4" />
                                 </Button>
                                 <div className="relative">
@@ -266,7 +267,7 @@ export function MessagingDrawer() {
                                             </Avatar>
                                             <Circle className={cn(
                                                 "absolute -bottom-0.5 -right-0.5 size-3 fill-current border-2 border-background rounded-full",
-                                                activeConversation.status === "online" ? "text-green-500" : "text-orange-500"
+                                                activeConversation.status === "online" ? "text-green-500" : "text-amber-800 dark:text-amber-400"
                                             )} />
                                         </>
                                     ) : (
@@ -276,24 +277,21 @@ export function MessagingDrawer() {
                                     )}
                                 </div>
                                 <div>
-                                    <h3 className="text-sm font-black font-mono tracking-tight uppercase flex items-center gap-2">
+                                    <h3 className="text-[15px] font-semibold tracking-tight">
                                         {activeConversation?.name || "Conversa"}
-                                        <Badge variant="outline" className="text-[8px] font-mono h-3.5 px-1 border-primary/20 text-primary">
-                                            {activeConversation?.type === 'person' ? 'TEAM' : 'GROUP'}
-                                        </Badge>
                                     </h3>
-                                    <p className="text-[9px] text-muted-foreground font-bold uppercase tracking-widest leading-none">
-                                        {activeConversation?.context || "Carregando..."}
-                                        {activeConversation?.participants && ` • ${activeConversation.participants} p.`}
+                                    <p className="mt-0.5 text-xs text-muted-foreground">
+                                        {activeConversation?.context || "Carregando"}
+                                        {activeConversation?.participants && ` · ${activeConversation.participants} participantes`}
                                     </p>
                                 </div>
                             </div>
 
                             <div className="flex items-center gap-1">
-                                <Button variant="ghost" size="icon-xs" className="size-8 text-muted-foreground">
+                                <Button variant="ghost" size="icon-xs" aria-label="Ligar" className="size-9 text-muted-foreground">
                                     <Phone className="size-3.5" />
                                 </Button>
-                                <Button variant="ghost" size="icon-xs" onClick={closeMessaging} className="size-8 text-muted-foreground hover:text-destructive hover:bg-destructive/5">
+                                <Button variant="ghost" size="icon-xs" aria-label="Fechar conversa" onClick={closeMessaging} className="size-9 text-muted-foreground hover:text-foreground">
                                     <X className="size-4" />
                                 </Button>
                             </div>
@@ -311,7 +309,7 @@ export function MessagingDrawer() {
                                         isMe ? "ml-auto items-end" : "mr-auto items-start"
                                     )}>
                                         {!isMe && activeConversation?.type === 'project' && (
-                                            <span className="text-[9px] font-bold text-muted-foreground/60 uppercase ml-1">Membro Externo</span>
+                                            <span className="ml-1 text-xs text-muted-foreground">Membro externo</span>
                                         )}
                                         <div className={cn(
                                             "p-3.5 rounded-2xl text-sm leading-relaxed transition-all shadow-sm",
@@ -322,10 +320,10 @@ export function MessagingDrawer() {
                                             {msg.content}
                                         </div>
                                         <div className="flex items-center gap-1.5 px-1">
-                                            <span className="text-[9px] font-bold text-muted-foreground/50 uppercase tracking-widest">
+                                            <span className="text-xs text-muted-foreground tabular-nums">
                                                 {mounted ? new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "--:--"}
                                             </span>
-                                            {isMe && <CheckCheck className="size-3 text-primary/50" />}
+                                            {isMe && <CheckCheck className="size-3 text-primary" />}
                                         </div>
                                     </div>
                                 );
@@ -336,34 +334,35 @@ export function MessagingDrawer() {
 
                     {/* Footer / Composer */}
                     <div className="p-4 bg-background border-t border-border absolute bottom-0 left-0 right-0">
-                        <div className="bg-muted/30 border border-border rounded-2xl p-2 focus-within:ring-2 focus-within:ring-primary/20 transition-all group">
+                        <div className="rounded-3xl bg-muted p-2 focus-within:ring-2 focus-within:ring-primary transition-all group">
                             <Input
                                 value={inputValue}
                                 onChange={(e) => setInputValue(e.target.value)}
                                 onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
-                                placeholder={`Conversar em ${activeConversation?.name?.split(' ')[0] || "chat"}...`}
+                                aria-label="Mensagem"
+                                placeholder={`Mensagem para ${activeConversation?.name?.split(' ')[0] || "o chat"}`}
                                 className="border-none bg-transparent shadow-none focus-visible:ring-0 text-sm h-9"
                             />
                             <div className="flex items-center justify-between mt-1 px-1">
                                 <div className="flex items-center gap-1">
-                                    <Button variant="ghost" size="icon-xs" className="size-7 text-muted-foreground">
-                                        <Paperclip className="size-3.5" />
+                                    <Button variant="ghost" size="icon-xs" aria-label="Anexar arquivo" className="size-8 text-muted-foreground">
+                                        <Paperclip className="size-4" />
                                     </Button>
-                                    <Button variant="ghost" size="icon-xs" className="size-7 text-muted-foreground">
-                                        <Smile className="size-3.5" />
+                                    <Button aria-label="Inserir emoji" variant="ghost" size="icon-xs" className="size-8 text-muted-foreground">
+                                        <Smile className="size-4" />
                                     </Button>
                                     {activeConversation?.type === 'project' && (
-                                        <Button variant="ghost" size="icon-xs" className="size-7 text-primary/60">
-                                            <Video className="size-3.5" />
+                                        <Button variant="ghost" size="icon-xs" aria-label="Iniciar videochamada" className="size-8 text-primary">
+                                            <Video className="size-4" />
                                         </Button>
                                     )}
                                 </div>
                                 <Button
                                     onClick={handleSendMessage}
                                     disabled={!inputValue.trim()}
-                                    className="h-8 px-4 rounded-xl shadow-lg shadow-primary/10 font-bold text-[10px] uppercase tracking-widest"
+                                    className="px-4"
                                 >
-                                    <Send className="size-3.5 mr-2" />
+                                    <Send className="size-4" />
                                     Enviar
                                 </Button>
                             </div>

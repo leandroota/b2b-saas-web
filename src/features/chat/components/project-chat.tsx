@@ -92,13 +92,13 @@ export function ProjectChat() {
                         <Hash className="size-4" />
                     </div>
                     <div>
-                        <h3 className="text-sm font-bold font-mono tracking-tight flex items-center gap-1.5 uppercase">
+                        <h3 className="text-sm font-bold font-mono tracking-tight flex items-center gap-1.5">
                             Geral
                             <ChevronDown className="size-3 text-muted-foreground" />
                         </h3>
                         <div className="flex items-center gap-1.5">
                             <div className="size-1.5 rounded-full bg-green-500 animate-pulse" />
-                            <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">3 ativos</span>
+                            <span className="text-[11px] text-muted-foreground font-medium uppercase tracking-[0.04em]">3 ativos</span>
                         </div>
                     </div>
                 </div>
@@ -110,7 +110,7 @@ export function ProjectChat() {
                     <Button variant="ghost" size="icon-xs" className="size-8 text-muted-foreground hover:text-foreground">
                         <Users className="size-4" />
                     </Button>
-                    <Button variant="ghost" size="icon-xs" className="size-8 text-muted-foreground hover:text-foreground">
+                    <Button aria-label="Inserir emoji" variant="ghost" size="icon-xs" className="size-8 text-muted-foreground hover:text-foreground">
                         <Pin className="size-4" />
                     </Button>
                 </div>
@@ -132,7 +132,7 @@ export function ProjectChat() {
                                     {showAvatar ? (
                                         <Avatar className="size-8 border border-border">
                                             <AvatarImage src={`https://avatar.vercel.sh/${message.senderId}`} />
-                                            <AvatarFallback className="text-[10px] font-mono">{message.senderName[0]}</AvatarFallback>
+                                            <AvatarFallback className="text-[11px] font-mono">{message.senderName[0]}</AvatarFallback>
                                         </Avatar>
                                     ) : (
                                         <div className="size-8" />
@@ -145,10 +145,10 @@ export function ProjectChat() {
                                 )}>
                                     {showAvatar && (
                                         <div className="flex items-center gap-2 mb-0.5">
-                                            <span className="text-[11px] font-bold font-mono uppercase tracking-wide text-foreground/80">
+                                            <span className="text-[11px] font-bold font-mono text-foreground/80">
                                                 {message.senderName}
                                             </span>
-                                            <span className="text-[10px] text-muted-foreground font-mono">
+                                            <span className="text-[11px] text-muted-foreground font-mono">
                                                 {mounted ? new Date(message.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "--:--"}
                                             </span>
                                         </div>
@@ -157,7 +157,7 @@ export function ProjectChat() {
                                     <div className={cn(
                                         "px-3 py-2 rounded-2xl text-sm leading-relaxed",
                                         isMine
-                                            ? "bg-primary text-primary-foreground rounded-tr-none shadow-sm shadow-primary/20"
+                                            ? "bg-primary text-primary-foreground rounded-tr-none shadow-sm"
                                             : "bg-muted/50 border border-border/10 rounded-tl-none"
                                     )}>
                                         {message.content}
@@ -176,6 +176,7 @@ export function ProjectChat() {
                         value={inputValue}
                         onChange={(e) => setInputValue(e.target.value)}
                         onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
+                        aria-label="Conversar em #geral..."
                         placeholder="Conversar em #geral..."
                         className="border-none bg-transparent shadow-none focus-visible:ring-0 px-2 h-8 text-[13px]"
                     />
@@ -213,7 +214,7 @@ export function ProjectChat() {
                         </Button>
                     </div>
                 </div>
-                <p className="text-[10px] text-muted-foreground mt-2 px-1 text-center font-medium uppercase tracking-[0.05em]">
+                <p className="text-[11px] text-muted-foreground mt-2 px-1 text-center font-medium tracking-[0.05em]">
                     Pressione <span className="font-mono bg-muted px-1 rounded">Enter</span> para enviar
                 </p>
             </div>

@@ -30,7 +30,7 @@ export function BrandingSettings() {
         <div className="space-y-6">
             <div className="flex items-center justify-between">
                 <div className="space-y-1">
-                    <h3 className="text-xl font-mono font-bold uppercase tracking-tight">Identidade Visual (White-label)</h3>
+                    <h3 className="text-xl font-mono font-bold tracking-tight">Identidade Visual (White-label)</h3>
                     <p className="text-sm text-muted-foreground font-medium">Personalize a interface do Flyproj para combinar com sua marca corporativa.</p>
                 </div>
             </div>
@@ -39,25 +39,25 @@ export function BrandingSettings() {
                 <div className="md:col-span-2 space-y-6">
                     <Card className="bg-card/20 border-border/50">
                         <CardHeader>
-                            <CardTitle className="text-sm font-mono uppercase tracking-widest flex items-center gap-2">
+                            <CardTitle className="flex items-center gap-2 text-[17px] font-semibold tracking-tight">
                                 <Palette className="size-4 text-primary" />
-                                Cores do Sistema
+                                Cores do sistema
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-6">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                 <div className="space-y-2">
-                                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Cor Primária (Highlights)</Label>
+                                    <Label htmlFor="b-primary" className="text-[13px] font-medium text-muted-foreground">Cor primária</Label>
                                     <div className="flex gap-2">
                                         <div className="size-10 rounded-lg bg-primary border border-border shadow-inner" />
-                                        <Input defaultValue="#7c3aed" className="font-mono bg-background/50 h-10" />
+                                        <Input id="b-primary" defaultValue="#7c3aed" className="font-mono" />
                                     </div>
                                 </div>
                                 <div className="space-y-2">
-                                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Cor de Fundo (Padrão)</Label>
+                                    <Label htmlFor="b-bg" className="text-[13px] font-medium text-muted-foreground">Cor de fundo</Label>
                                     <div className="flex gap-2">
                                         <div className="size-10 rounded-lg bg-background border border-border shadow-inner" />
-                                        <Input defaultValue="#09090b" className="font-mono bg-background/50 h-10" />
+                                        <Input id="b-bg" defaultValue="#09090b" className="font-mono" />
                                     </div>
                                 </div>
                             </div>
@@ -66,44 +66,44 @@ export function BrandingSettings() {
 
                     <Card className="bg-card/20 border-border/50">
                         <CardHeader>
-                            <CardTitle className="text-sm font-mono uppercase tracking-widest flex items-center gap-2">
+                            <CardTitle className="text-sm font-mono flex items-center gap-2">
                                 <Type className="size-4 text-primary" />
-                                Tipografia e Estilo
+                                Tipografia e estilo
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-6">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                 <div className="space-y-2">
-                                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Fonte Principal</Label>
+                                    <Label className="text-[13px] font-medium text-muted-foreground">Fonte principal</Label>
                                     <Select defaultValue="inter">
                                         <SelectTrigger className="bg-background/50 h-10">
                                             <SelectValue placeholder="Selecione a fonte" />
                                         </SelectTrigger>
                                         <SelectContent>
-                                            <SelectItem value="inter">Inter (Default)</SelectItem>
+                                            <SelectItem value="inter">Inter (padrão)</SelectItem>
                                             <SelectItem value="roboto">Roboto</SelectItem>
                                             <SelectItem value="mono">JetBrains Mono</SelectItem>
                                         </SelectContent>
                                     </Select>
                                 </div>
                                 <div className="space-y-2">
-                                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Arredondamento (Radius)</Label>
+                                    <Label className="text-[13px] font-medium text-muted-foreground">Arredondamento dos cantos</Label>
                                     <Select defaultValue="0.5rem">
                                         <SelectTrigger className="bg-background/50 h-10">
                                             <SelectValue placeholder="Selecione o raio" />
                                         </SelectTrigger>
                                         <SelectContent>
-                                            <SelectItem value="0">Quadrado (Sharp)</SelectItem>
-                                            <SelectItem value="0.5rem">Padrão (0.5rem)</SelectItem>
-                                            <SelectItem value="1rem">Arredondado (1.0rem)</SelectItem>
+                                            <SelectItem value="0">Quadrado</SelectItem>
+                                            <SelectItem value="0.5rem">Padrão</SelectItem>
+                                            <SelectItem value="1rem">Arredondado</SelectItem>
                                         </SelectContent>
                                     </Select>
                                 </div>
                             </div>
                         </CardContent>
                         <CardFooter className="border-t border-border/50 p-6 flex justify-end">
-                            <Button onClick={handleSave} disabled={isSaving} className="font-bold uppercase tracking-widest text-[10px] px-8 h-10">
-                                {isSaving ? "Aplicando..." : "Salvar Design"}
+                            <Button onClick={handleSave} disabled={isSaving} className="px-6">
+                                {isSaving ? "Aplicando…" : "Salvar design"}
                             </Button>
                         </CardFooter>
                     </Card>
@@ -114,10 +114,10 @@ export function BrandingSettings() {
                                 <Download className="size-6 text-primary" />
                             </div>
                             <div className="space-y-1">
-                                <CardTitle className="text-base uppercase tracking-widest font-mono">Exportar Asset Bundle</CardTitle>
+                                <CardTitle className="text-[17px] font-semibold">Exportar pacote de marca</CardTitle>
                                 <CardDescription className="max-w-xs mx-auto">Gere um pacote com todos os logos, ícones e guias de estilo deste workspace.</CardDescription>
                             </div>
-                            <Button variant="outline" className="font-bold font-mono text-[10px] uppercase tracking-[0.2em]">Gerar ZIP</Button>
+                            <Button variant="outline">Gerar ZIP</Button>
                         </CardContent>
                     </Card>
                 </div>
@@ -125,7 +125,7 @@ export function BrandingSettings() {
                 <div className="space-y-6">
                     <div className="sticky top-6">
                         <div className="p-1 bg-muted rounded-xl border border-border/50 mb-4 inline-flex">
-                            <span className="px-3 py-1 text-[9px] font-bold uppercase tracking-widest text-primary">Preview em Tempo Real</span>
+                            <span className="px-3 py-1 text-[11px] font-bold text-primary">Pré-visualização</span>
                         </div>
                         <div className="rounded-2xl border border-border bg-background shadow-2xl overflow-hidden aspect-[4/5] relative">
                             <div className="h-4 bg-muted/50 border-b border-border flex items-center gap-1.5 px-3">
@@ -147,7 +147,7 @@ export function BrandingSettings() {
                                 </div>
                             </div>
                             <div className="absolute inset-x-0 bottom-0 p-4 border-t border-border/30 bg-muted/5">
-                                <p className="text-[8px] font-bold text-muted-foreground uppercase text-center tracking-[0.3em]">Flyproj White-Label Engine</p>
+                                <p className="text-[11px] font-bold text-muted-foreground text-center">Flyproj White-Label Engine</p>
                             </div>
                         </div>
                     </div>

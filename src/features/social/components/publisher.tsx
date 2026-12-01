@@ -74,9 +74,9 @@ export function Publisher() {
     };
 
     return (
-        <div className="py-6 px-6 bg-background/30 backdrop-blur-sm">
-            <div className="flex gap-4">
-                <Avatar className="size-10 rounded-full border-2 border-primary/20 shrink-0">
+        <div className="py-5 px-5">
+            <div className="flex gap-3 sm:gap-4">
+                <Avatar className="hidden sm:block size-10 rounded-full shrink-0">
                     <AvatarImage src={`https://i.pravatar.cc/100?u=${currentUser.id}`} />
                     <AvatarFallback>{currentUser.name[0]}</AvatarFallback>
                 </Avatar>
@@ -85,10 +85,10 @@ export function Publisher() {
                     {/* Target Community Selector */}
                     <DropdownMenu>
                         <DropdownMenuTrigger className={cn(
-                                "flex items-center gap-2 px-3 py-1.5 rounded-xl border text-[10px] font-black uppercase tracking-widest transition-all outline-none",
+                                "flex items-center gap-2 px-3 py-1.5 rounded-xl border text-[11px] font-semibold transition-all outline-none",
                                 selectedCommunity
                                     ? "border-primary/30 bg-primary/5 text-primary"
-                                    : "border-border/40 bg-muted/20 text-muted-foreground hover:bg-muted/40"
+                                    : "border-transparent bg-muted text-muted-foreground hover:bg-muted/70"
                             )}>
                                 {selectedCommunity ? (
                                     <>
@@ -107,7 +107,7 @@ export function Publisher() {
                             <DropdownMenuItem
                                 onClick={() => setTargetCommunityId(null)}
                                 className={cn(
-                                    "rounded-lg py-2 gap-2 cursor-pointer font-bold text-[9px] uppercase tracking-wider",
+                                    "rounded-lg py-2 gap-2 cursor-pointer font-bold text-[11px]",
                                     !targetCommunityId && "bg-primary/10 text-primary"
                                 )}
                             >
@@ -117,7 +117,7 @@ export function Publisher() {
                             {joinedCommunities.length > 0 && (
                                 <>
                                     <DropdownMenuSeparator className="bg-border/50 my-1" />
-                                    <p className="px-2 py-1 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">
+                                    <p className="px-2 py-1 text-[11px] font-semibold text-muted-foreground">
                                         Seus Grupos
                                     </p>
                                     {joinedCommunities.map((comm) => (
@@ -125,7 +125,7 @@ export function Publisher() {
                                             key={comm.id}
                                             onClick={() => setTargetCommunityId(comm.id)}
                                             className={cn(
-                                                "rounded-lg py-2 gap-2 cursor-pointer font-bold text-[9px] uppercase tracking-wider",
+                                                "rounded-lg py-2 gap-2 cursor-pointer font-bold text-[11px]",
                                                 targetCommunityId === comm.id && "bg-primary/10 text-primary"
                                             )}
                                         >
@@ -140,6 +140,7 @@ export function Publisher() {
 
                     <div className="relative group">
                         <Textarea
+                            aria-label="Escrever publicação"
                             value={content}
                             onChange={(e) => setContent(e.target.value)}
                             placeholder={
@@ -147,10 +148,10 @@ export function Publisher() {
                                     ? `Compartilhe algo com ${selectedCommunity.name}...`
                                     : "Compartilhe uma atualização, imagem, vídeo ou conquista..."
                             }
-                            className="min-h-[80px] bg-muted/30 border-border/50 focus-visible:ring-primary/20 rounded-2xl resize-none p-4 text-sm font-medium leading-relaxed transition-all group-hover:bg-muted/50"
+                            className="min-h-[56px] bg-muted border-transparent focus-visible:ring-primary/20 rounded-2xl resize-none px-4 py-3 text-sm font-medium leading-relaxed transition-all group-hover:bg-muted/50"
                         />
                         <div className="absolute bottom-3 right-3 opacity-0 group-focus-within:opacity-100 transition-opacity">
-                            <Button size="icon-xs" variant="ghost" className="rounded-xl">
+                            <Button size="icon-xs" variant="ghost" aria-label="Inserir emoji" className="size-8 rounded-xl">
                                 <Smile className="size-4 text-muted-foreground" />
                             </Button>
                         </div>
@@ -201,32 +202,32 @@ export function Publisher() {
                         <div className="flex items-center gap-1.5">
                             <Button
                                 variant="ghost" size="sm"
-                                className="h-9 px-3 rounded-xl gap-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-primary hover:bg-primary/5"
-                                onClick={() => imageInputRef.current?.click()}
+                                className="h-9 px-2.5 sm:px-3 rounded-full gap-2 text-[13px] font-medium text-muted-foreground hover:text-primary hover:bg-primary/5"
+                                aria-label="Foto" onClick={() => imageInputRef.current?.click()}
                                 disabled={media.length >= 4}
                             >
-                                <ImageIcon className="size-3.5" />
-                                Foto
+                                <ImageIcon className="size-4" />
+                                <span className="hidden sm:inline">Foto</span>
                             </Button>
                             <Button
                                 variant="ghost" size="sm"
-                                className="h-9 px-3 rounded-xl gap-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-primary hover:bg-primary/5"
-                                onClick={() => videoInputRef.current?.click()}
+                                className="h-9 px-2.5 sm:px-3 rounded-full gap-2 text-[13px] font-medium text-muted-foreground hover:text-primary hover:bg-primary/5"
+                                aria-label="Vídeo" onClick={() => videoInputRef.current?.click()}
                                 disabled={media.length >= 4}
                             >
-                                <Video className="size-3.5" />
-                                Vídeo
+                                <Video className="size-4" />
+                                <span className="hidden sm:inline">Vídeo</span>
                             </Button>
-                            <Button variant="ghost" size="sm" className="h-9 px-3 rounded-xl gap-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-primary hover:bg-primary/5">
-                                <Code className="size-3.5" />
-                                Código
+                            <Button variant="ghost" size="sm" className="h-9 px-2.5 sm:px-3 rounded-full gap-2 text-[13px] font-medium text-muted-foreground hover:text-primary hover:bg-primary/5">
+                                <Code className="size-4" />
+                                <span className="hidden sm:inline">Código</span>
                             </Button>
                         </div>
 
                         <Button
                             onClick={handlePublish}
                             disabled={!content.trim() && media.length === 0}
-                            className="h-10 px-6 rounded-2xl bg-primary hover:bg-primary/90 text-white shadow-xl shadow-primary/20 font-black uppercase text-[11px] tracking-widest gap-2 active:scale-95 transition-all disabled:opacity-50"
+                            className="shrink-0 px-5 font-semibold disabled:opacity-40"
                         >
                             Publicar
                             <Send className="size-3.5" />

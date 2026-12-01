@@ -21,9 +21,9 @@ export function ProjectGoalMonitor() {
             <div className="flex items-center justify-between px-2">
                 <div className="flex items-center gap-2">
                     <Target className="size-4 text-primary" />
-                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Monitor de Metas</h3>
+                    <h3 className="text-[11px] font-semibold text-muted-foreground">Monitor de Metas</h3>
                 </div>
-                <Badge variant="outline" className="text-[8px] font-black border-primary/20 text-primary uppercase h-5">
+                <Badge variant="outline" className="text-[11px] font-semibold border-primary/20 text-primary h-5">
                     {visibleProjects.length} PROJETOS
                 </Badge>
             </div>
@@ -43,27 +43,27 @@ export function ProjectGoalMonitor() {
                         >
                             <div className="flex items-start justify-between mb-3">
                                 <div className="space-y-1">
-                                    <h4 className="font-bold text-[11px] uppercase tracking-tighter group-hover:text-primary transition-colors">
+                                    <h4 className="font-bold text-[11px] tracking-tighter group-hover:text-primary transition-colors">
                                         {project.name}
                                     </h4>
                                     <div className="flex items-center gap-2">
                                         <Badge
                                             variant="secondary"
                                             className={cn(
-                                                "text-[8px] font-bold px-1.5 h-4 uppercase tracking-tighter",
+                                                "text-[11px] font-bold px-1.5 h-4 tracking-tighter",
                                                 isDelayed && "bg-destructive/10 text-destructive",
-                                                isAhead && "bg-emerald-500/10 text-emerald-500",
+                                                isAhead && "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
                                                 !isDelayed && !isAhead && "bg-primary/10 text-primary"
                                             )}
                                         >
                                             {project.health === 'ahead' ? 'Adiantado' : project.health === 'delayed' ? 'Atrasado' : 'No Prazo'}
                                         </Badge>
-                                        <span className="text-[9px] font-mono text-muted-foreground uppercase">
+                                        <span className="text-[11px] font-mono text-muted-foreground">
                                             {project.methodology}
                                         </span>
                                     </div>
                                 </div>
-                                <span className="text-[11px] font-black font-mono text-primary">
+                                <span className="text-[11px] font-semibold font-mono text-primary">
                                     {project.completionRate}%
                                 </span>
                             </div>
@@ -76,12 +76,12 @@ export function ProjectGoalMonitor() {
                                         transition={{ duration: 1, ease: "easeOut" }}
                                         className={cn(
                                             "h-full rounded-full transition-all duration-1000",
-                                            isDelayed ? "bg-destructive" : isAhead ? "bg-emerald-500 shadow-[0_0_8px] shadow-emerald-500/20" : "bg-primary shadow-[0_0_8px] shadow-primary/20"
+                                            isDelayed ? "bg-destructive" : isAhead ? "bg-emerald-500 shadow-[0_0_8px] shadow-emerald-500/20" : "bg-primary shadow-[0_0_8px]"
                                         )}
                                     />
                                 </div>
 
-                                <div className="flex items-center justify-between text-[8px] font-bold text-muted-foreground/60 uppercase tracking-widest">
+                                <div className="flex items-center justify-between text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">
                                     <div className="flex items-center gap-1">
                                         <Clock className="size-2.5" />
                                         <span>ENTREGA EM 4D</span>

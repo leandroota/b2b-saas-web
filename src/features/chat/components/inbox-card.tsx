@@ -14,7 +14,7 @@ export function InboxCard() {
                 "group relative w-full p-5 rounded-2xl flex flex-col gap-4 transition-all active:scale-[0.99] outline-none overflow-hidden border text-left",
                 isMessagingOpen
                     ? "bg-secondary border-secondary shadow-[0_10px_30px_rgba(var(--secondary),0.3)]"
-                    : "bg-gradient-to-br from-primary/10 to-secondary/10 border-primary/20 hover:border-primary/40"
+                    : "bg-primary/10 border-primary/20 hover:border-primary/40"
             )}
             onClick={openMessaging}
         >
@@ -25,15 +25,15 @@ export function InboxCard() {
                         isMessagingOpen ? "text-white" : "text-primary"
                     )} />
                     <span className={cn(
-                        "text-[10px] font-black font-mono uppercase tracking-[0.2em]",
-                        isMessagingOpen ? "text-white/80" : "text-primary/70"
+                        "text-[11px] font-semibold font-mono",
+                        isMessagingOpen ? "text-white/80" : "text-primary"
                     )}>
                         Inbox Mensagens
                     </span>
                 </div>
 
                 {unreadCount > 0 && !isMessagingOpen && (
-                    <div className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-foreground animate-pulse border-2 border-background">
+                    <div className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-bold text-primary-foreground animate-pulse border-2 border-background">
                         {unreadCount}
                     </div>
                 )}
@@ -43,18 +43,18 @@ export function InboxCard() {
             <div className="relative z-10 flex items-center gap-3">
                 <Avatar className="size-10 border-2 border-background shadow-sm">
                     <AvatarImage src="https://github.com/shadcn.png" />
-                    <AvatarFallback className="bg-primary/10 text-primary text-[10px] font-bold">AL</AvatarFallback>
+                    <AvatarFallback className="bg-primary/10 text-primary text-[11px] font-bold">AL</AvatarFallback>
                 </Avatar>
                 <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
                         <p className={cn(
-                            "text-xs font-bold font-mono uppercase truncate",
+                            "text-xs font-bold font-mono truncate",
                             isMessagingOpen ? "text-white" : "text-foreground"
                         )}>
                             Ana Luiza
                         </p>
                         <span className={cn(
-                            "text-[9px] font-mono",
+                            "text-[11px] font-mono",
                             isMessagingOpen ? "text-white/60" : "text-muted-foreground"
                         )}>
                             14:20

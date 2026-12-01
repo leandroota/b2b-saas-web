@@ -16,12 +16,19 @@ import {
 } from "@/components/ui/select";
 import { useAppStore } from "@/store/use-app-store";
 
+const METHOD_LABEL: Record<string, string> = {
+    KANBAN: "Kanban · colunas e fluxo",
+    AGILE: "Ágil · sprints e backlog",
+    LIST: "Lista simples · checklist",
+    PLANNING: "Planejamento · wiki primeiro",
+};
+
 interface CreateProjectFormProps {
     onSuccess?: () => void;
 }
 
 export function CreateProjectForm({ onSuccess }: CreateProjectFormProps) {
-    const { workspaceId } = useAppStore();
+    const { workspaceId, addProject } = useAppStore();
 
     const {
         register,
@@ -42,63 +49,63 @@ export function CreateProjectForm({ onSuccess }: CreateProjectFormProps) {
     const methodology = watch("methodology");
 
     const onSubmit = async (data: CreateProjectInput) => {
-        // Simulate API call
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        console.log("Projeto criado:", data);
+        addProject({ name: data.name.trim(), description: data.description, methodology: data.methodology });
         onSuccess?.();
     };
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
             <div className="space-y-4">
                 <div className="space-y-2">
-                    <Label htmlFor="name">Nome do Projeto</Label>
+                    <Label htmlFor="name" className="text-[15px] font-semibold">Nome do projeto</Label>
                     <Input
                         id="name"
-                        placeholder="Ex: Redesign do Dashboard"
+                        autoFocus
+                        placeholder="Ex.: Redesign do dashboard"
+                        aria-invalid={!!errors.name}
                         {...register("name")}
-                        className={errors.name ? "border-destructive focus-visible:ring-destructive" : ""}
+                        className={errors.name ? "border-red-600 dark:border-red-400" : ""}
                     />
                     {errors.name && (
-                        <p className="text-xs font-medium text-destructive">{errors.name.message}</p>
+                        <p role="alert" className="text-[13px] font-medium text-red-700 dark:text-red-400">{errors.name.message}</p>
                     )}
                 </div>
 
                 <div className="space-y-2">
-                    <Label htmlFor="description">Descrição (Opcional)</Label>
+                    <Label htmlFor="description" className="text-[15px] font-semibold">Descrição</Label>
                     <Textarea
                         id="description"
-                        placeholder="Breve resumo dos objetivos..."
-                        className="resize-none"
+                        placeholder="Breve resumo dos objetivos (opcional)"
+                        className="resize-none rounded-2xl border-transparent bg-muted px-4 py-3"
                         {...register("description")}
                     />
                     {errors.description && (
-                        <p className="text-xs font-medium text-destructive">{errors.description.message}</p>
+                        <p role="alert" className="text-[13px] font-medium text-red-700 dark:text-red-400">{errors.description.message}</p>
                     )}
                 </div>
 
                 <div className="space-y-2">
-                    <Label htmlFor="methodology">Metodologia</Label>
+                    <Label htmlFor="methodology" className="text-[15px] font-semibold">Metodologia</Label>
                     <Select
                         value={methodology}
                         onValueChange={(value: any) => setValue("methodology", value)}
                     >
-                        <SelectTrigger id="methodology">
-                            <SelectValue placeholder="Selecione a metodologia" />
+                        <SelectTrigger id="methodology" className="h-10 w-full rounded-xl border-transparent bg-muted">
+                            <SelectValue placeholder="Selecione a metodologia">{METHOD_LABEL[methodology]}</SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="KANBAN">Kanban (Colunas e Fluxo)</SelectItem>
-                            <SelectItem value="AGILE">Ágil / Scrum (Sprints e Backlog)</SelectItem>
-                            <SelectItem value="LIST">Lista Simples (Checklist)</SelectItem>
-                            <SelectItem value="PLANNING">Planejamento Estratégico (Wiki First)</SelectItem>
+                            <SelectItem value="KANBAN">Kanban · colunas e fluxo</SelectItem>
+                            <SelectItem value="AGILE">Ágil · sprints e backlog</SelectItem>
+                            <SelectItem value="LIST">Lista simples · checklist</SelectItem>
+                            <SelectItem value="PLANNING">Planejamento · wiki primeiro</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>
             </div>
 
             <div className="flex justify-end gap-3 pt-2">
-                <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
-                    {isSubmitting ? "Criando..." : "Criar Projeto"}
+                <Button type="submit" disabled={isSubmitting} className="w-full px-6 sm:w-auto">
+                    {isSubmitting ? "Criando…" : "Criar projeto"}
                 </Button>
             </div>
         </form>

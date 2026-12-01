@@ -14,17 +14,17 @@ import { WorkloadBars } from "./charts/workload-bars";
 const RING_COLORS: Record<string, string> = {
     done: "text-emerald-600 dark:text-emerald-400",
     review: "text-amber-600 dark:text-amber-400",
-    onTime: "text-sky-600 dark:text-sky-400",
+    onTime: "text-primary dark:text-primary",
 };
 const HEALTH_COLORS: Record<string, string> = {
     "on-time": "text-emerald-600 dark:text-emerald-400",
-    ahead: "text-sky-600 dark:text-sky-400",
-    delayed: "text-rose-600 dark:text-rose-400",
+    ahead: "text-primary dark:text-primary",
+    delayed: "text-primary dark:text-primary",
 };
 const PRIORITY_COLORS: Record<string, string> = {
-    URGENT: "text-rose-600 dark:text-rose-400",
+    URGENT: "text-primary dark:text-primary",
     HIGH: "text-amber-600 dark:text-amber-400",
-    MEDIUM: "text-sky-600 dark:text-sky-400",
+    MEDIUM: "text-primary dark:text-primary",
     LOW: "text-slate-500 dark:text-slate-400",
 };
 

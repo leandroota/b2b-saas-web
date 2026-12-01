@@ -12,10 +12,12 @@ interface CountUpProps {
     delay?: number;
     className?: string;
     suffix?: string;
+    /** Classe do sufixo (ex.: "%" menor e mais leve que o número) */
+    suffixClassName?: string;
 }
 
 /** Número que conta de 0 até o valor, uma vez, com ease-out. Acompanha mudanças do valor. */
-export function CountUp({ value, active, reduced = false, delay = 0, className, suffix = "" }: CountUpProps) {
+export function CountUp({ value, active, reduced = false, delay = 0, className, suffix = "", suffixClassName }: CountUpProps) {
     const [shown, setShown] = useState(0);
     const current = useRef(0);
 
@@ -31,5 +33,10 @@ export function CountUp({ value, active, reduced = false, delay = 0, className, 
     }, [value, active, reduced, delay]);
 
     const display = reduced ? value : shown;
-    return <span className={className}>{Math.round(display)}{suffix}</span>;
+    return (
+        <span className={className}>
+            {Math.round(display)}
+            {suffix && <span className={suffixClassName}>{suffix}</span>}
+        </span>
+    );
 }

@@ -30,7 +30,7 @@ export const TaskCardView = forwardRef<HTMLDivElement, TaskCardViewProps>(functi
             className={cn(
                 "group relative select-none rounded-xl border bg-card p-3.5 text-left shadow-sm outline-none transition-shadow",
                 "cursor-grab hover:border-primary/30 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                overlay && "cursor-grabbing rotate-[2deg] scale-[1.03] border-primary/50 shadow-2xl shadow-primary/20",
+                overlay && "cursor-grabbing rotate-[2deg] scale-[1.03] border-primary/50 shadow-sm",
                 placeholder && "border-2 border-dashed border-primary/50 bg-primary/5 shadow-none",
                 className,
             )}
@@ -38,17 +38,17 @@ export const TaskCardView = forwardRef<HTMLDivElement, TaskCardViewProps>(functi
         >
             <div className={cn("space-y-3", placeholder && "invisible")}>
                 <div className="space-y-1">
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{task.id}</span>
+                    <span className="text-xs font-medium text-muted-foreground">{task.id}</span>
                     <h4 className="line-clamp-3 whitespace-normal text-sm font-medium leading-snug text-foreground">{task.title}</h4>
                 </div>
                 <div className="flex items-center justify-between gap-2">
                     <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                        <Badge variant="outline" className={cn("px-1.5 py-0 font-mono text-[10px] uppercase tracking-wider", priority.className)}>
+                        <Badge variant="outline" className={cn("px-2 py-0 text-[11px]", priority.className)}>
                             {priority.label}
                         </Badge>
-                        {task.labels[0] && <span className="truncate font-mono text-[10px] italic text-muted-foreground">#{task.labels[0]}</span>}
+                        {task.labels[0] && <span className="truncate text-xs text-muted-foreground">#{task.labels[0]}</span>}
                         {task.checklist.length > 0 && (
-                            <span className="inline-flex items-center gap-1 font-mono text-[10px] text-muted-foreground" title="Checklist">
+                            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground" title="Checklist">
                                 <CheckSquare className="size-3" aria-hidden />
                                 {doneItems}/{task.checklist.length}
                             </span>
@@ -56,7 +56,7 @@ export const TaskCardView = forwardRef<HTMLDivElement, TaskCardViewProps>(functi
                     </div>
                     <Avatar className="size-6 shrink-0 border border-background shadow-sm" title={personName(task.assigneeId)}>
                         <AvatarImage src={avatarUrl(task.assigneeId)} alt="" />
-                        <AvatarFallback className="text-[8px]">{personName(task.assigneeId).slice(0, 1)}</AvatarFallback>
+                        <AvatarFallback className="text-[11px]">{personName(task.assigneeId).slice(0, 1)}</AvatarFallback>
                     </Avatar>
                 </div>
             </div>

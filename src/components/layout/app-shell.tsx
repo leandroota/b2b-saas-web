@@ -53,7 +53,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         exit={{ y: 20, opacity: 0, scale: 0.95 }}
                         transition={{ type: "spring", damping: 28, stiffness: 260 }}
                         className={cn(
-                            "fixed bottom-[5.5rem] right-6 h-[560px] w-[400px] z-50",
+                            "fixed bottom-[5.5rem] right-4 sm:right-6 h-[560px] max-h-[calc(100dvh-7rem)] w-[calc(100vw-2rem)] sm:w-[400px] z-50",
                             "bg-background border border-border shadow-[0_32px_64px_-16px_rgba(0,0,0,0.5)]",
                             "rounded-[2rem] overflow-hidden flex flex-col",
                             "cursor-default active:cursor-grabbing"
@@ -82,20 +82,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                             <div className="relative shrink-0">
                                 <Avatar className="size-10 rounded-full border-2 border-border/50">
                                     <AvatarImage src={LAST_UNREAD.avatar} />
-                                    <AvatarFallback className="text-xs font-black">{LAST_UNREAD.name[0]}</AvatarFallback>
+                                    <AvatarFallback className="text-xs font-semibold">{LAST_UNREAD.name[0]}</AvatarFallback>
                                 </Avatar>
                                 {unreadCount > 0 && (
-                                    <span className="absolute -top-0.5 -right-0.5 size-4 rounded-full bg-primary text-white text-[9px] font-black flex items-center justify-center border border-background">
+                                    <span className="absolute -top-0.5 -right-0.5 size-4 rounded-full bg-primary text-primary-foreground text-[11px] font-semibold flex items-center justify-center border border-background">
                                         {unreadCount}
                                     </span>
                                 )}
                             </div>
                             <div className="text-left min-w-0 max-w-[180px]">
                                 <div className="flex items-center gap-2">
-                                    <p className="text-xs font-black uppercase tracking-tight truncate group-hover:text-primary transition-colors">
+                                    <p className="text-xs font-semibold tracking-tight truncate group-hover:text-primary transition-colors">
                                         {LAST_UNREAD.name}
                                     </p>
-                                    <span className="text-[10px] text-muted-foreground/50 font-bold shrink-0">{LAST_UNREAD.time}</span>
+                                    <span className="text-[11px] text-muted-foreground font-bold shrink-0">{LAST_UNREAD.time}</span>
                                 </div>
                                 <p className="text-[11px] text-muted-foreground truncate">{LAST_UNREAD.lastMsg}</p>
                             </div>

@@ -33,6 +33,7 @@ import { ProjectFiles } from "@/features/projects/components/project-files";
 import { ProjectAICockpit } from "@/features/projects/components/project-ai-cockpit";
 import { ActivityFeed } from "@/features/social/components/activity-feed";
 import { Publisher } from "@/features/social/components/publisher";
+import { ProjectOverview } from "@/features/projects/components/project-overview";
 import { ExecutionInsights } from "@/features/dashboard/components/execution-insights";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { motion, AnimatePresence } from "framer-motion";
@@ -133,31 +134,31 @@ export default function ProjectPage() {
                 <motion.header
                     initial={{ y: -20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    className="shrink-0 border-b border-border/50 bg-card/30 backdrop-blur-md px-8 py-6 z-20"
+                    className="shrink-0 border-b border-border/50 bg-card/30 backdrop-blur-md px-4 sm:px-8 py-5 z-20"
                 >
-                    <div className="flex items-start justify-between">
-                        <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-4">
+                        <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-4">
-                                <div className="size-10 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
-                                    <Users className="size-5 text-white" />
+                                <div className="hidden sm:flex size-11 shrink-0 rounded-2xl bg-primary/10 items-center justify-center">
+                                    <Users className="size-5 text-primary" />
                                 </div>
-                                <div className="flex flex-col">
-                                    <div className="flex items-center gap-3">
+                                <div className="flex min-w-0 flex-col">
+                                    <div className="flex min-w-0 items-center gap-3">
                                         <DropdownMenu>
                                             <DropdownMenuTrigger className="h-auto p-0 hover:bg-transparent group outline-none border-none ring-0 focus:ring-0">
                                                 <div className="flex items-center gap-2">
-                                                    <h1 className="text-3xl font-black font-mono tracking-tighter uppercase group-hover:text-primary transition-colors">{projectData.name}</h1>
+                                                    <h1 className="truncate text-[28px] font-bold leading-tight tracking-tight group-hover:text-primary transition-colors">{projectData.name}</h1>
                                                     <ChevronDown className="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
                                                 </div>
                                             </DropdownMenuTrigger>
                                             <DropdownMenuContent className="w-80 rounded-2xl border-border/50 bg-card/90 backdrop-blur-xl shadow-2xl p-2 select-none" align="start">
                                                 <div className="px-3 py-2 border-b border-border/50 mb-1 flex items-center justify-between">
-                                                    <span className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Alternar Contexto</span>
-                                                    <Badge variant="secondary" className="text-[8px] h-4">Alpha v1.2</Badge>
+                                                    <span className="text-xs font-medium text-muted-foreground">Alternar projeto</span>
+                                                    <Badge variant="secondary">Alpha v1.2</Badge>
                                                 </div>
                                                 <DropdownMenuItem
                                                     onClick={() => router.push('/')}
-                                                    className="rounded-xl py-3 gap-3 cursor-pointer group hover:bg-primary/10 transition-all font-bold text-xs uppercase tracking-tight"
+                                                    className="rounded-xl py-3 gap-3 cursor-pointer group hover:bg-primary/10 transition-all text-sm font-medium"
                                                 >
                                                     <LayoutDashboard className="size-4 text-primary group-hover:scale-110 transition-transform" />
                                                     Overview Global
@@ -176,32 +177,32 @@ export default function ProjectPage() {
                                                             <FolderKanban className="size-4" />
                                                         </div>
                                                         <div className="flex flex-col">
-                                                            <span className="font-bold text-[11px] uppercase tracking-tighter group-hover:text-primary transition-colors">{proj.name}</span>
-                                                            <span className="text-[8px] text-muted-foreground uppercase font-mono">{proj.status} • Global Context</span>
+                                                            <span className="text-sm font-medium group-hover:text-primary transition-colors">{proj.name}</span>
+                                                            <span className="text-xs text-muted-foreground">{proj.status}</span>
                                                         </div>
                                                     </DropdownMenuItem>
                                                 ))}
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                         <Badge variant="outline" className={cn(
-                                            "text-[9px] font-black tracking-widest px-2 h-4 border-primary/20 text-primary font-mono",
-                                            projectData.status === "Crítico" && "bg-destructive/10 text-destructive border-destructive/20"
+                                            "hidden shrink-0 border-transparent bg-primary/10 text-primary sm:inline-flex",
+                                            projectData.status === "Crítico" && "bg-destructive/10 text-destructive"
                                         )}>
-                                            {projectData.status.toUpperCase()}
+                                            {projectData.status}
                                         </Badge>
                                     </div>
-                                    <p className="text-[10px] text-muted-foreground font-black font-mono uppercase tracking-[0.2em] mt-1 italic">
-                                        {projectData.methodology} • SPRINT ATIVO
+                                    <p className="mt-0.5 whitespace-nowrap text-[13px] text-muted-foreground">
+                                        {projectData.methodology.charAt(0) + projectData.methodology.slice(1).toLowerCase()} · Sprint ativo<span className="sm:hidden"> · {projectData.status}</span>
                                     </p>
                                 </div>
-                                <Button variant="ghost" size="icon-xs" className="text-muted-foreground hover:text-yellow-500 transition-colors ml-2">
+                                <Button variant="ghost" size="icon-xs" aria-label="Favoritar projeto" className="text-muted-foreground hover:text-amber-500 transition-colors ml-1 size-8">
                                     <Star className="size-4" />
                                 </Button>
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-3">
-                            <div className="flex -space-x-3 mr-4">
+                        <div className="flex shrink-0 items-center gap-3">
+                            <div className="hidden 2xl:flex -space-x-3 mr-2">
                                 {[1, 2, 3].map((i) => (
                                     <Avatar key={i} className="size-9 border-4 border-background ring-2 ring-transparent hover:ring-primary/20 transition-all cursor-pointer hover:-translate-y-1">
                                         <AvatarImage src={`https://avatar.vercel.sh/${i}`} />
@@ -212,11 +213,11 @@ export default function ProjectPage() {
                                     <Plus className="size-3 text-muted-foreground" />
                                 </button>
                             </div>
-                            <Button variant="outline" size="sm" className="gap-2 h-9 font-bold text-[10px] uppercase tracking-widest rounded-xl border-border/50">
-                                <Share2 className="size-3.5" />
-                                Compartilhar
+                            <Button variant="outline" aria-label="Compartilhar" className="gap-2 px-3 2xl:px-4">
+                                <Share2 className="size-4" />
+                                <span className="hidden 2xl:inline">Compartilhar</span>
                             </Button>
-                            <Button variant="secondary" size="icon" className="size-9 rounded-xl">
+                            <Button variant="secondary" size="icon" aria-label="Configurações do projeto" className="size-9">
                                 <Settings2 className="size-4" />
                             </Button>
                         </div>
@@ -225,7 +226,7 @@ export default function ProjectPage() {
 
                 {/* 2. Content Area with Transitions */}
                 <div className="flex-1 overflow-hidden relative flex flex-col">
-                    <div className="px-8 pt-8 pb-4 shrink-0">
+                    <div className="mx-auto w-full max-w-4xl shrink-0 px-4 sm:px-8 pt-6 pb-4">
                         <ProjectTabs
                             methodology={projectData.methodology}
                             activeTab={activeTab}
@@ -245,15 +246,17 @@ export default function ProjectPage() {
                             >
                                 {activeTab === "feed" ? (
                                     <div className="h-full flex flex-col overflow-hidden bg-card/5">
-                                        <Publisher />
+                                        <div className="mx-auto w-full max-w-4xl shrink-0 px-4 sm:px-8 pt-2">
+                                            <div className="rounded-3xl bg-card ring-1 ring-foreground/10">
+                                                <Publisher />
+                                            </div>
+                                        </div>
                                         <div className="flex-1 relative overflow-hidden">
                                             <ScrollArea className="h-full">
-                                                <div className="max-w-4xl mx-auto px-8 py-10 space-y-8">
-                                                    <div className="flex items-center gap-3 px-4 mb-4">
-                                                        <div className="size-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px] shadow-primary" />
-                                                        <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Log de Atividades do Projeto</h3>
+                                                <div className="mx-auto w-full max-w-4xl px-4 sm:px-8 py-8 space-y-6">
+                                                    <div className="overflow-hidden rounded-3xl bg-card ring-1 ring-foreground/10">
+                                                        <ActivityFeed projectId={id} title="Atividade do projeto" subtitle="Acompanhe o que acontece neste projeto em tempo real" />
                                                     </div>
-                                                    <ActivityFeed />
                                                 </div>
                                             </ScrollArea>
                                         </div>
@@ -268,22 +271,18 @@ export default function ProjectPage() {
                                     <ProjectFiles />
                                 ) : activeTab === "ai-agents" ? (
                                     <ProjectAICockpit />
+                                ) : activeTab === "overview" ? (
+                                    <ProjectOverview projectId={id} />
+                                ) : activeTab === "backlog" ? (
+                                    <TaskListView tasks={projectTasks.filter((t) => t.status === "BACKLOG" || t.status === "TODO")} />
                                 ) : (
-                                    <div className="p-8 h-full overflow-auto">
-                                        <div className="rounded-[2.5rem] border-2 border-dashed border-border/40 h-full flex flex-col items-center justify-center text-center p-12 space-y-4 bg-card/5">
-                                            <div className="size-16 rounded-[1.5rem] bg-muted/30 flex items-center justify-center border border-border/50">
-                                                <Settings2 className="size-8 text-muted-foreground/50" />
-                                            </div>
-                                            <div className="space-y-2">
-                                                <h2 className="text-xl font-black font-mono tracking-tighter uppercase">Em Construção</h2>
-                                                <p className="text-muted-foreground text-[11px] font-medium uppercase tracking-widest max-w-xs mx-auto">
-                                                    O módulo {activeTab} está sendo calibrado para performance máxima.
-                                                </p>
-                                            </div>
-                                            <Button variant="secondary" className="font-bold text-[10px] uppercase tracking-widest h-9 px-6 rounded-xl">
-                                                Ver Roadmap
-                                            </Button>
+                                    <div className="mx-auto flex h-full max-w-xl flex-col items-center justify-center gap-2 px-6 text-center">
+                                        <div className="mb-2 flex size-14 items-center justify-center rounded-2xl bg-muted">
+                                            <Settings2 className="size-6 text-muted-foreground" aria-hidden />
                                         </div>
+                                        <h2 className="text-[17px] font-semibold">Esta área ainda não está disponível</h2>
+                                        <p className="text-sm text-muted-foreground">Estamos preparando objetivos e metas do projeto. Enquanto isso, acompanhe o andamento na Visão geral.</p>
+                                        <Button variant="secondary" className="mt-3 px-5" onClick={() => setActiveTab("overview")}>Ir para a Visão geral</Button>
                                     </div>
                                 )}
                             </motion.div>
@@ -293,7 +292,7 @@ export default function ProjectPage() {
             </div>
 
             {/* 3. Right Column Architecture: Integrated Intelligence Cockpit */}
-            <div className="hidden lg:flex h-full overflow-hidden border-l border-border bg-card/5">
+            <div className="hidden h-full overflow-hidden border-l border-border bg-card/5 lg:flex">
                 {/* 3.1 Contextual Insights */}
                 <div className="w-[380px] shrink-0 relative">
                     <ExecutionInsights projectId={id} />

@@ -6,8 +6,7 @@ import { CommunityCard } from "./community-card";
 import { CreateCommunityModal } from "./create-community-modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import { Plus, Search, Users } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 import { COMMUNITY_CATEGORIES } from "../lib/community-schema";
 import { cn } from "@/lib/utils";
 
@@ -30,72 +29,63 @@ export function CommunitiesList() {
     const joined = filtered.filter(c => joinedCommunityIds.includes(c.id));
     const discover = filtered.filter(c => !joinedCommunityIds.includes(c.id));
 
+    const totalMembers = communities.reduce((sum, c) => sum + c.memberCount, 0);
+
+    const section = (title: string, list: typeof filtered, isJoined: boolean) => (
+        <section className="space-y-4" aria-label={title}>
+            <h2 className="text-[22px] font-semibold leading-tight tracking-tight">
+                {title} <span className="text-[15px] font-medium text-muted-foreground">{list.length}</span>
+            </h2>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+                {list.map((community) => (
+                    <CommunityCard
+                        key={community.id}
+                        community={community}
+                        isJoined={isJoined}
+                        onJoin={joinCommunity}
+                        onLeave={leaveCommunity}
+                    />
+                ))}
+            </div>
+        </section>
+    );
+
     return (
         <div className="space-y-8">
-            {/* Page Header */}
-            <div className="flex items-center justify-between">
-                <div>
-                    <h1 className="text-3xl font-black font-mono tracking-tighter uppercase">Grupos</h1>
-                    <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-[0.2em] mt-1">
-                        Conecte-se por interesses além dos projetos
+            <div className="flex items-start justify-between gap-4">
+                <div className="space-y-1">
+                    <h1 className="text-[34px] font-bold leading-tight tracking-tight">Grupos</h1>
+                    <p className="text-[15px] text-muted-foreground">
+                        {communities.length} grupos · {joinedCommunityIds.length} participando · {totalMembers} membros
                     </p>
                 </div>
-                <Button
-                    onClick={() => setShowCreateModal(true)}
-                    className="h-10 px-5 rounded-xl bg-primary hover:bg-primary/90 text-white font-black uppercase text-[10px] tracking-widest shadow-lg shadow-primary/20 gap-2 active:scale-95 transition-all"
-                >
+                <Button onClick={() => setShowCreateModal(true)} className="shrink-0 px-5">
                     <Plus className="size-4" />
-                    Novo Grupo
+                    Novo grupo
                 </Button>
             </div>
 
-            {/* Stats Row */}
-            <div className="flex items-center gap-6 py-4 px-5 rounded-2xl bg-card/50 border border-border/50">
-                <div className="flex items-center gap-2">
-                    <div className="size-8 rounded-xl bg-primary/10 flex items-center justify-center">
-                        <Users className="size-4 text-primary" />
-                    </div>
-                    <div>
-                        <p className="text-lg font-black font-mono">{communities.length}</p>
-                        <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Grupos</p>
-                    </div>
-                </div>
-                <div className="w-px h-8 bg-border" />
-                <div>
-                    <p className="text-lg font-black font-mono">{joinedCommunityIds.length}</p>
-                    <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Participando</p>
-                </div>
-                <div className="w-px h-8 bg-border" />
-                <div>
-                    <p className="text-lg font-black font-mono">
-                        {communities.reduce((sum, c) => sum + c.memberCount, 0)}
-                    </p>
-                    <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Membros Totais</p>
-                </div>
-            </div>
-
-            {/* Search + Filter */}
             <div className="space-y-4">
-                <div className="relative">
-                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                <div className="relative sm:max-w-md">
+                    <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                     <Input
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Buscar por nome, descrição ou tag..."
-                        className="pl-10 h-11 rounded-xl bg-muted/30 border-border/50 font-medium text-sm"
+                        aria-label="Buscar grupos"
+                        placeholder="Buscar por nome, descrição ou tag"
+                        className="pl-10"
                     />
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <div role="group" aria-label="Categoria" className="flex max-w-full items-center gap-1 overflow-x-auto scrollbar-hide rounded-full bg-muted p-1 w-fit">
                     {categories.map((cat) => (
                         <button
                             key={cat}
                             onClick={() => setActiveCategory(cat)}
+                            aria-pressed={activeCategory === cat}
                             className={cn(
-                                "px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all border",
-                                activeCategory === cat
-                                    ? "bg-primary/10 text-primary border-primary/30"
-                                    : "bg-muted/30 text-muted-foreground border-border/40 hover:bg-muted/60"
+                                "h-8 shrink-0 whitespace-nowrap rounded-full px-3.5 text-[13px] font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                                activeCategory === cat ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
                             )}
                         >
                             {cat}
@@ -104,59 +94,14 @@ export function CommunitiesList() {
                 </div>
             </div>
 
-            {/* Joined Communities */}
-            {joined.length > 0 && (
-                <div className="space-y-4">
-                    <div className="flex items-center gap-2">
-                        <h2 className="text-[11px] font-black uppercase tracking-widest text-foreground">Seus Grupos</h2>
-                        <Badge variant="secondary" className="text-[9px] font-bold px-2 py-0.5 bg-primary/10 text-primary border-primary/20">
-                            {joined.length}
-                        </Badge>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                        {joined.map((community) => (
-                            <CommunityCard
-                                key={community.id}
-                                community={community}
-                                isJoined={true}
-                                onJoin={joinCommunity}
-                                onLeave={leaveCommunity}
-                            />
-                        ))}
-                    </div>
-                </div>
-            )}
-
-            {/* Discover */}
-            {discover.length > 0 && (
-                <div className="space-y-4">
-                    <div className="flex items-center gap-2">
-                        <h2 className="text-[11px] font-black uppercase tracking-widest text-foreground">Descobrir</h2>
-                        <Badge variant="secondary" className="text-[9px] font-bold px-2 py-0.5 bg-muted/60 text-muted-foreground border-border/50">
-                            {discover.length}
-                        </Badge>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                        {discover.map((community) => (
-                            <CommunityCard
-                                key={community.id}
-                                community={community}
-                                isJoined={false}
-                                onJoin={joinCommunity}
-                                onLeave={leaveCommunity}
-                            />
-                        ))}
-                    </div>
-                </div>
-            )}
+            {joined.length > 0 && section("Seus grupos", joined, true)}
+            {discover.length > 0 && section("Descobrir", discover, false)}
 
             {filtered.length === 0 && (
-                <div className="flex flex-col items-center justify-center py-16 text-center space-y-3">
-                    <div className="text-4xl">🔍</div>
-                    <p className="text-sm font-bold text-muted-foreground">Nenhuma comunidade encontrada</p>
-                    <p className="text-[10px] text-muted-foreground/60 font-bold uppercase tracking-wider">
-                        Tente outros termos ou crie uma nova!
-                    </p>
+                <div className="flex flex-col items-center justify-center gap-2 py-16 text-center">
+                    <div className="text-4xl" aria-hidden>🔍</div>
+                    <p className="text-[17px] font-semibold">Nenhum grupo encontrado</p>
+                    <p className="text-sm text-muted-foreground">Tente outros termos ou crie um novo grupo</p>
                 </div>
             )}
 

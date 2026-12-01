@@ -118,6 +118,9 @@ interface AppState {
     toggleRole: () => void;
     updateCurrentUser: (data: Partial<Pick<AppState['currentUser'], 'name' | 'jobTitle' | 'jobObjective'>>) => void;
 
+    // Project Actions
+    addProject: (input: { name: string; description?: string; methodology: string }) => string;
+
     // Community Actions
     joinCommunity: (communityId: string) => void;
     leaveCommunity: (communityId: string) => void;
@@ -157,7 +160,7 @@ export const useAppStore = create<AppState>((set) => ({
         id: "u1",
         name: "Luiz Augusto",
         email: "luiz.augusto@flyproj.com.br",
-        role: "MEMBER",
+        role: "ADMIN",
         jobTitle: "Product Designer",
         jobObjective: "Criar experiências centradas no usuário que equilibrem estética, usabilidade e impacto de negócio.",
     },
@@ -225,6 +228,25 @@ export const useAppStore = create<AppState>((set) => ({
             c.id === communityId ? { ...c, memberCount: Math.max(0, c.memberCount - 1) } : c
         ),
     })),
+    addProject: (input) => {
+        const id = `proj_${Date.now().toString(36)}`;
+        set((state) => ({
+            projects: [
+                ...state.projects,
+                {
+                    id,
+                    name: input.name,
+                    status: 'No Prazo',
+                    color: 'text-primary',
+                    involvedMembers: [state.currentUser.email],
+                    health: 'on-time' as const,
+                    completionRate: 0,
+                    methodology: input.methodology,
+                },
+            ],
+        }));
+        return id;
+    },
     createCommunity: (community) => set((state) => {
         const newCommunity: Community = {
             ...community,
@@ -332,16 +354,16 @@ export const useAppStore = create<AppState>((set) => ({
     projects: [
         { id: "proj_01", name: "Projeto Alpha", status: "No Prazo", color: "text-primary", involvedMembers: ["luiz.augusto@flyproj.com.br", "admin@acme.com"], health: 'on-time', completionRate: 65, methodology: 'AGILE' },
         { id: "proj_02", name: "Integração SSO", status: "Crítico", color: "text-destructive", involvedMembers: ["admin@acme.com"], health: 'delayed', completionRate: 42, methodology: 'KANBAN' },
-        { id: "proj_03", name: "Marketing Q3", status: "Adiantado", color: "text-blue-500", involvedMembers: ["luiz.augusto@flyproj.com.br", "admin@acme.com"], health: 'ahead', completionRate: 88, methodology: 'LIST' },
-        { id: "p4", name: "Mobile App Refactor", status: "No Prazo", color: "text-purple-500", involvedMembers: ["admin@acme.com"], health: 'on-time', completionRate: 25, methodology: 'AGILE' },
-        { id: "p5", name: "Backend Scalability", status: "Risco", color: "text-orange-500", involvedMembers: ["admin@acme.com"], health: 'delayed', completionRate: 15, methodology: 'AGILE' },
-        { id: "p6", name: "Customer Portal", status: "No Prazo", color: "text-cyan-500", involvedMembers: ["admin@acme.com"], health: 'on-time', completionRate: 50, methodology: 'KANBAN' },
-        { id: "p7", name: "Security Audit", status: "Adiantado", color: "text-emerald-500", involvedMembers: ["admin@acme.com"], health: 'ahead', completionRate: 95, methodology: 'LIST' },
-        { id: "p8", name: "API Documentation", status: "No Prazo", color: "text-rose-500", involvedMembers: ["admin@acme.com"], health: 'on-time', completionRate: 40, methodology: 'PLANNING' },
-        { id: "p9", name: "User Onboarding Flow", status: "Crítico", color: "text-amber-500", involvedMembers: ["admin@acme.com"], health: 'delayed', completionRate: 10, methodology: 'AGILE' },
-        { id: "p10", name: "Payment Gateway v2", status: "No Prazo", color: "text-indigo-500", involvedMembers: ["admin@acme.com", "luiz.augusto@flyproj.com.br"], health: 'on-time', completionRate: 33, methodology: 'AGILE' },
-        { id: "p11", name: "Legacy Migration", status: "Risco", color: "text-slate-500", involvedMembers: ["admin@acme.com"], health: 'delayed', completionRate: 5, methodology: 'PLANNING' },
-        { id: "p12", name: "Partner API", status: "Adiantado", color: "text-pink-500", involvedMembers: ["admin@acme.com"], health: 'ahead', completionRate: 75, methodology: 'KANBAN' },
+        { id: "proj_03", name: "Marketing Q3", status: "Adiantado", color: "text-primary", involvedMembers: ["luiz.augusto@flyproj.com.br", "admin@acme.com"], health: 'ahead', completionRate: 88, methodology: 'LIST' },
+        { id: "p4", name: "Mobile App Refactor", status: "No Prazo", color: "text-primary", involvedMembers: ["admin@acme.com"], health: 'on-time', completionRate: 25, methodology: 'AGILE' },
+        { id: "p5", name: "Backend Scalability", status: "Risco", color: "text-primary", involvedMembers: ["admin@acme.com"], health: 'delayed', completionRate: 15, methodology: 'AGILE' },
+        { id: "p6", name: "Customer Portal", status: "No Prazo", color: "text-primary", involvedMembers: ["admin@acme.com"], health: 'on-time', completionRate: 50, methodology: 'KANBAN' },
+        { id: "p7", name: "Security Audit", status: "Adiantado", color: "text-primary", involvedMembers: ["admin@acme.com"], health: 'ahead', completionRate: 95, methodology: 'LIST' },
+        { id: "p8", name: "API Documentation", status: "No Prazo", color: "text-primary", involvedMembers: ["admin@acme.com"], health: 'on-time', completionRate: 40, methodology: 'PLANNING' },
+        { id: "p9", name: "User Onboarding Flow", status: "Crítico", color: "text-primary", involvedMembers: ["admin@acme.com"], health: 'delayed', completionRate: 10, methodology: 'AGILE' },
+        { id: "p10", name: "Payment Gateway v2", status: "No Prazo", color: "text-primary", involvedMembers: ["admin@acme.com", "luiz.augusto@flyproj.com.br"], health: 'on-time', completionRate: 33, methodology: 'AGILE' },
+        { id: "p11", name: "Legacy Migration", status: "Risco", color: "text-primary", involvedMembers: ["admin@acme.com"], health: 'delayed', completionRate: 5, methodology: 'PLANNING' },
+        { id: "p12", name: "Partner API", status: "Adiantado", color: "text-primary", involvedMembers: ["admin@acme.com"], health: 'ahead', completionRate: 75, methodology: 'KANBAN' },
     ],
 
     tasks: [

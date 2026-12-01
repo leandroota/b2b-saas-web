@@ -44,11 +44,11 @@ export function KanbanColumn({
         >
             <header className="flex shrink-0 items-center justify-between gap-2 px-2 pb-2 pt-1">
                 <div className="flex min-w-0 items-center gap-2">
-                    <h3 className="truncate font-mono text-sm font-bold uppercase tracking-tight text-foreground/80">{label}</h3>
+                    <h3 className="truncate text-[15px] font-semibold tracking-tight text-foreground">{label}</h3>
                     <span
                         className={cn(
-                            "inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-full bg-muted px-1.5 font-mono text-[10px] font-bold text-muted-foreground",
-                            over && "bg-amber-500/15 text-amber-700 dark:text-amber-400",
+                            "inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-full bg-muted px-1.5 text-[11px] font-bold text-muted-foreground",
+                            over && "bg-amber-500/15 text-amber-800 dark:text-amber-400",
                         )}
                         aria-label={`${total} tarefas${limit !== undefined ? `, limite ${limit}` : ""}${filtered ? `, ${taskIds.length} exibidas` : ""}`}
                     >

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { CHART_STAGGER, arcPath } from "./chart-utils";
+import { CHART_STAGGER, HERO_NUMBER, arcPath } from "./chart-utils";
 import { CountUp } from "./count-up";
 import { useChartReveal } from "./use-chart-reveal";
 
@@ -27,8 +27,7 @@ const SIZE = 200;
 const C = SIZE / 2;
 const STROKE = 22;
 const R = C - STROKE / 2 - 6;
-const GAP_DEG = 3; // vão visível entre segmentos
-const CAP_DEG = (STROKE / 2 / R) * (180 / Math.PI); // meia largura da ponta arredondada
+const GAP_DEG = 3; // vão visível entre segmentos (pontas retas)
 
 /** Donut com segmentos de pontas arredondadas, vãos pequenos e destaque por hover/foco. */
 export function DonutChart({
@@ -76,7 +75,7 @@ export function DonutChart({
             />
             {total > 0 &&
               segments.map((s, i) => {
-                const pad = single ? 0 : GAP_DEG / 2 + CAP_DEG;
+                const pad = single ? 0 : GAP_DEG / 2;
                 const from = s.from + pad;
                 const to = Math.max(s.to - pad, from + 0.01);
                 const dimmed = hovered !== null && hovered !== s.key;
@@ -84,7 +83,7 @@ export function DonutChart({
                   fill: "none" as const,
                   stroke: "currentColor",
                   strokeWidth: hovered === s.key ? STROKE + 4 : STROKE,
-                  strokeLinecap: "round" as const,
+                  strokeLinecap: "butt" as const,
                   pathLength: 1,
                   strokeDasharray: 1,
                   initial: { strokeDashoffset: 1, opacity: 0 },
@@ -100,7 +99,7 @@ export function DonutChart({
                   },
                   onMouseEnter: () => setHovered(s.key),
                   onMouseLeave: () => setHovered(null),
-                  style: { transition: "stroke-width 200ms ease-out" },
+                  style: { transition: "stroke-width 200ms ease-out", filter: "drop-shadow(0 3px 8px color-mix(in oklab, currentColor 35%, transparent))" },
                 };
                 return (
                   <g
@@ -127,14 +126,14 @@ export function DonutChart({
               })}
           </svg>
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-            <p className="font-mono text-4xl font-bold tracking-tighter text-foreground">
+            <p className="text-[3.5rem]">
               {hot ? (
-                <span>{hot.value}</span>
+                <span className={HERO_NUMBER}>{hot.value}</span>
               ) : (
-                <CountUp value={total} active={active} reduced={reduced} />
+                <CountUp value={total} active={active} reduced={reduced} className={HERO_NUMBER} />
               )}
             </p>
-            <p className="mt-0.5 max-w-[90px] text-[10px] font-bold uppercase tracking-[0.12em] text-foreground/70">
+            <p className="mt-0.5 max-w-[90px] text-[11px] font-bold uppercase text-foreground/70">
               {hot ? hot.label : unitLabel}
             </p>
           </div>

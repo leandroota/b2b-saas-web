@@ -48,8 +48,8 @@ export function NotificationPanel() {
                     id: `review_${t.id}`,
                     category: "task",
                     icon: AlertCircle,
-                    iconColor: "text-blue-500",
-                    iconBg: "bg-blue-500/10",
+                    iconColor: "text-primary",
+                    iconBg: "bg-primary/10",
                     title: "Aguardando revisão",
                     body: `"${t.title}" está parada aguardando aprovação${proj ? ` em ${proj.name}` : ""}`,
                     time: new Date(Date.now() - 2 * 3600000),
@@ -67,7 +67,7 @@ export function NotificationPanel() {
                     id: `delayed_${p.id}`,
                     category: "project",
                     icon: AlertTriangle,
-                    iconColor: "text-red-500",
+                    iconColor: "text-red-700 dark:text-red-400",
                     iconBg: "bg-red-500/10",
                     title: "Projeto em atraso",
                     body: `${p.name} está abaixo do cronograma com ${p.completionRate}% concluído`,
@@ -86,7 +86,7 @@ export function NotificationPanel() {
                     id: `act_${a.id}`,
                     category: "team",
                     icon: CheckCircle2,
-                    iconColor: "text-emerald-500",
+                    iconColor: "text-emerald-800 dark:text-emerald-400",
                     iconBg: "bg-emerald-500/10",
                     title: "Tarefa concluída",
                     body: `${a.user.name} ${a.content}`,
@@ -119,7 +119,7 @@ export function NotificationPanel() {
             id: "mock_deadline",
             category: "task",
             icon: Clock,
-            iconColor: "text-amber-500",
+            iconColor: "text-amber-800 dark:text-amber-400",
             iconBg: "bg-amber-500/10",
             title: "Prazo vence hoje",
             body: `"Validar tokens JWT no Middleware" vence hoje às 18h — ainda em andamento`,
@@ -133,8 +133,8 @@ export function NotificationPanel() {
             id: "mock_mention",
             category: "team",
             icon: MessageSquare,
-            iconColor: "text-violet-500",
-            iconBg: "bg-violet-500/10",
+            iconColor: "text-primary",
+            iconBg: "bg-primary/10",
             title: "Você foi mencionado",
             body: `Alex Rivera: "@${currentUser.name} pode dar uma olhada nessa implementação antes do deploy?"`,
             time: new Date(Date.now() - 90 * 60000),
@@ -148,7 +148,7 @@ export function NotificationPanel() {
             id: "mock_milestone",
             category: "project",
             icon: TrendingUp,
-            iconColor: "text-emerald-500",
+            iconColor: "text-emerald-800 dark:text-emerald-400",
             iconBg: "bg-emerald-500/10",
             title: "Marco atingido",
             body: `Marketing Q3 chegou a 88% — sprint final em andamento, entrega prevista para semana que vem`,
@@ -162,7 +162,7 @@ export function NotificationPanel() {
             id: "mock_monitored_done",
             category: "team",
             icon: CheckCircle2,
-            iconColor: "text-emerald-500",
+            iconColor: "text-emerald-800 dark:text-emerald-400",
             iconBg: "bg-emerald-500/10",
             title: "Tarefa monitorada concluída",
             body: `Felipe Designer terminou "Redesign da tela de Onboarding" que você estava acompanhando`,
@@ -209,31 +209,28 @@ export function NotificationPanel() {
     ];
 
     return (
-        <div className="w-[380px] flex flex-col max-h-[540px]">
+        <div className="w-full flex flex-col max-h-[560px] overflow-hidden rounded-2xl">
 
-            {/* ── Header ── */}
-            <div className="flex items-center justify-between px-4 pt-4 pb-2 shrink-0">
-                <div className="flex items-center gap-2">
-                    <Bell className="size-3.5 text-primary" />
-                    <span className="text-xs font-black uppercase tracking-widest">Notificações</span>
-                    {unreadCount > 0 && (
-                        <span className="size-4 rounded-full bg-primary text-primary-foreground text-[9px] font-black flex items-center justify-center">
-                            {unreadCount}
-                        </span>
-                    )}
+            {/* ── Cabeçalho ── */}
+            <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-3 shrink-0">
+                <div>
+                    <h2 className="text-[17px] font-semibold leading-tight tracking-tight">Notificações</h2>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                        {unreadCount > 0 ? `${unreadCount} ${unreadCount === 1 ? "não lida" : "não lidas"}` : "Você está em dia"}
+                    </p>
                 </div>
                 {unreadCount > 0 && (
                     <button
                         onClick={markAllRead}
-                        className="text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors"
+                        className="min-h-8 rounded-full px-3 text-[13px] font-medium text-primary outline-none hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary transition-colors"
                     >
-                        Marcar todas
+                        Marcar todas como lidas
                     </button>
                 )}
             </div>
 
-            {/* ── Filter tabs ── */}
-            <div className="flex items-center gap-1 px-3 pb-3 shrink-0">
+            {/* ── Filtros ── */}
+            <div role="group" aria-label="Filtrar notificações" className="mx-5 mb-3 flex shrink-0 items-center gap-1 overflow-x-auto scrollbar-hide rounded-full bg-muted p-1">
                 {TABS.map(tab => {
                     const count = tab.key === "all"
                         ? unreadCount
@@ -242,102 +239,76 @@ export function NotificationPanel() {
                         <button
                             key={tab.key}
                             onClick={() => setFilter(tab.key)}
+                            aria-pressed={filter === tab.key}
                             className={cn(
-                                "h-6 px-2.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all flex items-center gap-1",
-                                filter === tab.key
-                                    ? "bg-primary text-primary-foreground"
-                                    : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
+                                "flex h-8 flex-1 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] font-medium outline-none transition-all focus-visible:ring-2 focus-visible:ring-primary",
+                                filter === tab.key ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
                             )}
                         >
                             {tab.label}
-                            {count > 0 && (
-                                <span className={cn(
-                                    "size-3.5 rounded-full text-[8px] font-black flex items-center justify-center leading-none",
-                                    filter === tab.key ? "bg-primary-foreground/20 text-primary-foreground" : "bg-primary/20 text-primary"
-                                )}>
-                                    {count}
-                                </span>
-                            )}
+                            {count > 0 && <span className="text-xs tabular-nums text-muted-foreground">{count}</span>}
                         </button>
                     );
                 })}
             </div>
 
-            <div className="w-full h-px bg-border/40 shrink-0" />
-
-            {/* ── Notification list ── */}
-            <div className="flex-1 overflow-y-auto scrollbar-hide py-2">
+            {/* ── Lista ── */}
+            <div className="flex-1 overflow-y-auto scrollbar-hide px-2 pb-3">
                 {filtered.length === 0 && (
-                    <div className="py-12 flex flex-col items-center gap-2">
-                        <Bell className="size-8 text-muted-foreground/15" />
-                        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/30">
-                            Sem notificações
-                        </p>
+                    <div className="flex flex-col items-center gap-2 py-12 text-center">
+                        <Bell className="size-8 text-muted-foreground" aria-hidden />
+                        <p className="text-[15px] font-semibold">Nenhuma notificação</p>
+                        <p className="text-[13px] text-muted-foreground">Quando algo acontecer, aparece aqui</p>
                     </div>
                 )}
 
-                {filtered.map(notif => {
-                    const isRead = notif.read || readIds.has(notif.id);
-                    return (
-                        <div
-                            key={notif.id}
-                            onClick={() => markRead(notif.id)}
-                            className={cn(
-                                "flex gap-3 mx-2 px-3 py-3 rounded-xl transition-all cursor-pointer group relative",
-                                isRead
-                                    ? "hover:bg-muted/30"
-                                    : "bg-primary/[0.04] hover:bg-primary/[0.08] border border-primary/10"
-                            )}
-                        >
-                            {/* Unread indicator */}
-                            {!isRead && (
-                                <span className="absolute right-3 top-3.5 size-1.5 rounded-full bg-primary shrink-0" />
-                            )}
+                <ul className="flex flex-col gap-1">
+                    {filtered.map(notif => {
+                        const isRead = notif.read || readIds.has(notif.id);
+                        return (
+                            <li key={notif.id}>
+                                <div
+                                    onClick={() => markRead(notif.id)}
+                                    className={cn(
+                                        "group relative flex cursor-pointer gap-3.5 rounded-2xl px-3 py-3 transition-colors",
+                                        isRead ? "hover:bg-muted/60" : "bg-primary/[0.07] hover:bg-primary/[0.11]"
+                                    )}
+                                >
+                                    <div className={cn("mt-0.5 flex size-10 shrink-0 items-center justify-center overflow-hidden", notif.avatarId ? "rounded-full" : cn("rounded-xl", notif.iconBg))}>
+                                        {notif.avatarId ? (
+                                            <Avatar className="size-10">
+                                                <AvatarImage src={`https://i.pravatar.cc/100?u=${notif.avatarId}`} alt="" />
+                                                <AvatarFallback className="text-xs font-semibold">{notif.title[0]}</AvatarFallback>
+                                            </Avatar>
+                                        ) : (
+                                            <notif.icon className={cn("size-[18px]", notif.iconColor)} aria-hidden />
+                                        )}
+                                    </div>
 
-                            {/* Icon / avatar */}
-                            <div className={cn(
-                                "size-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 overflow-hidden",
-                                notif.avatarId ? "" : notif.iconBg
-                            )}>
-                                {notif.avatarId ? (
-                                    <Avatar className="size-8 rounded-xl">
-                                        <AvatarImage src={`https://i.pravatar.cc/100?u=${notif.avatarId}`} />
-                                        <AvatarFallback className="text-[9px] font-black rounded-xl">{notif.title[0]}</AvatarFallback>
-                                    </Avatar>
-                                ) : (
-                                    <notif.icon className={cn("size-4", notif.iconColor)} />
-                                )}
-                            </div>
-
-                            {/* Content */}
-                            <div className="min-w-0 flex-1 pr-4">
-                                <div className="flex items-center justify-between gap-2 mb-0.5">
-                                    <span className={cn("text-[9px] font-black uppercase tracking-widest", notif.iconColor)}>
-                                        {notif.title}
-                                    </span>
-                                    <span className="text-[9px] font-bold text-muted-foreground/30 shrink-0 whitespace-nowrap">
-                                        {formatDistanceToNow(notif.time, { locale: ptBR, addSuffix: false })}
-                                    </span>
+                                    <div className="min-w-0 flex-1">
+                                        <div className="flex items-start justify-between gap-3">
+                                            <p className={cn("text-sm leading-snug", isRead ? "font-medium" : "font-semibold")}>{notif.title}</p>
+                                            <span className="flex shrink-0 items-center gap-1.5 pt-0.5 text-xs text-muted-foreground">
+                                                {formatDistanceToNow(notif.time, { locale: ptBR, addSuffix: false })}
+                                                {!isRead && <span className="size-2 rounded-full bg-primary" role="img" aria-label="Não lida" />}
+                                            </span>
+                                        </div>
+                                        <p className="mt-0.5 line-clamp-2 text-[13px] leading-relaxed text-muted-foreground">{notif.body}</p>
+                                        {notif.href && (
+                                            <Link
+                                                href={notif.href}
+                                                onClick={e => e.stopPropagation()}
+                                                className="mt-1 inline-flex min-h-8 items-center text-[13px] font-medium text-primary outline-none hover:underline focus-visible:ring-2 focus-visible:ring-primary rounded"
+                                            >
+                                                Ver detalhes
+                                            </Link>
+                                        )}
+                                    </div>
                                 </div>
-                                <p className={cn(
-                                    "text-[11px] font-medium leading-snug line-clamp-2",
-                                    isRead ? "text-foreground/50" : "text-foreground/80"
-                                )}>
-                                    {notif.body}
-                                </p>
-                                {notif.href && (
-                                    <Link
-                                        href={notif.href}
-                                        onClick={e => e.stopPropagation()}
-                                        className="mt-1.5 inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-primary/50 hover:text-primary transition-colors"
-                                    >
-                                        Ver →
-                                    </Link>
-                                )}
-                            </div>
-                        </div>
-                    );
-                })}
+                            </li>
+                        );
+                    })}
+                </ul>
             </div>
         </div>
     );
