@@ -1,85 +1,83 @@
 "use client";
 
-import { FileIcon, FileText, Upload, Plus, MoreVertical, Search, Filter } from "lucide-react";
+import { useMemo, useState } from "react";
+import { FileText, FileType2, Search, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { motion } from "framer-motion";
 
-const MOCK_FILES = [
-    { id: "1", name: "PRD_Sistema_V1.pdf", size: "2.4 MB", type: "PDF", date: "2024-03-10" },
+interface ProjectFile {
+    id: string;
+    name: string;
+    size: string;
+    type: "PDF" | "MD";
+    date: string; // ISO
+}
+
+const MOCK_FILES: ProjectFile[] = [
+    { id: "1", name: "PRD_Sistema_V1.pdf", size: "2,4 MB", type: "PDF", date: "2024-03-10" },
     { id: "2", name: "User_Flow_Dashboard.md", size: "12 KB", type: "MD", date: "2024-03-11" },
-    { id: "3", name: "Benchmark_Competidores.pdf", size: "5.1 MB", type: "PDF", date: "2024-03-09" },
+    { id: "3", name: "Benchmark_Competidores.pdf", size: "5,1 MB", type: "PDF", date: "2024-03-09" },
 ];
 
-export function ProjectFiles() {
-    return (
-        <div className="p-8 h-full flex flex-col space-y-8">
-            <div className="flex items-center justify-between">
-                <div className="space-y-1">
-                    <h2 className="text-xl font-semibold font-mono tracking-tighter">Arquivo de Assets</h2>
-                    <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.04em]">Documentos, Specs e Media do Projeto</p>
-                </div>
-                <Button className="gap-2 font-bold text-[11px] h-9 px-4">
-                    <Upload className="size-3.5" />
-                    Upload
-                </Button>
-            </div>
+const formatDate = (iso: string) =>
+    new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR", { day: "numeric", month: "short", year: "numeric" });
 
-            <div className="flex items-center gap-4">
-                <div className="flex-1 relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+export function ProjectFiles() {
+    const [query, setQuery] = useState("");
+    const files = useMemo(() => MOCK_FILES.filter((f) => f.name.toLowerCase().includes(query.toLowerCase())), [query]);
+
+    return (
+        <div className="h-full overflow-y-auto">
+            <div className="w-full max-w-4xl space-y-6 px-4 pb-10 pt-2 sm:px-8">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="space-y-1">
+                        <h2 className="text-[22px] font-semibold leading-tight tracking-tight">Arquivos</h2>
+                        <p className="text-[15px] text-muted-foreground">Documentos, especificações e mídia do projeto</p>
+                    </div>
+                    <Button className="px-5">
+                        <Upload className="size-4" />
+                        Enviar arquivo
+                    </Button>
+                </div>
+
+                <div className="relative sm:max-w-md">
+                    <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                     <Input
-                        aria-label="Buscar arquivos..."
-                        placeholder="Buscar arquivos..."
-                        className="pl-10 h-10 bg-card/20 border-border/50 rounded-xl focus-visible:ring-primary/20"
+                        aria-label="Buscar arquivos"
+                        placeholder="Buscar arquivos"
+                        className="pl-10"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
                     />
                 </div>
-                <Button variant="outline" size="icon" className="size-10 rounded-xl border-border/50">
-                    <Filter className="size-4" />
-                </Button>
-            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {MOCK_FILES.map((file, idx) => (
-                    <motion.div
-                        key={file.id}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: idx * 0.1 }}
-                        className="group p-5 rounded-3xl border border-border/50 bg-card/10 backdrop-blur-sm hover:bg-card/20 transition-all cursor-pointer relative overflow-hidden"
-                    >
-                        <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform">
-                            {file.type === 'PDF' ? <FileIcon className="size-20" /> : <FileText className="size-20" />}
-                        </div>
-
-                        <div className="flex items-start justify-between relative z-10">
-                            <div className="size-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-4 border border-primary/20">
-                                {file.type === 'PDF' ? <FileIcon className="size-6" /> : <FileText className="size-6" />}
-                            </div>
-                            <Button variant="ghost" size="icon" className="size-8 rounded-full opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">
-                                <MoreVertical className="size-4" />
-                            </Button>
-                        </div>
-
-                        <div className="space-y-1 relative z-10">
-                            <h3 className="font-mono font-bold text-sm truncate tracking-tight">{file.name}</h3>
-                            <div className="flex items-center gap-3 text-[11px] text-muted-foreground font-medium uppercase tracking-[0.04em]">
-                                <span>{file.type}</span>
-                                <span>•</span>
-                                <span>{file.size}</span>
-                                <span>•</span>
-                                <span>{file.date}</span>
-                            </div>
-                        </div>
-                    </motion.div>
-                ))}
-
-                <button className="h-full min-h-[160px] rounded-3xl border-2 border-dashed border-border/40 flex flex-col items-center justify-center gap-2 hover:bg-muted/30 transition-colors group">
-                    <div className="size-10 rounded-full bg-muted/50 flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <Plus className="size-5 text-muted-foreground" />
+                {files.length === 0 ? (
+                    <div className="py-16 text-center">
+                        <p className="text-[17px] font-semibold">Nenhum arquivo encontrado</p>
+                        <p className="mt-1 text-sm text-muted-foreground">Tente outro termo de busca</p>
                     </div>
-                    <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Adicionar Novo</span>
-                </button>
+                ) : (
+                    <Card className="gap-0 py-2">
+                        <ul>
+                            {files.map((file) => {
+                                const Icon = file.type === "PDF" ? FileType2 : FileText;
+                                return (
+                                    <li key={file.id} className="flex items-center gap-4 border-b border-border/40 px-6 py-3.5 last:border-0 transition-colors hover:bg-muted/50">
+                                        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                            <Icon className="size-5" aria-hidden />
+                                        </span>
+                                        <div className="min-w-0 flex-1">
+                                            <p className="truncate text-sm font-medium">{file.name}</p>
+                                            <p className="mt-0.5 text-xs text-muted-foreground">{file.type} · {file.size}</p>
+                                        </div>
+                                        <time dateTime={file.date} className="hidden shrink-0 text-[13px] text-muted-foreground sm:block">{formatDate(file.date)}</time>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </Card>
+                )}
             </div>
         </div>
     );
