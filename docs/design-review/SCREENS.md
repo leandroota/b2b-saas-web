@@ -5,7 +5,7 @@ Status: **Pendente** · **Em revisão** · **Feita**. Prioridade: P0 (uso diári
 ## P0: principais
 | # | Tela | Rota | Status | Notas |
 | --- | --- | --- | --- | --- |
-| 1 | Home (perfil, foco imediato, publicador, atividade) | `/` | Em revisão | |
+| 1 | Home (perfil, foco imediato, publicador, atividade) | `/` | Feita | Nome do perfil 12 → 17 px; títulos de seção unificados em 17 px; cartões com 20 px de padding e 24 px de espaço; prioridades em português; publicador sem corte no celular |
 | 2 | Dashboard executivo (Admin) | `/dashboard` | Pendente | Gráficos e KPIs já refeitos; falta revisar tabela, tarefas críticas e time |
 | 3 | Projetos: lista | `/projects` | Pendente | |
 | 4 | Projeto: Kanban | `/projects/[id]` aba Kanban | Pendente | |

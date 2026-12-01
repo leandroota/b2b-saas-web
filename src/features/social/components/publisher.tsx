@@ -75,8 +75,8 @@ export function Publisher() {
 
     return (
         <div className="py-5 px-5">
-            <div className="flex gap-4">
-                <Avatar className="size-10 rounded-full border-2 border-primary/20 shrink-0">
+            <div className="flex gap-3 sm:gap-4">
+                <Avatar className="hidden sm:block size-10 rounded-full shrink-0">
                     <AvatarImage src={`https://i.pravatar.cc/100?u=${currentUser.id}`} />
                     <AvatarFallback>{currentUser.name[0]}</AvatarFallback>
                 </Avatar>
@@ -202,32 +202,32 @@ export function Publisher() {
                         <div className="flex items-center gap-1.5">
                             <Button
                                 variant="ghost" size="sm"
-                                className="h-9 px-3 rounded-xl gap-2 text-[11px] font-bold text-muted-foreground hover:text-primary hover:bg-primary/5"
-                                onClick={() => imageInputRef.current?.click()}
+                                className="h-9 px-2.5 sm:px-3 rounded-full gap-2 text-[13px] font-medium text-muted-foreground hover:text-primary hover:bg-primary/5"
+                                aria-label="Foto" onClick={() => imageInputRef.current?.click()}
                                 disabled={media.length >= 4}
                             >
-                                <ImageIcon className="size-3.5" />
-                                Foto
+                                <ImageIcon className="size-4" />
+                                <span className="hidden sm:inline">Foto</span>
                             </Button>
                             <Button
                                 variant="ghost" size="sm"
-                                className="h-9 px-3 rounded-xl gap-2 text-[11px] font-bold text-muted-foreground hover:text-primary hover:bg-primary/5"
-                                onClick={() => videoInputRef.current?.click()}
+                                className="h-9 px-2.5 sm:px-3 rounded-full gap-2 text-[13px] font-medium text-muted-foreground hover:text-primary hover:bg-primary/5"
+                                aria-label="Vídeo" onClick={() => videoInputRef.current?.click()}
                                 disabled={media.length >= 4}
                             >
-                                <Video className="size-3.5" />
-                                Vídeo
+                                <Video className="size-4" />
+                                <span className="hidden sm:inline">Vídeo</span>
                             </Button>
-                            <Button variant="ghost" size="sm" className="h-9 px-3 rounded-xl gap-2 text-[11px] font-bold text-muted-foreground hover:text-primary hover:bg-primary/5">
-                                <Code className="size-3.5" />
-                                Código
+                            <Button variant="ghost" size="sm" className="h-9 px-2.5 sm:px-3 rounded-full gap-2 text-[13px] font-medium text-muted-foreground hover:text-primary hover:bg-primary/5">
+                                <Code className="size-4" />
+                                <span className="hidden sm:inline">Código</span>
                             </Button>
                         </div>
 
                         <Button
                             onClick={handlePublish}
                             disabled={!content.trim() && media.length === 0}
-                            className="h-10 px-6 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm font-semibold text-[11px] gap-2 active:scale-95 transition-all disabled:opacity-50"
+                            className="shrink-0 px-5 font-semibold disabled:opacity-40"
                         >
                             Publicar
                             <Send className="size-3.5" />

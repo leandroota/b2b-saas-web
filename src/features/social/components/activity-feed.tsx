@@ -159,11 +159,11 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
     return (
         <div className="flex flex-col h-full bg-transparent">
             {/* Feed Header */}
-            <div className="py-6 border-b border-border bg-transparent px-8">
-                <div className="flex items-center justify-between mb-8">
+            <div className="py-5 border-b border-border bg-transparent px-8">
+                <div className="flex items-center justify-between mb-6">
                     <div className="flex flex-col gap-1">
-                        <h2 className="text-xl font-bold font-mono tracking-tight">Atividade do Workspace</h2>
-                        <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">Acompanhamento de Fluxo em Tempo Real</p>
+                        <h2 className="text-[17px] font-semibold tracking-tight">Atividade do Workspace</h2>
+                        <p className="text-[13px] text-muted-foreground">Acompanhe o fluxo do workspace em tempo real</p>
                     </div>
                     <Badge variant="secondary" className="font-mono text-[11px] bg-primary/10 text-primary border-primary/20 animate-pulse px-3 py-1">Ao vivo</Badge>
                 </div>
@@ -193,7 +193,7 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                     </div>
                                 </Link>
                             )}
-                            <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground text-center leading-tight w-full truncate">
+                            <span className="text-xs font-medium text-muted-foreground text-center leading-tight w-full truncate">
                                 {myStatus ? "Você" : "Seu Status"}
                             </span>
                         </div>
@@ -250,7 +250,7 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                                 <p className="text-sm font-semibold tracking-tight text-foreground/90 truncate">{s.taskTitle}</p>
                                                 <div className="flex items-center gap-1.5 mt-1">
                                                     <FolderKanban className="size-3 text-muted-foreground" />
-                                                    <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">{s.projectName}</span>
+                                                    <span className="text-xs font-medium text-muted-foreground">{s.projectName}</span>
                                                 </div>
                                             </div>
                                             {!isMe && (
@@ -311,7 +311,7 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                                     <div className="space-y-0.5">
                                                         <p className="text-[11px] font-semibold text-foreground tracking-tight">{post.userName}</p>
                                                         <div className="flex items-center gap-2">
-                                                            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">
+                                                            <span className="text-xs font-medium text-muted-foreground">
                                                                 {post.userRole} · {mounted ? formatDistanceToNow(new Date(post.createdAt), { addSuffix: true, locale: ptBR }) : ''}
                                                             </span>
                                                         </div>
@@ -402,7 +402,7 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                                 <div className="space-y-0.5">
                                                     <p className="text-[11px] font-semibold text-foreground tracking-tight">{activity.user?.name}</p>
                                                     <div className="flex items-center gap-2">
-                                                        <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">
+                                                        <span className="text-xs font-medium text-muted-foreground">
                                                             {activity.user?.role ?? ''} · {mounted ? formatDistanceToNow(new Date(activity.createdAt), { addSuffix: true, locale: ptBR }) : ''}
                                                         </span>
                                                     </div>

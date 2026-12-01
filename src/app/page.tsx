@@ -174,12 +174,12 @@ function Widget({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, ease: "easeOut", delay }}
         >
-            <Card className={cn("border-border/50 bg-card shadow-sm rounded-2xl overflow-hidden", className)}>
-                <CardHeader className="px-4 pt-4 pb-3 flex flex-row items-center justify-between space-y-0">
+            <Card className={className}>
+                <CardHeader className="px-5 flex flex-row items-center justify-between space-y-0">
                     <div className="flex items-center gap-2">
-                        {Icon && <Icon className="size-3.5 text-primary" />}
+                        {Icon && <Icon className="size-4 text-primary" />}
                         {/* section-ttl: 12px */}
-                        <span className="text-[15px] font-semibold text-foreground">
+                        <span className="text-[17px] font-semibold tracking-tight text-foreground">
                             {title}
                         </span>
                     </div>
@@ -193,7 +193,7 @@ function Widget({
                         </Link>
                     )}
                 </CardHeader>
-                <CardContent className="px-4 pb-4">
+                <CardContent className="px-5">
                     {children}
                 </CardContent>
             </Card>
@@ -256,18 +256,18 @@ export default function Home() {
                         transition={{ duration: 0.18 }}
                         className="flex-1 min-h-0 overflow-y-auto"
                     >
-            <div className="max-w-[1440px] mx-auto px-6 sm:px-8 py-5">
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
                     {/*
                      * Layout responsivo:
                      *   < lg  (< 1024px) : só coluna central
                      *     lg  (1024px+)  : coluna esq + central
                      *     xl  (1280px+)  : todas as 3 colunas
                      */}
-                    <div className="flex gap-5 items-start">
+                    <div className="flex gap-6 items-start">
 
                         {/* ─── LEFT COLUMN — oculta em telas < lg ─── */}
                         <aside className="hidden lg:block w-[320px] shrink-0 sticky top-5 max-h-[calc(100vh-3.5rem)]">
-                        <div className="flex flex-col gap-3 overflow-y-auto max-h-[calc(100vh-3.5rem)] pt-1 -mt-1 pb-5 scrollbar-hide px-1 -mx-1">
+                        <div className="flex flex-col gap-6 overflow-y-auto max-h-[calc(100vh-3.5rem)] pt-1 -mt-1 pb-5 scrollbar-hide px-1 -mx-1">
 
                             {/* Profile card — compact */}
                             <motion.div
@@ -275,38 +275,38 @@ export default function Home() {
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.3, ease: "easeOut", delay: 0 }}
                             >
-                                <Card className="border-border/50 bg-card shadow-sm rounded-2xl overflow-hidden">
-                                    <CardContent className="px-4 pt-4 pb-4">
+                                <Card>
+                                    <CardContent className="px-5">
                                         <div className="flex items-center gap-3">
                                             <Avatar className="size-12 rounded-full border-2 border-border/50 shrink-0">
                                                 <AvatarImage src={`https://i.pravatar.cc/100?u=${currentUser.id}`} />
                                                 <AvatarFallback className="text-sm font-semibold">{currentUser.name?.[0] ?? "U"}</AvatarFallback>
                                             </Avatar>
                                             <div className="flex-1 min-w-0">
-                                                <p className="text-xs font-semibold tracking-tight truncate">{currentUser.name}</p>
-                                                <p className="text-[11px] font-bold text-muted-foreground truncate">{currentUser.jobTitle}</p>
-                                                <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.04em] truncate">{currentUser.email}</p>
+                                                <p className="text-[17px] font-semibold leading-tight tracking-tight truncate">{currentUser.name}</p>
+                                                <p className="mt-0.5 text-[13px] font-medium text-foreground/80 truncate">{currentUser.jobTitle}</p>
+                                                <p className="text-xs text-muted-foreground truncate">{currentUser.email}</p>
                                             </div>
                                         </div>
                                         {currentUser.jobObjective && (
-                                            <p className="text-xs text-muted-foreground leading-relaxed mt-3 line-clamp-2">{currentUser.jobObjective}</p>
+                                            <p className="text-[13px] text-muted-foreground leading-relaxed mt-4 line-clamp-2">{currentUser.jobObjective}</p>
                                         )}
-                                        <div className="grid grid-cols-3 gap-2 mt-3">
-                                            <div className="p-2 rounded-xl bg-muted/40 text-center space-y-0.5">
-                                                <p className="text-base font-semibold font-mono leading-none">{myProjects.length}</p>
-                                                <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Projetos</p>
+                                        <div className="grid grid-cols-3 gap-2 mt-4">
+                                            <div className="py-3 rounded-2xl bg-muted/60 text-center space-y-1">
+                                                <p className="text-xl font-semibold leading-none tabular-nums">{myProjects.length}</p>
+                                                <p className="text-xs font-medium text-muted-foreground">Projetos</p>
                                             </div>
-                                            <div className="p-2 rounded-xl bg-muted/40 text-center space-y-0.5">
-                                                <p className="text-base font-semibold font-mono leading-none">{myTasks.length}</p>
-                                                <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Tarefas</p>
+                                            <div className="py-3 rounded-2xl bg-muted/60 text-center space-y-1">
+                                                <p className="text-xl font-semibold leading-none tabular-nums">{myTasks.length}</p>
+                                                <p className="text-xs font-medium text-muted-foreground">Tarefas</p>
                                             </div>
-                                            <div className="p-2 rounded-xl bg-muted/40 text-center space-y-0.5">
-                                                <p className="text-base font-semibold font-mono leading-none">{joinedComms.length}</p>
-                                                <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Grupos</p>
+                                            <div className="py-3 rounded-2xl bg-muted/60 text-center space-y-1">
+                                                <p className="text-xl font-semibold leading-none tabular-nums">{joinedComms.length}</p>
+                                                <p className="text-xs font-medium text-muted-foreground">Grupos</p>
                                             </div>
                                         </div>
                                         <Link href="/tasks" className="block">
-                                            <Button variant="outline" size="sm" className="w-full mt-3 h-8 text-[11px] font-semibold rounded-xl">
+                                            <Button variant="outline" className="w-full mt-4">
                                                 Ver Perfil Completo
                                             </Button>
                                         </Link>
@@ -322,33 +322,28 @@ export default function Home() {
                                         <p className="text-xs font-bold">Tudo em dia!</p>
                                     </div>
                                 ) : (
-                                    <div className="space-y-2 pt-1">
+                                    <div className="space-y-2">
                                         {urgentTasks.map((task) => {
                                             const proj = projects.find(p => p.id === task.projectId);
                                             const isUrgent = task.priority === 'URGENT';
                                             return (
                                                 <div
                                                     key={task.id}
-                                                    className={cn(
-                                                        "p-3 rounded-xl border transition-all cursor-pointer group",
-                                                        isUrgent
-                                                            ? "bg-primary/5 border-primary/20 hover:border-primary/40"
-                                                            : "bg-muted/30 border-border/40 hover:border-border"
-                                                    )}
+                                                    className="p-3.5 rounded-2xl bg-muted/60 hover:bg-muted transition-colors cursor-pointer group"
                                                 >
                                                     <div className="flex items-center justify-between gap-2 mb-1.5">
                                                         <Badge
                                                             variant="outline"
                                                             className={cn(
-                                                                "text-[11px] font-semibold px-1.5 h-5 shrink-0",
-                                                                isUrgent ? "bg-primary text-primary-foreground border-transparent" : "border-primary/20 text-primary"
+                                                                "text-[11px] font-semibold px-2 h-5 shrink-0 border-transparent",
+                                                                isUrgent ? "bg-red-500/10 text-red-700 dark:text-red-400" : "bg-amber-500/10 text-amber-800 dark:text-amber-400"
                                                             )}
                                                         >
-                                                            {task.priority}
+                                                            {isUrgent ? "Urgente" : "Alta"}
                                                         </Badge>
-                                                        <span className="text-[11px] font-bold text-muted-foreground truncate">{proj?.name}</span>
+                                                        <span className="text-xs text-muted-foreground truncate">{proj?.name}</span>
                                                     </div>
-                                                    <p className="text-xs font-bold tracking-tight leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                                                    <p className="text-[13px] font-medium leading-snug line-clamp-2 group-hover:text-primary transition-colors">
                                                         {task.title}
                                                     </p>
                                                 </div>
@@ -419,13 +414,13 @@ export default function Home() {
                         </aside>
 
                         {/* ─── CENTER COLUMN: Feed ─── */}
-                        <main className="flex-1 min-w-0 space-y-3">
+                        <main className="flex-1 min-w-0 space-y-6">
                             <motion.div
                                 initial={{ opacity: 0, y: 8 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.3, ease: "easeOut", delay: 0.05 }}
                             >
-                                <Card className="border-border/50 bg-card shadow-sm rounded-2xl overflow-hidden">
+                                <Card className="py-0">
                                     <Publisher />
                                 </Card>
                             </motion.div>
@@ -434,7 +429,7 @@ export default function Home() {
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.3, ease: "easeOut", delay: 0.1 }}
                             >
-                                <Card className="border-border/50 bg-card shadow-sm rounded-2xl overflow-hidden">
+                                <Card className="py-0">
                                     <ActivityFeed projectId="all" communityFilter="all" />
                                 </Card>
                             </motion.div>
@@ -442,7 +437,7 @@ export default function Home() {
 
                         {/* ─── RIGHT COLUMN — oculta em telas < xl ─── */}
                         <aside className="hidden xl:block w-[320px] shrink-0 sticky top-5 max-h-[calc(100vh-3.5rem)]">
-                        <div className="flex flex-col gap-3 overflow-y-auto max-h-[calc(100vh-3.5rem)] pt-1 -mt-1 pb-5 scrollbar-hide px-1 -mx-1">
+                        <div className="flex flex-col gap-6 overflow-y-auto max-h-[calc(100vh-3.5rem)] pt-1 -mt-1 pb-5 scrollbar-hide px-1 -mx-1">
 
                             {/* My communities widget */}
                             {joinedComms.length > 0 && (
@@ -519,7 +514,7 @@ export default function Home() {
                             {/* Agenda widget */}
                             {upcomingAgenda.length > 0 && (
                                 <Widget title="Agenda dos Grupos" icon={Calendar} action={{ label: "Ver tudo", href: "/tasks?tab=agenda" }} delay={0.18}>
-                                    <div className="space-y-2 pt-1">
+                                    <div className="space-y-2">
                                         {upcomingAgenda.map((ev) => (
                                             <Link key={ev.id} href={`/communities/${ev.communityId}`}>
                                                 <div className="group flex items-start gap-3 px-2 py-2.5 rounded-xl hover:bg-muted/50 transition-colors cursor-pointer">
