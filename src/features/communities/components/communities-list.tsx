@@ -35,14 +35,14 @@ export function CommunitiesList() {
             {/* Page Header */}
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-3xl font-black font-mono tracking-tighter uppercase">Grupos</h1>
-                    <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.2em] mt-1">
+                    <h1 className="text-3xl font-bold font-mono tracking-tighter">Grupos</h1>
+                    <p className="text-[11px] text-muted-foreground font-bold tracking-[0.2em] mt-1">
                         Conecte-se por interesses além dos projetos
                     </p>
                 </div>
                 <Button
                     onClick={() => setShowCreateModal(true)}
-                    className="h-10 px-5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-black uppercase text-[11px] tracking-widest shadow-lg shadow-primary/20 gap-2 active:scale-95 transition-all"
+                    className="h-10 px-5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-[11px] shadow-lg shadow-primary/20 gap-2 active:scale-95 transition-all"
                 >
                     <Plus className="size-4" />
                     Novo Grupo
@@ -56,21 +56,21 @@ export function CommunitiesList() {
                         <Users className="size-4 text-primary" />
                     </div>
                     <div>
-                        <p className="text-lg font-black font-mono">{communities.length}</p>
-                        <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Grupos</p>
+                        <p className="text-lg font-semibold font-mono">{communities.length}</p>
+                        <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Grupos</p>
                     </div>
                 </div>
                 <div className="w-px h-8 bg-border" />
                 <div>
-                    <p className="text-lg font-black font-mono">{joinedCommunityIds.length}</p>
-                    <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Participando</p>
+                    <p className="text-lg font-semibold font-mono">{joinedCommunityIds.length}</p>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Participando</p>
                 </div>
                 <div className="w-px h-8 bg-border" />
                 <div>
-                    <p className="text-lg font-black font-mono">
+                    <p className="text-lg font-semibold font-mono">
                         {communities.reduce((sum, c) => sum + c.memberCount, 0)}
                     </p>
-                    <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Membros Totais</p>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Membros Totais</p>
                 </div>
             </div>
 
@@ -93,7 +93,7 @@ export function CommunitiesList() {
                             key={cat}
                             onClick={() => setActiveCategory(cat)}
                             className={cn(
-                                "px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all border",
+                                "px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all border",
                                 activeCategory === cat
                                     ? "bg-primary/10 text-primary border-primary/30"
                                     : "bg-muted/30 text-muted-foreground border-border/40 hover:bg-muted/60"
@@ -109,7 +109,7 @@ export function CommunitiesList() {
             {joined.length > 0 && (
                 <div className="space-y-4">
                     <div className="flex items-center gap-2">
-                        <h2 className="text-[11px] font-black uppercase tracking-widest text-foreground">Seus Grupos</h2>
+                        <h2 className="text-[11px] font-semibold text-foreground">Seus Grupos</h2>
                         <Badge variant="secondary" className="text-[11px] font-bold px-2 py-0.5 bg-primary/10 text-primary border-primary/20">
                             {joined.length}
                         </Badge>
@@ -132,7 +132,7 @@ export function CommunitiesList() {
             {discover.length > 0 && (
                 <div className="space-y-4">
                     <div className="flex items-center gap-2">
-                        <h2 className="text-[11px] font-black uppercase tracking-widest text-foreground">Descobrir</h2>
+                        <h2 className="text-[11px] font-semibold text-foreground">Descobrir</h2>
                         <Badge variant="secondary" className="text-[11px] font-bold px-2 py-0.5 bg-muted/60 text-muted-foreground border-border/50">
                             {discover.length}
                         </Badge>
@@ -155,7 +155,7 @@ export function CommunitiesList() {
                 <div className="flex flex-col items-center justify-center py-16 text-center space-y-3">
                     <div className="text-4xl">🔍</div>
                     <p className="text-sm font-bold text-muted-foreground">Nenhuma comunidade encontrada</p>
-                    <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-wider">
+                    <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.1em]">
                         Tente outros termos ou crie uma nova!
                     </p>
                 </div>

@@ -38,12 +38,12 @@ export const TaskCardView = forwardRef<HTMLDivElement, TaskCardViewProps>(functi
         >
             <div className={cn("space-y-3", placeholder && "invisible")}>
                 <div className="space-y-1">
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted-foreground">{task.id}</span>
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">{task.id}</span>
                     <h4 className="line-clamp-3 whitespace-normal text-sm font-medium leading-snug text-foreground">{task.title}</h4>
                 </div>
                 <div className="flex items-center justify-between gap-2">
                     <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                        <Badge variant="outline" className={cn("px-1.5 py-0 font-mono text-[11px] uppercase tracking-wider", priority.className)}>
+                        <Badge variant="outline" className={cn("px-1.5 py-0 font-mono text-[11px]", priority.className)}>
                             {priority.label}
                         </Badge>
                         {task.labels[0] && <span className="truncate font-mono text-[11px] italic text-muted-foreground">#{task.labels[0]}</span>}

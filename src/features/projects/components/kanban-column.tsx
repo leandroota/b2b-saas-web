@@ -44,7 +44,7 @@ export function KanbanColumn({
         >
             <header className="flex shrink-0 items-center justify-between gap-2 px-2 pb-2 pt-1">
                 <div className="flex min-w-0 items-center gap-2">
-                    <h3 className="truncate font-mono text-sm font-bold uppercase tracking-tight text-foreground/80">{label}</h3>
+                    <h3 className="truncate font-mono text-sm font-bold tracking-tight text-foreground/80">{label}</h3>
                     <span
                         className={cn(
                             "inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-full bg-muted px-1.5 font-mono text-[11px] font-bold text-muted-foreground",

@@ -90,7 +90,7 @@ const TEAMS_DATA: TeamEntry[] = [
         emoji: "🎨",
         type: "time",
         description: "Designers UX/UI responsáveis pela experiência do produto",
-        color: "text-pink-400", borderColor: "border-pink-500/20", bgColor: "bg-pink-500/5", badgeColor: "bg-pink-500/10 text-pink-400 border-pink-500/20",
+        color: "text-primary", borderColor: "border-primary/20", bgColor: "bg-primary/5", badgeColor: "bg-primary/10 text-primary border-primary/20",
         members: [
             { id: "user_1",  name: "Felipe Designer", role: "UI Designer",        level: "lead"   },
             { id: "user_6",  name: "João Pereira",     role: "UX Research",        level: "senior" },
@@ -135,12 +135,12 @@ const TEAMS_DATA: TeamEntry[] = [
 ];
 
 const LEVEL_CONFIG: Record<MemberLevel, { label: string; color: string }> = {
-    lead:   { label: "Lead",    color: "bg-violet-500/10 text-violet-400 border-violet-500/20" },
-    senior: { label: "Sênior",  color: "bg-blue-500/10 text-blue-400 border-blue-500/20" },
+    lead:   { label: "Lead",    color: "bg-primary/10 text-primary border-primary/20" },
+    senior: { label: "Sênior",  color: "bg-primary/10 text-primary border-primary/20" },
     pleno:  { label: "Pleno",   color: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" },
     junior: { label: "Júnior",  color: "bg-muted text-muted-foreground border-border/50" },
-    po:     { label: "PO",      color: "bg-orange-500/10 text-orange-400 border-orange-500/20" },
-    pm:     { label: "PM",      color: "bg-orange-500/10 text-orange-400 border-orange-500/20" },
+    po:     { label: "PO",      color: "bg-amber-500/10 text-amber-400 border-amber-500/20" },
+    pm:     { label: "PM",      color: "bg-amber-500/10 text-amber-400 border-amber-500/20" },
     em:     { label: "EM",      color: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" },
 };
 
@@ -333,7 +333,7 @@ export function UserTaskCenter() {
         switch (status) {
             case "DONE": return <CheckCircle2 className="size-3.5 text-green-500" />;
             case "IN_PROGRESS": return <Clock className="size-3.5 text-primary" />;
-            case "REVIEW": return <AlertCircle className="size-3.5 text-blue-700 dark:text-blue-400" />;
+            case "REVIEW": return <AlertCircle className="size-3.5 text-primary" />;
             default: return <Clock className="size-3.5 text-muted-foreground" />;
         }
     };
@@ -341,7 +341,7 @@ export function UserTaskCenter() {
     const getPriorityColor = (priority: string) => {
         switch (priority) {
             case "URGENT": return "bg-destructive/10 text-destructive border-destructive/20";
-            case "HIGH": return "bg-orange-500/10 text-orange-800 dark:text-orange-400 border-orange-500/20";
+            case "HIGH": return "bg-amber-500/10 text-amber-800 dark:text-amber-400 border-amber-500/20";
             case "MEDIUM": return "bg-primary/10 text-primary border-primary/20";
             default: return "bg-muted text-muted-foreground border-muted-foreground/20";
         }
@@ -389,7 +389,7 @@ export function UserTaskCenter() {
                         <DropdownMenuTrigger>
                             <div
                                 role="button"
-                                className="bg-background/50 backdrop-blur-md border border-border/50 opacity-0 group-hover/cover:opacity-100 transition-all font-bold text-[11px] uppercase tracking-widest flex items-center justify-center gap-2 h-9 px-4 rounded-xl shadow-xl cursor-pointer hover:bg-background/80 active:scale-95"
+                                className="bg-background/50 backdrop-blur-md border border-border/50 opacity-0 group-hover/cover:opacity-100 transition-all font-bold text-[11px] flex items-center justify-center gap-2 h-9 px-4 rounded-xl shadow-xl cursor-pointer hover:bg-background/80 active:scale-95"
                             >
                                 <Camera className="size-3.5" />
                                 Editar Capa
@@ -397,13 +397,13 @@ export function UserTaskCenter() {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-56 rounded-2xl p-2 border-border/50 bg-background/80 backdrop-blur-xl">
                             <DropdownMenuGroup>
-                                <DropdownMenuLabel className="px-3 py-2 text-[11px] uppercase font-black tracking-widest text-muted-foreground">Imagem Personalizada</DropdownMenuLabel>
+                                <DropdownMenuLabel className="px-3 py-2 text-[11px] font-semibold text-muted-foreground">Imagem Personalizada</DropdownMenuLabel>
                                 <DropdownMenuItem
                                     className="rounded-xl px-3 py-2 gap-3 cursor-pointer"
                                     onSelect={(e) => { e.preventDefault(); document.getElementById("cover-upload-input")?.click(); }}
                                 >
                                     <Upload className="size-4 text-primary" />
-                                    <span className="text-xs font-bold uppercase tracking-tight">Carregar Imagem</span>
+                                    <span className="text-xs font-bold tracking-tight">Carregar Imagem</span>
                                 </DropdownMenuItem>
                                 <input
                                     id="cover-upload-input"
@@ -422,18 +422,18 @@ export function UserTaskCenter() {
                             </DropdownMenuGroup>
                             <DropdownMenuSeparator />
                             <DropdownMenuGroup>
-                                <DropdownMenuLabel className="px-3 py-2 text-[11px] uppercase font-black tracking-widest text-muted-foreground">Temas Disponíveis</DropdownMenuLabel>
+                                <DropdownMenuLabel className="px-3 py-2 text-[11px] font-semibold text-muted-foreground">Temas Disponíveis</DropdownMenuLabel>
                                 <DropdownMenuItem onClick={() => setCoverTheme("mesh-1")} className="rounded-xl px-3 py-2 gap-3 cursor-pointer">
-                                    <div className="size-4 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 border border-border/50" />
-                                    <span className="text-xs font-bold uppercase tracking-tight">Mesh Blue</span>
+                                    <div className="size-4 rounded-full bg-gradient-to-br from-primary to-primary border border-border/50" />
+                                    <span className="text-xs font-bold tracking-tight">Mesh Blue</span>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => setCoverTheme("mesh-2")} className="rounded-xl px-3 py-2 gap-3 cursor-pointer">
-                                    <div className="size-4 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 border border-border/50" />
-                                    <span className="text-xs font-bold uppercase tracking-tight">Mesh Pink</span>
+                                    <div className="size-4 rounded-full bg-gradient-to-br from-primary to-primary border border-border/50" />
+                                    <span className="text-xs font-bold tracking-tight">Mesh Pink</span>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => setCoverTheme("dark")} className="rounded-xl px-3 py-2 gap-3 cursor-pointer">
                                     <div className="size-4 rounded-full bg-slate-950 border border-border/50" />
-                                    <span className="text-xs font-bold uppercase tracking-tight">Dark Solid</span>
+                                    <span className="text-xs font-bold tracking-tight">Dark Solid</span>
                                 </DropdownMenuItem>
                             </DropdownMenuGroup>
                         </DropdownMenuContent>
@@ -448,7 +448,7 @@ export function UserTaskCenter() {
                             <div className="relative group/avatar shrink-0">
                                 <Avatar className="size-28 rounded-full border-4 border-background shadow-2xl ring-1 ring-border/50">
                                     <AvatarImage src={`https://i.pravatar.cc/200?u=${currentUser.id}`} />
-                                    <AvatarFallback className="text-2xl font-black bg-primary/10 text-primary">
+                                    <AvatarFallback className="text-2xl font-semibold bg-primary/10 text-primary">
                                         {currentUser.name?.[0] ?? "U"}
                                     </AvatarFallback>
                                 </Avatar>
@@ -462,14 +462,14 @@ export function UserTaskCenter() {
                                 <EditableField
                                     value={currentUser.name}
                                     onSave={(v) => updateCurrentUser({ name: v })}
-                                    className="text-4xl font-black font-mono tracking-tighter uppercase text-white drop-shadow-lg block mb-1"
-                                    inputClassName="text-3xl font-black font-mono tracking-tighter uppercase"
+                                    className="text-4xl font-bold font-mono tracking-tighter text-white drop-shadow-lg block mb-1"
+                                    inputClassName="text-3xl font-bold font-mono tracking-tighter"
                                 />
                                 <EditableField
                                     value={currentUser.jobTitle ?? ""}
                                     onSave={(v) => updateCurrentUser({ jobTitle: v })}
-                                    className="text-sm font-bold text-white/80 uppercase tracking-[0.2em] drop-shadow block mb-1"
-                                    inputClassName="text-sm font-bold uppercase tracking-[0.15em]"
+                                    className="text-sm font-bold text-white/80 tracking-[0.2em] drop-shadow block mb-1"
+                                    inputClassName="text-sm font-bold tracking-[0.15em]"
                                 />
                                 <EditableField
                                     value={currentUser.jobObjective ?? ""}
@@ -478,7 +478,7 @@ export function UserTaskCenter() {
                                     className="text-xs text-white/60 max-w-lg block leading-relaxed"
                                     inputClassName="text-xs leading-relaxed"
                                 />
-                                <p className="text-[11px] text-white/75 font-bold mt-2 uppercase tracking-widest">
+                                <p className="text-[11px] text-white/75 font-bold mt-2">
                                     {currentUser.email}
                                 </p>
                             </div>
@@ -488,12 +488,12 @@ export function UserTaskCenter() {
                         <div className="flex gap-8 px-8 py-3 mb-2 rounded-2xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm border border-white/20 shadow-lg shadow-black/20 shrink-0">
                             {[
                                 { label: "Tarefas", val: taskStats.total, color: "text-primary" },
-                                { label: "Pendentes", val: taskStats.pending, color: "text-orange-800 dark:text-orange-400" },
+                                { label: "Pendentes", val: taskStats.pending, color: "text-amber-800 dark:text-amber-400" },
                                 { label: "Concluídas", val: taskStats.done, color: "text-green-600" },
                             ].map(st => (
                                 <div key={st.label} className="text-center">
-                                    <p className="text-[11px] font-black text-zinc-500 dark:text-zinc-400 uppercase tracking-widest mb-1">{st.label}</p>
-                                    <p className={cn("text-2xl font-black font-mono tracking-tighter", st.color)}>{st.val}</p>
+                                    <p className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 mb-1">{st.label}</p>
+                                    <p className={cn("text-2xl font-semibold font-mono tracking-tighter", st.color)}>{st.val}</p>
                                 </div>
                             ))}
                         </div>
@@ -516,7 +516,7 @@ export function UserTaskCenter() {
                                 <TabsTrigger
                                     key={tab.value}
                                     value={tab.value}
-                                    className="h-12 px-5 rounded-lg border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-primary/5 bg-transparent text-[11px] font-black uppercase tracking-widest text-muted-foreground transition-all"
+                                    className="h-12 px-5 rounded-lg border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:bg-primary/5 bg-transparent text-[11px] font-semibold text-muted-foreground transition-all"
                                 >
                                     {tab.label}
                                 </TabsTrigger>
@@ -550,16 +550,16 @@ export function UserTaskCenter() {
                                                     <div className="flex items-center gap-3">
                                                         <Avatar className="size-8 ring-2 ring-primary/10">
                                                             <AvatarImage src={`https://i.pravatar.cc/100?u=${currentUser.id}`} />
-                                                            <AvatarFallback className="text-xs font-black">{currentUser.name[0]}</AvatarFallback>
+                                                            <AvatarFallback className="text-xs font-semibold">{currentUser.name[0]}</AvatarFallback>
                                                         </Avatar>
                                                         <div className="space-y-0.5">
-                                                            <p className="text-[11px] font-black text-foreground uppercase tracking-tight">{currentUser.name}</p>
-                                                            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">
+                                                            <p className="text-[11px] font-semibold text-foreground tracking-tight">{currentUser.name}</p>
+                                                            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
                                                                 {formatDistanceToNow(item.createdAt, { addSuffix: true, locale: ptBR })}
                                                             </span>
                                                         </div>
                                                     </div>
-                                                    <Badge className="bg-primary/10 text-primary border-primary/20 text-[11px] font-black tracking-widest px-2 py-0.5 rounded-lg shrink-0">
+                                                    <Badge className="bg-primary/10 text-primary border-primary/20 text-[11px] font-semibold px-2 py-0.5 rounded-lg shrink-0">
                                                         {item.communityEmoji} {item.communityName}
                                                     </Badge>
                                                 </div>
@@ -592,18 +592,18 @@ export function UserTaskCenter() {
                                                     <button
                                                         onClick={() => setLikedIds(prev => { const n = new Set(prev); n.has(item.id) ? n.delete(item.id) : n.add(item.id); return n; })}
                                                         className={cn(
-                                                            "flex items-center gap-1.5 h-7 px-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all",
+                                                            "flex items-center gap-1.5 h-7 px-2 rounded-lg text-[11px] font-bold transition-all",
                                                             liked ? "text-red-700 dark:text-red-400 bg-red-500/5" : "text-muted-foreground hover:text-primary"
                                                         )}
                                                     >
                                                         <Heart className={cn("size-3", liked && "fill-current")} />
                                                         {(item.likesCount ?? 0) + (liked ? 1 : 0)}
                                                     </button>
-                                                    <button className="flex items-center gap-1.5 h-7 px-2 rounded-lg text-[11px] font-bold uppercase tracking-wider text-muted-foreground hover:text-primary transition-all">
+                                                    <button className="flex items-center gap-1.5 h-7 px-2 rounded-lg text-[11px] font-bold text-muted-foreground hover:text-primary transition-all">
                                                         <MessageSquare className="size-3" />
                                                         {item.commentsCount ?? 0}
                                                     </button>
-                                                    <button className="flex items-center gap-1.5 h-7 px-2 rounded-lg text-[11px] font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground transition-all ml-auto">
+                                                    <button className="flex items-center gap-1.5 h-7 px-2 rounded-lg text-[11px] font-bold text-muted-foreground hover:text-foreground transition-all ml-auto">
                                                         <Share2 className="size-3" />
                                                         Compartilhar
                                                     </button>
@@ -618,7 +618,7 @@ export function UserTaskCenter() {
                             const taskConfig = {
                                 task_done:     { icon: CheckCircle2, color: "text-emerald-700 dark:text-emerald-400", bg: "bg-card border-border", iconBg: "bg-emerald-500/10", label: "Tarefa concluída" },
                                 task_started:  { icon: Play,         color: "text-primary",     bg: "bg-card border-border", iconBg: "bg-primary/10",     label: "Tarefa iniciada" },
-                                task_review:   { icon: AlertCircle,  color: "text-blue-700 dark:text-blue-400",    bg: "bg-card border-border", iconBg: "bg-blue-500/10",    label: "Enviada para revisão" },
+                                task_review:   { icon: AlertCircle,  color: "text-primary",    bg: "bg-card border-border", iconBg: "bg-primary/10",    label: "Enviada para revisão" },
                                 task_assigned: { icon: Plus,         color: "text-amber-800 dark:text-amber-400",   bg: "bg-card border-border", iconBg: "bg-amber-500/10",   label: "Nova tarefa atribuída" },
                             }[item.kind] ?? { icon: CheckCircle2, color: "text-muted-foreground", bg: "bg-card border-border", iconBg: "bg-muted/20", label: item.kind };
 
@@ -639,27 +639,27 @@ export function UserTaskCenter() {
                                                 <div className="flex items-center gap-3">
                                                     <Avatar className="size-8 ring-2 ring-primary/10">
                                                         <AvatarImage src={`https://i.pravatar.cc/100?u=${currentUser.id}`} />
-                                                        <AvatarFallback className="text-xs font-black">{currentUser.name[0]}</AvatarFallback>
+                                                        <AvatarFallback className="text-xs font-semibold">{currentUser.name[0]}</AvatarFallback>
                                                     </Avatar>
                                                     <div className="space-y-0.5">
-                                                        <p className="text-[11px] font-black text-foreground uppercase tracking-tight">{currentUser.name}</p>
-                                                        <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">
+                                                        <p className="text-[11px] font-semibold text-foreground tracking-tight">{currentUser.name}</p>
+                                                        <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
                                                             {formatDistanceToNow(item.createdAt, { addSuffix: true, locale: ptBR })}
                                                         </span>
                                                     </div>
                                                 </div>
-                                                <Badge className={cn("text-[11px] font-black tracking-widest px-2 py-0.5 rounded-lg shrink-0 border", taskConfig.color, taskConfig.iconBg)}>
+                                                <Badge className={cn("text-[11px] font-semibold px-2 py-0.5 rounded-lg shrink-0 border", taskConfig.color, taskConfig.iconBg)}>
                                                     {taskConfig.label}
                                                 </Badge>
                                             </div>
 
                                             <div className="mt-2 text-xs font-medium leading-relaxed text-foreground/80 pl-11 border-l-2 border-border/50 ml-4">
-                                                <span className="font-black text-foreground/90">{item.taskTitle}</span>
+                                                <span className="font-semibold text-foreground/90">{item.taskTitle}</span>
                                                 {"projectName" in item && item.projectName && (
                                                     <span className="text-muted-foreground"> · {item.projectName}</span>
                                                 )}
                                                 {"assignedBy" in item && item.assignedBy && (
-                                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mt-1">
+                                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em] mt-1">
                                                         atribuída por {item.assignedBy}
                                                     </p>
                                                 )}
@@ -692,9 +692,9 @@ export function UserTaskCenter() {
                                 <div className="flex items-center gap-2">
                                     <DropdownMenu>
                                         <DropdownMenuTrigger>
-                                            <div role="button" className="rounded-xl border border-border/50 font-bold text-[11px] uppercase tracking-widest gap-2 h-11 px-4 flex items-center justify-center cursor-pointer hover:bg-muted/30 transition-colors">
+                                            <div role="button" className="rounded-xl border border-border/50 font-bold text-[11px] gap-2 h-11 px-4 flex items-center justify-center cursor-pointer hover:bg-muted/30 transition-colors">
                                                 <FolderKanban className="size-3.5 text-primary" />
-                                                Projeto: <span className="text-primary font-black ml-1">{projectFilter === "ALL" ? "Todos" : getProjectName(projectFilter)}</span>
+                                                Projeto: <span className="text-primary font-semibold ml-1">{projectFilter === "ALL" ? "Todos" : getProjectName(projectFilter)}</span>
                                                 <ChevronDown className="size-3.5 opacity-50 ml-2" />
                                             </div>
                                         </DropdownMenuTrigger>
@@ -705,7 +705,7 @@ export function UserTaskCenter() {
                                                 {projects.map(p => (
                                                     <DropdownMenuItem key={p.id} onClick={() => setProjectFilter(p.id)} className="rounded-xl px-3 py-2 flex items-center gap-2">
                                                         <div className={cn("size-2 rounded-full", p.color)} />
-                                                        <span className="text-xs font-bold uppercase">{p.name}</span>
+                                                        <span className="text-xs font-bold">{p.name}</span>
                                                     </DropdownMenuItem>
                                                 ))}
                                             </DropdownMenuGroup>
@@ -714,9 +714,9 @@ export function UserTaskCenter() {
 
                                     <DropdownMenu>
                                         <DropdownMenuTrigger>
-                                            <div role="button" className="rounded-xl border border-border/50 font-bold text-[11px] uppercase tracking-widest gap-2 h-11 px-4 flex items-center justify-center cursor-pointer hover:bg-muted/30 transition-colors">
+                                            <div role="button" className="rounded-xl border border-border/50 font-bold text-[11px] gap-2 h-11 px-4 flex items-center justify-center cursor-pointer hover:bg-muted/30 transition-colors">
                                                 <Filter className="size-3.5 text-muted-foreground" />
-                                                Status: <span className="text-foreground font-black ml-1">{STATUS_OPTIONS.find(s => s.value === statusFilter)?.label}</span>
+                                                Status: <span className="text-foreground font-semibold ml-1">{STATUS_OPTIONS.find(s => s.value === statusFilter)?.label}</span>
                                                 <ChevronDown className="size-3.5 opacity-50 ml-2" />
                                             </div>
                                         </DropdownMenuTrigger>
@@ -731,7 +731,7 @@ export function UserTaskCenter() {
                                 </div>
                             </div>
 
-                            <Button className="h-11 rounded-xl px-6 font-black text-[11px] uppercase tracking-[0.2em] shadow-xl shadow-primary/20 transition-all active:scale-95">
+                            <Button className="h-11 rounded-xl px-6 font-semibold text-[11px] tracking-[0.2em] shadow-xl shadow-primary/20 transition-all active:scale-95">
                                 <Plus className="size-4 mr-2" />
                                 Nova Tarefa
                             </Button>
@@ -745,9 +745,9 @@ export function UserTaskCenter() {
                                 {/* ── Column header ── */}
                                 <div className="flex items-center gap-4 px-4 pb-2 border-b border-border/30 mb-2">
                                     <div className="size-10 shrink-0" />
-                                    <div className="flex-1 text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground">Tarefa</div>
-                                    <div className="w-[110px] shrink-0 text-center text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground">Prioridade</div>
-                                    <div className="w-[160px] shrink-0 text-center text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground">Status</div>
+                                    <div className="flex-1 text-[11px] font-semibold tracking-[0.2em] text-muted-foreground">Tarefa</div>
+                                    <div className="w-[110px] shrink-0 text-center text-[11px] font-semibold tracking-[0.2em] text-muted-foreground">Prioridade</div>
+                                    <div className="w-[160px] shrink-0 text-center text-[11px] font-semibold tracking-[0.2em] text-muted-foreground">Status</div>
                                     <div className="w-[88px] shrink-0" />
                                 </div>
 
@@ -759,21 +759,21 @@ export function UserTaskCenter() {
                                             className="group flex items-center gap-4 px-4 py-3 rounded-2xl bg-card/30 border border-border/50 hover:border-primary/30 hover:bg-muted/30 transition-all duration-200"
                                         >
                                             {/* ID */}
-                                            <div className="size-10 shrink-0 rounded-xl bg-background flex items-center justify-center border border-border group-hover:border-primary/20 transition-all font-mono text-[11px] font-black text-muted-foreground">
+                                            <div className="size-10 shrink-0 rounded-xl bg-background flex items-center justify-center border border-border group-hover:border-primary/20 transition-all font-mono text-[11px] font-semibold text-muted-foreground">
                                                 {task.id}
                                             </div>
 
                                             {/* Title + meta */}
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex items-center gap-2.5 mb-1">
-                                                    <h3 className="text-sm font-black tracking-tight uppercase group-hover:text-primary transition-colors truncate">
+                                                    <h3 className="text-sm font-semibold tracking-tight group-hover:text-primary transition-colors truncate">
                                                         {task.title}
                                                     </h3>
-                                                    <Badge variant="outline" className="shrink-0 h-4 px-1.5 text-[11px] font-mono border-primary/20 text-primary uppercase tracking-tighter">
+                                                    <Badge variant="outline" className="shrink-0 h-4 px-1.5 text-[11px] font-mono border-primary/20 text-primary tracking-tighter">
                                                         {getProjectName(task.projectId)}
                                                     </Badge>
                                                 </div>
-                                                <div className="flex items-center gap-4 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+                                                <div className="flex items-center gap-4 text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
                                                     <span className="flex items-center gap-1.5">
                                                         <Calendar className="size-3" />
                                                         {task.dueDate || "Sem data"}
@@ -787,7 +787,7 @@ export function UserTaskCenter() {
 
                                             {/* Priority — fixed width, center-aligned */}
                                             <div className="w-[110px] shrink-0 flex justify-center">
-                                                <Badge variant="outline" className={cn("text-[11px] font-black border px-2.5 h-5", getPriorityColor(task.priority))}>
+                                                <Badge variant="outline" className={cn("text-[11px] font-semibold border px-2.5 h-5", getPriorityColor(task.priority))}>
                                                     {task.priority}
                                                 </Badge>
                                             </div>
@@ -795,7 +795,7 @@ export function UserTaskCenter() {
                                             {/* Status — fixed width, center-aligned */}
                                             <div className="w-[160px] shrink-0 flex items-center justify-center gap-2">
                                                 {getStatusIcon(task.status)}
-                                                <span className="text-[11px] font-black uppercase tracking-tight whitespace-nowrap">
+                                                <span className="text-[11px] font-semibold tracking-tight whitespace-nowrap">
                                                     {task.status.replace(/_/g, " ")}
                                                 </span>
                                             </div>
@@ -806,7 +806,7 @@ export function UserTaskCenter() {
                                                     <Button
                                                         variant="ghost"
                                                         size="sm"
-                                                        className="h-7 px-2.5 rounded-xl gap-1 text-[11px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10"
+                                                        className="h-7 px-2.5 rounded-xl gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10"
                                                         onClick={() => { startTask(task.id); router.push('/'); }}
                                                     >
                                                         <Play className="size-3 fill-current" />
@@ -826,8 +826,8 @@ export function UserTaskCenter() {
                                 <div className="size-16 rounded-2xl bg-muted/20 flex items-center justify-center mb-4">
                                     <List className="size-8 text-muted-foreground" />
                                 </div>
-                                <h3 className="text-lg font-black font-mono uppercase tracking-tight mb-1">Nenhuma tarefa encontrada</h3>
-                                <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">Tente ajustar seus filtros ou busca</p>
+                                <h3 className="text-lg font-semibold font-mono tracking-tight mb-1">Nenhuma tarefa encontrada</h3>
+                                <p className="text-xs text-muted-foreground font-bold uppercase tracking-[0.1em]">Tente ajustar seus filtros ou busca</p>
                             </div>
                         )}
                     </div>
@@ -839,14 +839,14 @@ export function UserTaskCenter() {
                         {/* Header + create button */}
                         <div className="flex items-center justify-between mb-6">
                             <div>
-                                <h2 className="text-xs font-black uppercase tracking-widest text-muted-foreground">Agenda dos Grupos</h2>
-                                <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mt-0.5">
+                                <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">Agenda dos Grupos</h2>
+                                <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em] mt-0.5">
                                     {upcomingEvents.length} próximos eventos
                                 </p>
                             </div>
                             <Button
                                 size="sm"
-                                className="h-9 px-4 rounded-xl font-black text-[11px] uppercase tracking-widest gap-2 shadow-lg shadow-primary/20"
+                                className="h-9 px-4 rounded-xl font-semibold text-[11px] gap-2 shadow-lg shadow-primary/20"
                                 onClick={() => setShowNewEventForm(v => !v)}
                             >
                                 <Plus className="size-3.5" />
@@ -857,7 +857,7 @@ export function UserTaskCenter() {
                         {/* New event inline form */}
                         {showNewEventForm && (
                             <div className="mb-6 rounded-2xl border border-primary/20 bg-primary/5 p-5 space-y-4">
-                                <p className="text-xs font-black uppercase tracking-widest text-primary">Novo Evento</p>
+                                <p className="text-xs font-semibold uppercase tracking-[0.1em] text-primary">Novo Evento</p>
                                 <div className="grid grid-cols-2 gap-3">
                                     <div className="col-span-2">
                                         <Input
@@ -912,7 +912,7 @@ export function UserTaskCenter() {
                                 <div className="flex items-center gap-3 pt-1">
                                     <Button
                                         size="sm"
-                                        className="h-9 px-5 rounded-xl font-black text-[11px] uppercase tracking-widest"
+                                        className="h-9 px-5 rounded-xl font-semibold text-[11px]"
                                         onClick={() => {
                                             setShowNewEventForm(false);
                                             setNewEvent({ title: "", communityId: "", type: "online", date: "", time: "", duration: "", description: "" });
@@ -923,7 +923,7 @@ export function UserTaskCenter() {
                                     <Button
                                         variant="ghost"
                                         size="sm"
-                                        className="h-9 px-4 rounded-xl font-black text-[11px] uppercase tracking-widest text-muted-foreground"
+                                        className="h-9 px-4 rounded-xl font-semibold text-[11px] text-muted-foreground"
                                         onClick={() => setShowNewEventForm(false)}
                                     >
                                         Cancelar
@@ -935,7 +935,7 @@ export function UserTaskCenter() {
                         {/* Upcoming */}
                         {upcomingEvents.length > 0 && (
                             <div className="space-y-3 mb-8">
-                                <p className="text-[11px] font-black uppercase tracking-widest text-muted-foreground px-1">Próximos</p>
+                                <p className="text-[11px] font-semibold text-muted-foreground px-1">Próximos</p>
                                 {upcomingEvents.map(ev => {
                                     const isRsvpd = rsvpdIds.has(ev.id);
                                     return (
@@ -950,13 +950,13 @@ export function UserTaskCenter() {
                                                     "shrink-0 w-12 flex flex-col items-center rounded-xl py-1.5 px-1 border",
                                                     isRsvpd ? "bg-primary/10 border-primary/20" : "bg-muted/40 border-border/50"
                                                 )}>
-                                                    <span className={cn("text-[11px] font-black uppercase tracking-widest leading-none", isRsvpd ? "text-primary" : "text-muted-foreground")}>
+                                                    <span className={cn("text-[11px] font-semibold leading-none", isRsvpd ? "text-primary" : "text-muted-foreground")}>
                                                         {format(ev.date, "MMM", { locale: ptBR })}
                                                     </span>
-                                                    <span className={cn("text-2xl font-black font-mono leading-tight", isRsvpd ? "text-primary" : "text-foreground")}>
+                                                    <span className={cn("text-2xl font-semibold font-mono leading-tight", isRsvpd ? "text-primary" : "text-foreground")}>
                                                         {format(ev.date, "d")}
                                                     </span>
-                                                    <span className={cn("text-[11px] font-bold uppercase tracking-widest leading-none", isRsvpd ? "text-primary" : "text-muted-foreground")}>
+                                                    <span className={cn("text-[11px] font-bold leading-none", isRsvpd ? "text-primary" : "text-muted-foreground")}>
                                                         {format(ev.date, "EEE", { locale: ptBR })}
                                                     </span>
                                                 </div>
@@ -964,40 +964,40 @@ export function UserTaskCenter() {
                                                 {/* Content */}
                                                 <div className="flex-1 min-w-0">
                                                     <div className="flex items-start justify-between gap-3 mb-1">
-                                                        <p className="text-sm font-black uppercase tracking-tight leading-snug">{ev.title}</p>
+                                                        <p className="text-sm font-semibold tracking-tight leading-snug">{ev.title}</p>
                                                         <Badge className={cn(
-                                                            "shrink-0 text-[11px] font-black uppercase tracking-widest px-2 py-0.5 rounded-lg border",
+                                                            "shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-lg border",
                                                             ev.type === "online"
                                                                 ? "bg-primary/10 text-primary border-primary/20"
-                                                                : "bg-orange-500/10 text-orange-800 dark:text-orange-400 border-orange-500/20"
+                                                                : "bg-amber-500/10 text-amber-800 dark:text-amber-400 border-amber-500/20"
                                                         )}>
                                                             {ev.type === "online" ? <Monitor className="size-2.5 mr-1 inline" /> : <MapPin className="size-2.5 mr-1 inline" />}
                                                             {ev.type}
                                                         </Badge>
                                                     </div>
-                                                    <span className="text-[11px] font-black uppercase tracking-widest text-primary">
+                                                    <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">
                                                         {ev.communityEmoji} {ev.communityName}
                                                     </span>
                                                     <p className="text-xs text-muted-foreground leading-relaxed mt-1.5 line-clamp-2">{ev.description}</p>
 
                                                     <div className="flex items-center gap-3 mt-2 flex-wrap">
-                                                        <span className="flex items-center gap-1 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">
+                                                        <span className="flex items-center gap-1 text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
                                                             <Clock className="size-3" />
                                                             {ev.time} · {ev.duration}
                                                         </span>
                                                         {ev.type === "presencial" && ev.location && (
-                                                            <span className="flex items-center gap-1 text-[11px] font-bold text-muted-foreground uppercase tracking-widest truncate">
+                                                            <span className="flex items-center gap-1 text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em] truncate">
                                                                 <MapPin className="size-3 shrink-0" />
                                                                 {ev.location}
                                                             </span>
                                                         )}
                                                         {ev.type === "online" && ev.link && (
-                                                            <a href={ev.link} className="flex items-center gap-1 text-[11px] font-bold text-primary/60 uppercase tracking-widest hover:text-primary transition-colors" onClick={e => e.stopPropagation()}>
+                                                            <a href={ev.link} className="flex items-center gap-1 text-[11px] font-bold text-primary/60 uppercase tracking-[0.1em] hover:text-primary transition-colors" onClick={e => e.stopPropagation()}>
                                                                 <ExternalLink className="size-3 shrink-0" />
                                                                 Acessar link
                                                             </a>
                                                         )}
-                                                        <span className="flex items-center gap-1 text-[11px] font-bold text-muted-foreground uppercase tracking-widest">
+                                                        <span className="flex items-center gap-1 text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
                                                             <UserCheck className="size-3" />
                                                             {ev.rsvpCount + (isRsvpd && !ev.rsvpdByDefault ? 1 : 0)} confirmados
                                                         </span>
@@ -1007,7 +1007,7 @@ export function UserTaskCenter() {
 
                                             {/* RSVP button */}
                                             <div className="flex items-center justify-between mt-3 pt-3 border-t border-border/30">
-                                                <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">
+                                                <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
                                                     Organizado por {ev.host}
                                                 </span>
                                                 <button
@@ -1017,7 +1017,7 @@ export function UserTaskCenter() {
                                                         return n;
                                                     })}
                                                     className={cn(
-                                                        "h-7 px-3 rounded-lg text-[11px] font-black uppercase tracking-widest transition-all border",
+                                                        "h-7 px-3 rounded-lg text-[11px] font-semibold transition-all border",
                                                         isRsvpd
                                                             ? "bg-primary text-primary-foreground border-primary shadow-sm shadow-primary/20"
                                                             : "bg-transparent text-muted-foreground border-border/50 hover:border-primary/30 hover:text-primary"
@@ -1035,24 +1035,24 @@ export function UserTaskCenter() {
                         {/* Past events */}
                         {pastEvents.length > 0 && (
                             <div className="space-y-2">
-                                <p className="text-[11px] font-black uppercase tracking-widest text-muted-foreground px-1">Passados</p>
+                                <p className="text-[11px] font-semibold text-muted-foreground px-1">Passados</p>
                                 {pastEvents.map(ev => (
                                     <div key={ev.id} className="flex items-center gap-4 px-4 py-3 rounded-xl border border-border/30 bg-muted/10 opacity-60">
                                         <div className="shrink-0 w-10 flex flex-col items-center rounded-lg bg-muted/40 py-1 px-1">
-                                            <span className="text-[11px] font-black uppercase tracking-widest text-muted-foreground leading-none">
+                                            <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground leading-none">
                                                 {format(ev.date, "MMM", { locale: ptBR })}
                                             </span>
-                                            <span className="text-lg font-black font-mono text-muted-foreground leading-tight">
+                                            <span className="text-lg font-semibold font-mono text-muted-foreground leading-tight">
                                                 {format(ev.date, "d")}
                                             </span>
                                         </div>
                                         <div className="min-w-0 flex-1">
-                                            <p className="text-xs font-black uppercase tracking-tight truncate">{ev.title}</p>
-                                            <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mt-0.5">
+                                            <p className="text-xs font-semibold tracking-tight truncate">{ev.title}</p>
+                                            <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em] mt-0.5">
                                                 {ev.communityEmoji} {ev.communityName} · {ev.time}
                                             </p>
                                         </div>
-                                        <Badge className="shrink-0 text-[11px] font-black uppercase tracking-widest px-2 py-0.5 bg-muted text-muted-foreground border-border/30">
+                                        <Badge className="shrink-0 text-[11px] font-semibold px-2 py-0.5 bg-muted text-muted-foreground border-border/30">
                                             Encerrado
                                         </Badge>
                                     </div>
@@ -1063,8 +1063,8 @@ export function UserTaskCenter() {
                         {myAgenda.length === 0 && (
                             <div className="flex flex-col items-center justify-center py-24 bg-card/10 border border-dashed border-border/50 rounded-[2rem]">
                                 <Calendar className="size-10 text-muted-foreground/20 mb-3" />
-                                <h3 className="text-sm font-black font-mono uppercase tracking-tight mb-1">Nenhum evento agendado</h3>
-                                <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest text-center mb-4">
+                                <h3 className="text-sm font-semibold font-mono tracking-tight mb-1">Nenhum evento agendado</h3>
+                                <p className="text-xs text-muted-foreground font-bold uppercase tracking-[0.1em] text-center mb-4">
                                     Participe de grupos para ver os eventos
                                 </p>
                             </div>
@@ -1080,8 +1080,8 @@ export function UserTaskCenter() {
                             /* ── My teams grid ── */
                             <>
                                 <div className="mb-6">
-                                    <h2 className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-0.5">Meus Times & Squads</h2>
-                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Clique em um card para ver os membros</p>
+                                    <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground mb-0.5">Meus Times & Squads</h2>
+                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">Clique em um card para ver os membros</p>
                                 </div>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1102,14 +1102,14 @@ export function UserTaskCenter() {
                                                     <div className="size-12 rounded-2xl flex items-center justify-center text-2xl bg-background/60 border border-border/30 shadow-sm">
                                                         {team.emoji}
                                                     </div>
-                                                    <Badge className={cn("text-[11px] font-black uppercase tracking-widest px-2 py-0.5 border shrink-0 mt-0.5", team.badgeColor)}>
+                                                    <Badge className={cn("text-[11px] font-semibold px-2 py-0.5 border shrink-0 mt-0.5", team.badgeColor)}>
                                                         {team.type === "time" ? "Time" : "Squad"}
                                                     </Badge>
                                                 </div>
 
                                                 {/* Name + description */}
                                                 <div className="flex-1 min-w-0">
-                                                    <p className={cn("text-sm font-black uppercase tracking-tight leading-snug mb-1", team.color)}>{team.name}</p>
+                                                    <p className={cn("text-sm font-semibold tracking-tight leading-snug mb-1", team.color)}>{team.name}</p>
                                                     <p className="text-[11px] text-muted-foreground leading-relaxed line-clamp-2">{team.description}</p>
                                                 </div>
 
@@ -1119,16 +1119,16 @@ export function UserTaskCenter() {
                                                         {previewMembers.map(m => (
                                                             <Avatar key={m.id} className="size-7 border-2 border-background ring-0">
                                                                 <AvatarImage src={`https://i.pravatar.cc/100?u=${m.id}`} />
-                                                                <AvatarFallback className="text-[11px] font-black bg-muted">{m.name[0]}</AvatarFallback>
+                                                                <AvatarFallback className="text-[11px] font-semibold bg-muted">{m.name[0]}</AvatarFallback>
                                                             </Avatar>
                                                         ))}
                                                         {team.members.length > 4 && (
                                                             <div className="size-7 rounded-full border-2 border-background bg-muted flex items-center justify-center">
-                                                                <span className="text-[11px] font-black text-muted-foreground">+{team.members.length - 4}</span>
+                                                                <span className="text-[11px] font-semibold text-muted-foreground">+{team.members.length - 4}</span>
                                                             </div>
                                                         )}
                                                     </div>
-                                                    <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest group-hover:text-primary transition-colors">
+                                                    <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em] group-hover:text-primary transition-colors">
                                                         {team.members.length} membros →
                                                     </span>
                                                 </div>
@@ -1144,7 +1144,7 @@ export function UserTaskCenter() {
                                 <div className="flex items-center gap-4 mb-6">
                                     <button
                                         onClick={() => setSelectedTeam(null)}
-                                        className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+                                        className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground hover:text-foreground transition-colors"
                                     >
                                         <ChevronRight className="size-3.5 rotate-180" />
                                         Voltar
@@ -1153,11 +1153,11 @@ export function UserTaskCenter() {
                                     <div className="flex items-center gap-3 flex-1 min-w-0">
                                         <span className="text-xl">{selectedTeam.emoji}</span>
                                         <div className="min-w-0">
-                                            <p className={cn("text-sm font-black uppercase tracking-tight truncate", selectedTeam.color)}>{selectedTeam.name}</p>
-                                            <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">{selectedTeam.description}</p>
+                                            <p className={cn("text-sm font-semibold tracking-tight truncate", selectedTeam.color)}>{selectedTeam.name}</p>
+                                            <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">{selectedTeam.description}</p>
                                         </div>
                                     </div>
-                                    <Badge className={cn("text-[11px] font-black uppercase tracking-widest px-2 py-0.5 border shrink-0", selectedTeam.badgeColor)}>
+                                    <Badge className={cn("text-[11px] font-semibold px-2 py-0.5 border shrink-0", selectedTeam.badgeColor)}>
                                         {selectedTeam.type === "time" ? "Time" : "Squad"}
                                     </Badge>
                                 </div>
@@ -1180,24 +1180,24 @@ export function UserTaskCenter() {
                                                 <div className="relative">
                                                     <Avatar className={cn("size-14 border-2", isMe ? "border-primary/40" : "border-border/50")}>
                                                         <AvatarImage src={`https://i.pravatar.cc/100?u=${member.id}`} />
-                                                        <AvatarFallback className="text-base font-black">{member.name[0]}</AvatarFallback>
+                                                        <AvatarFallback className="text-base font-semibold">{member.name[0]}</AvatarFallback>
                                                     </Avatar>
                                                     {isMe && (
                                                         <div className="absolute -bottom-1 -right-1 size-4 rounded-full bg-primary border-2 border-background flex items-center justify-center">
-                                                            <span className="text-[7px] font-black text-primary-foreground">✓</span>
+                                                            <span className="text-[7px] font-semibold text-primary-foreground">✓</span>
                                                         </div>
                                                     )}
                                                 </div>
                                                 <div className="min-w-0 w-full">
-                                                    <p className={cn("text-[11px] font-black uppercase tracking-tight truncate", isMe && "text-primary")}>
+                                                    <p className={cn("text-[11px] font-semibold tracking-tight truncate", isMe && "text-primary")}>
                                                         {isMe ? currentUser.name : member.name}
                                                         {isMe && <span className="text-primary ml-1 font-bold">· Você</span>}
                                                     </p>
-                                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest truncate mt-0.5">
+                                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em] truncate mt-0.5">
                                                         {isMe ? (currentUser.jobTitle ?? member.role) : member.role}
                                                     </p>
                                                 </div>
-                                                <Badge className={cn("text-[11px] font-black uppercase tracking-widest px-2 py-0.5 border", lvl.color)}>
+                                                <Badge className={cn("text-[11px] font-semibold px-2 py-0.5 border", lvl.color)}>
                                                     {lvl.label}
                                                 </Badge>
                                             </div>
@@ -1213,8 +1213,8 @@ export function UserTaskCenter() {
                 <TabsContent value="integrations" className="flex-1 mt-0 data-[state=inactive]:hidden">
                     <div className="max-w-[1440px] mx-auto px-6 sm:px-8 py-8 w-full">
                         <div className="mb-6">
-                            <h2 className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-1">Integrações Disponíveis</h2>
-                            <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-wider">Conecte suas ferramentas favoritas</p>
+                            <h2 className="text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground mb-1">Integrações Disponíveis</h2>
+                            <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.1em]">Conecte suas ferramentas favoritas</p>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                             {integrations.map(({ name, icon: Icon, color, desc }) => (
@@ -1223,10 +1223,10 @@ export function UserTaskCenter() {
                                         <Icon className="size-5" />
                                     </div>
                                     <div>
-                                        <p className="text-sm font-black uppercase tracking-tight mb-1">{name}</p>
+                                        <p className="text-sm font-semibold tracking-tight mb-1">{name}</p>
                                         <p className="text-xs text-muted-foreground leading-relaxed">{desc}</p>
                                     </div>
-                                    <Badge className="absolute top-4 right-4 bg-muted text-muted-foreground border border-border/50 text-[11px] font-black uppercase tracking-widest">
+                                    <Badge className="absolute top-4 right-4 bg-muted text-muted-foreground border border-border/50 text-[11px] font-semibold uppercase tracking-[0.1em]">
                                         Em breve
                                     </Badge>
                                 </div>

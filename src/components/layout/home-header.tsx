@@ -32,10 +32,10 @@ export function HomeHeader() {
         <header className="h-14 shrink-0 border-b border-border/60 bg-background/80 backdrop-blur-xl sticky top-0 z-40 flex items-center px-4 sm:px-6 gap-4">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 shrink-0 mr-2 sm:mr-4">
-                <div className="size-8 rounded-xl bg-primary/20 flex items-center justify-center text-primary text-xs font-black shadow-inner shadow-primary/10">
+                <div className="size-8 rounded-xl bg-primary/20 flex items-center justify-center text-primary text-xs font-semibold shadow-inner shadow-primary/10">
                     Fl
                 </div>
-                <span className="font-mono font-black text-sm uppercase tracking-tighter hidden sm:block">Flyproj</span>
+                <span className="font-mono font-semibold text-sm tracking-tighter hidden sm:block">Flyproj</span>
             </Link>
 
             {/* Center Nav */}
@@ -56,7 +56,7 @@ export function HomeHeader() {
                             <item.icon className={cn("size-5 transition-all", isActive && "text-primary")} />
                             {/* Label: oculto em mobile, visível em sm+ */}
                             <span className={cn(
-                                "hidden sm:block text-[11px] font-black uppercase tracking-widest transition-all",
+                                "hidden sm:block text-[11px] font-semibold transition-all",
                                 isActive ? "text-primary" : "text-muted-foreground"
                             )}>
                                 {item.label}
@@ -112,7 +112,7 @@ export function HomeHeader() {
                 <div className="ml-1 sm:ml-2 flex items-center gap-2 pl-2 sm:pl-3 border-l border-border/50">
                     <Avatar className="size-8 rounded-full border border-border/50 cursor-pointer hover:ring-2 hover:ring-primary/20 transition-all">
                         <AvatarImage src={`https://i.pravatar.cc/100?u=${currentUser.id}`} />
-                        <AvatarFallback className="text-xs font-black">{currentUser.name[0]}</AvatarFallback>
+                        <AvatarFallback className="text-xs font-semibold">{currentUser.name[0]}</AvatarFallback>
                     </Avatar>
                 </div>
             </div>

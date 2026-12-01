@@ -141,7 +141,7 @@ export function WikiView() {
                     <div className="flex items-center justify-between gap-4">
                         <div className="flex items-center gap-2">
                             <Book className="size-4 text-primary" />
-                            <span className="text-sm font-black font-mono tracking-tighter uppercase text-foreground">Knowledge Nexus</span>
+                            <span className="text-sm font-semibold font-mono tracking-tighter text-foreground">Knowledge Nexus</span>
                         </div>
                         <Button variant="ghost" size="icon-xs" className="size-8 hover:bg-primary/20 hover:text-primary transition-colors">
                             <Plus className="size-4" />
@@ -152,7 +152,7 @@ export function WikiView() {
                         <Input
                             aria-label="Pesquisar..."
                             placeholder="Pesquisar..."
-                            className="pl-9 h-9 bg-background/40 border-border/50 text-[11px] uppercase font-bold tracking-widest focus-visible:ring-primary/30"
+                            className="pl-9 h-9 bg-background/40 border-border/50 text-[11px] font-bold focus-visible:ring-primary/30"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                         />
@@ -163,7 +163,7 @@ export function WikiView() {
                     <div className="px-2 py-2 space-y-6">
                         {/* Categories */}
                         <div>
-                            <p className="px-3 mb-2 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Categorias</p>
+                            <p className="px-3 mb-2 text-[11px] font-bold text-muted-foreground">Categorias</p>
                             <div className="space-y-1">
                                 {categories.map((cat) => (
                                     <Button
@@ -189,7 +189,7 @@ export function WikiView() {
 
                         {/* Pages List */}
                         <div>
-                            <p className="px-3 mb-2 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Páginas</p>
+                            <p className="px-3 mb-2 text-[11px] font-bold text-muted-foreground">Páginas</p>
                             <div className="space-y-0.5">
                                 {filteredPages.map((page: WikiPage) => (
                                     <button
@@ -227,12 +227,12 @@ export function WikiView() {
                 {/* Page Header */}
                 <div className="h-14 flex items-center justify-between px-8 border-b border-border bg-background sticky top-0 z-10">
                     <div className="flex items-center gap-4">
-                        <Badge variant="secondary" className="font-mono text-[11px] uppercase tracking-wider h-5 px-1.5 bg-primary/10 text-primary border-none">
+                        <Badge variant="secondary" className="font-mono text-[11px] h-5 px-1.5 bg-primary/10 text-primary border-none">
                             {selectedPage.category}
                         </Badge>
                         <div className="hidden md:flex items-center gap-2 text-muted-foreground">
                             <Clock className="size-3.5" />
-                            <span className="text-[11px] font-medium uppercase tracking-wider">
+                            <span className="text-[11px] font-medium">
                                 Atualizado por <strong>{selectedPage.authorName}</strong> em {mounted ? new Date(selectedPage.lastUpdatedAt).toLocaleDateString() : "--/--/----"}
                             </span>
                         </div>
@@ -256,7 +256,7 @@ export function WikiView() {
                                     variant="ghost"
                                     size="sm"
                                     onClick={() => setIsEditing(false)}
-                                    className="h-8 gap-2 text-xs font-bold uppercase"
+                                    className="h-8 gap-2 text-xs font-bold"
                                 >
                                     <X className="size-3.5" />
                                     Cancelar
@@ -265,7 +265,7 @@ export function WikiView() {
                                     variant="default"
                                     size="sm"
                                     onClick={handleSave}
-                                    className="h-8 gap-2 text-xs font-bold uppercase tracking-wider bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20"
+                                    className="h-8 gap-2 text-xs font-bold bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20"
                                 >
                                     <Save className="size-3.5" />
                                     Salvar
@@ -292,7 +292,7 @@ export function WikiView() {
                         {isEditing ? (
                             <div className="space-y-6 animate-in fade-in duration-500">
                                 <div className="space-y-2">
-                                    <h2 className="text-sm font-mono font-bold uppercase tracking-widest text-primary">Editor de Markdown</h2>
+                                    <h2 className="text-sm font-mono font-bold text-primary">Editor de Markdown</h2>
                                     <Textarea
                                         value={editedContent}
                                         onChange={(e) => setEditedContent(e.target.value)}
@@ -301,7 +301,7 @@ export function WikiView() {
                                         placeholder="Escreva aqui..."
                                     />
                                 </div>
-                                <div className="flex items-center gap-2 p-4 bg-primary/5 rounded-xl border border-primary/10 text-[11px] font-medium text-primary uppercase tracking-widest">
+                                <div className="flex items-center gap-2 p-4 bg-primary/5 rounded-xl border border-primary/10 text-[11px] font-medium text-primary">
                                     <Edit3 className="size-3" />
                                     O conteúdo será salvo como uma nova versão no histórico.
                                 </div>
@@ -309,7 +309,7 @@ export function WikiView() {
                         ) : (
                             <div className="space-y-8 animate-in slide-in-from-bottom-2 duration-500">
                                 <div className="space-y-4">
-                                    <h1 className="text-4xl font-black font-mono tracking-tighter uppercase text-foreground leading-tight">
+                                    <h1 className="text-4xl font-bold font-mono tracking-tighter text-foreground leading-tight">
                                         {selectedPage.title}
                                     </h1>
                                     <div className="flex gap-2">
@@ -331,7 +331,7 @@ export function WikiView() {
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
                                         <div className="p-6 rounded-2xl border border-border bg-card/40 space-y-3 hover:border-primary/30 transition-colors group cursor-pointer shadow-sm">
                                             <div className="flex items-center justify-between">
-                                                <h4 className="text-xs font-bold uppercase tracking-widest text-primary">Tópicos Relacionados</h4>
+                                                <h4 className="text-xs font-bold uppercase tracking-[0.1em] text-primary">Tópicos Relacionados</h4>
                                                 <ChevronRight className="size-3 text-muted-foreground group-hover:translate-x-1 transition-transform" />
                                             </div>
                                             <ul className="space-y-2 text-sm text-muted-foreground font-mono">
@@ -345,7 +345,7 @@ export function WikiView() {
                                         </div>
                                         <div className="p-6 rounded-2xl border border-border bg-card/40 space-y-3 hover:border-secondary transition-colors group cursor-pointer shadow-sm">
                                             <div className="flex items-center justify-between">
-                                                <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground group-hover:text-foreground transition-colors">Documentos Finais</h4>
+                                                <h4 className="text-xs font-bold uppercase tracking-[0.1em] text-muted-foreground group-hover:text-foreground transition-colors">Documentos Finais</h4>
                                                 <FileText className="size-3 text-muted-foreground group-hover:scale-110 transition-transform" />
                                             </div>
                                             <ul className="space-y-2 text-sm text-muted-foreground font-mono">
@@ -368,7 +368,7 @@ export function WikiView() {
                 {showHistory && (
                     <div className="absolute inset-y-0 right-0 w-80 bg-background/95 backdrop-blur-xl border-l border-border z-20 shadow-2xl p-6 flex flex-col animate-in slide-in-from-right duration-300">
                         <div className="flex items-center justify-between mb-8">
-                            <h3 className="text-sm font-bold font-mono uppercase tracking-widest flex items-center gap-2">
+                            <h3 className="text-sm font-bold font-mono flex items-center gap-2">
                                 <History className="size-4 text-primary" />
                                 Histórico
                             </h3>
@@ -389,8 +389,8 @@ export function WikiView() {
                                     {i < 3 && <div className="absolute left-[3.5px] top-4 bottom-0 w-px bg-border" />}
                                     <div className="space-y-1">
                                         <div className="flex items-center justify-between">
-                                            <span className="text-[11px] font-bold font-mono text-primary uppercase">{version.v}</span>
-                                            <span className="text-[11px] font-medium text-muted-foreground uppercase">{version.date}</span>
+                                            <span className="text-[11px] font-bold font-mono text-primary">{version.v}</span>
+                                            <span className="text-[11px] font-medium text-muted-foreground">{version.date}</span>
                                         </div>
                                         <p className="text-xs font-semibold text-foreground">{version.user}</p>
                                         <p className="text-[11px] text-muted-foreground leading-snug">{version.note}</p>
@@ -399,7 +399,7 @@ export function WikiView() {
                             ))}
                         </div>
 
-                        <Button variant="outline" className="w-full mt-6 text-[11px] font-bold uppercase tracking-widest h-9 border-primary/20 text-primary">
+                        <Button variant="outline" className="w-full mt-6 text-[11px] font-bold h-9 border-primary/20 text-primary">
                             Visualizar Todas
                         </Button>
                     </div>

@@ -34,7 +34,7 @@ export function CommunityCard({ community, isJoined, onJoin, onLeave }: Communit
                         </div>
                         <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                                <h3 className="text-sm font-black uppercase tracking-tight text-foreground group-hover:text-primary transition-colors truncate">
+                                <h3 className="text-sm font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors truncate">
                                     {community.name}
                                 </h3>
                                 {community.isPrivate && (
@@ -43,7 +43,7 @@ export function CommunityCard({ community, isJoined, onJoin, onLeave }: Communit
                             </div>
                             <Badge
                                 variant="secondary"
-                                className="text-[11px] font-bold uppercase tracking-wider mt-1 px-2 py-0.5 bg-muted/60 text-muted-foreground border-border/50"
+                                className="text-[11px] font-bold mt-1 px-2 py-0.5 bg-muted/60 text-muted-foreground border-border/50"
                             >
                                 {community.category}
                             </Badge>
@@ -51,7 +51,7 @@ export function CommunityCard({ community, isJoined, onJoin, onLeave }: Communit
                     </div>
 
                     {isJoined && (
-                        <Badge className="text-[11px] font-black uppercase tracking-widest px-2 py-0.5 bg-primary/10 text-primary border-primary/20 shrink-0">
+                        <Badge className="text-[11px] font-semibold px-2 py-0.5 bg-primary/10 text-primary border-primary/20 shrink-0">
                             Membro
                         </Badge>
                     )}
@@ -68,7 +68,7 @@ export function CommunityCard({ community, isJoined, onJoin, onLeave }: Communit
                         {community.tags.slice(0, 3).map((tag) => (
                             <span
                                 key={tag}
-                                className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-muted/40 text-muted-foreground border border-border/40"
+                                className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-muted/40 text-muted-foreground border border-border/40"
                             >
                                 #{tag}
                             </span>
@@ -94,7 +94,7 @@ export function CommunityCard({ community, isJoined, onJoin, onLeave }: Communit
                             variant="ghost"
                             size="sm"
                             onClick={e => { e.preventDefault(); onLeave(community.id); }}
-                            className="h-7 px-3 text-[11px] font-black uppercase tracking-widest text-muted-foreground hover:text-destructive hover:bg-destructive/5 transition-all"
+                            className="h-7 px-3 text-[11px] font-semibold text-muted-foreground hover:text-destructive hover:bg-destructive/5 transition-all"
                         >
                             Sair
                         </Button>
@@ -102,7 +102,7 @@ export function CommunityCard({ community, isJoined, onJoin, onLeave }: Communit
                         <Button
                             size="sm"
                             onClick={e => { e.preventDefault(); onJoin(community.id); }}
-                            className="h-7 px-3 text-[11px] font-black uppercase tracking-widest bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm shadow-primary/20 active:scale-95 transition-all"
+                            className="h-7 px-3 text-[11px] font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm shadow-primary/20 active:scale-95 transition-all"
                         >
                             Participar
                         </Button>

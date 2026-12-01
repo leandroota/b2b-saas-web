@@ -85,7 +85,7 @@ export function Sidebar() {
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         transition={{ delay: 0.08 }}
-                                        className="text-xs font-black uppercase tracking-wide truncate"
+                                        className="text-xs font-semibold truncate"
                                     >
                                         {item.label}
                                     </motion.span>
@@ -105,7 +105,7 @@ export function Sidebar() {
                                         </div>
                                     </Link>
                                 </TooltipTrigger>
-                                <TooltipContent side="right" className="font-bold text-xs uppercase tracking-widest">
+                                <TooltipContent side="right" className="font-bold text-xs">
                                     {item.label}
                                 </TooltipContent>
                             </Tooltip>
@@ -134,7 +134,7 @@ export function Sidebar() {
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 transition={{ delay: 0.08 }}
-                                className="text-xs font-black uppercase tracking-wide text-sidebar-foreground/60"
+                                className="text-xs font-semibold text-sidebar-foreground/60"
                             >
                                 Tema
                             </motion.span>
@@ -144,7 +144,7 @@ export function Sidebar() {
                             <TooltipTrigger>
                                 <ModeToggle />
                             </TooltipTrigger>
-                            <TooltipContent side="right" className="font-bold text-xs uppercase tracking-widest">
+                            <TooltipContent side="right" className="font-bold text-xs">
                                 Tema
                             </TooltipContent>
                         </Tooltip>
@@ -157,7 +157,7 @@ export function Sidebar() {
                                 <div className="relative shrink-0">
                                     <Avatar className="size-8 border-2 border-transparent group-hover:border-primary/40 transition-all">
                                         <AvatarImage src={`https://i.pravatar.cc/100?u=${currentUser.id}`} />
-                                        <AvatarFallback className="text-xs font-black bg-primary/10 text-primary">
+                                        <AvatarFallback className="text-xs font-semibold bg-primary/10 text-primary">
                                             {currentUser.name?.[0] ?? "U"}
                                         </AvatarFallback>
                                     </Avatar>
@@ -169,8 +169,8 @@ export function Sidebar() {
                                     transition={{ delay: 0.08 }}
                                     className="min-w-0 flex-1 text-left"
                                 >
-                                    <p className="text-xs font-black uppercase tracking-tight truncate leading-tight">{currentUser.name}</p>
-                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest truncate">{currentUser.jobTitle}</p>
+                                    <p className="text-xs font-semibold tracking-tight truncate leading-tight">{currentUser.name}</p>
+                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em] truncate">{currentUser.jobTitle}</p>
                                 </motion.div>
                                 <ChevronRight className="size-3.5 text-muted-foreground shrink-0" />
                             </DropdownMenuTrigger>
@@ -180,14 +180,14 @@ export function Sidebar() {
                                     <DropdownMenuTrigger className="relative rounded-full focus:outline-none group block">
                                         <Avatar className="size-10 border-2 border-transparent group-hover:border-primary/40 transition-all ring-2 ring-transparent group-hover:ring-primary/10">
                                             <AvatarImage src={`https://i.pravatar.cc/100?u=${currentUser.id}`} />
-                                            <AvatarFallback className="text-xs font-black bg-primary/10 text-primary">
+                                            <AvatarFallback className="text-xs font-semibold bg-primary/10 text-primary">
                                                 {currentUser.name?.[0] ?? "U"}
                                             </AvatarFallback>
                                         </Avatar>
                                         <span className="absolute bottom-0 right-0 size-3 rounded-full bg-emerald-500 border-2 border-sidebar pointer-events-none" />
                                     </DropdownMenuTrigger>
                                 </TooltipTrigger>
-                                <TooltipContent side="right" className="font-bold text-xs uppercase tracking-widest">
+                                <TooltipContent side="right" className="font-bold text-xs">
                                     Perfil
                                 </TooltipContent>
                             </Tooltip>
@@ -203,10 +203,10 @@ export function Sidebar() {
                             <div className="flex items-center gap-3 px-3 py-3 mb-1">
                                 <Avatar className="size-12 border-2 border-border/50 shrink-0">
                                     <AvatarImage src={`https://i.pravatar.cc/100?u=${currentUser.id}`} />
-                                    <AvatarFallback className="text-sm font-black">{currentUser.name?.[0] ?? "U"}</AvatarFallback>
+                                    <AvatarFallback className="text-sm font-semibold">{currentUser.name?.[0] ?? "U"}</AvatarFallback>
                                 </Avatar>
                                 <div className="min-w-0 flex-1">
-                                    <p className="text-sm font-black uppercase tracking-tight truncate">{currentUser.name}</p>
+                                    <p className="text-sm font-semibold tracking-tight truncate">{currentUser.name}</p>
                                     <p className="text-[11px] font-bold text-muted-foreground truncate">{currentUser.jobTitle}</p>
                                     <p className="text-[11px] text-muted-foreground truncate">{currentUser.email}</p>
                                 </div>
@@ -215,7 +215,7 @@ export function Sidebar() {
                             <DropdownMenuSeparator className="bg-border/50 my-1" />
 
                             <DropdownMenuItem
-                                className="rounded-xl py-2.5 gap-3 cursor-pointer font-bold text-xs uppercase tracking-wide"
+                                className="rounded-xl py-2.5 gap-3 cursor-pointer font-bold text-xs"
                                 onClick={() => router.push('/tasks')}
                             >
                                 <UserCircle className="size-4 text-primary" />
@@ -224,7 +224,7 @@ export function Sidebar() {
                             </DropdownMenuItem>
 
                             <DropdownMenuItem
-                                className="rounded-xl py-2.5 gap-3 cursor-pointer font-bold text-xs uppercase tracking-wide"
+                                className="rounded-xl py-2.5 gap-3 cursor-pointer font-bold text-xs"
                                 onClick={() => router.push('/settings')}
                             >
                                 <Settings className="size-4 text-muted-foreground" />
@@ -235,12 +235,12 @@ export function Sidebar() {
                             <DropdownMenuSeparator className="bg-border/50 my-1" />
 
                             <DropdownMenuGroup>
-                                <DropdownMenuLabel className="px-3 py-1 text-[11px] font-black uppercase tracking-widest text-muted-foreground">
+                                <DropdownMenuLabel className="px-3 py-1 text-[11px] font-semibold text-muted-foreground">
                                     Papel: {currentUser.role}
                                 </DropdownMenuLabel>
                                 <DropdownMenuItem
                                     onClick={() => setUserRole(currentUser.role === 'ADMIN' ? 'MEMBER' : 'ADMIN')}
-                                    className="rounded-xl py-2 gap-3 cursor-pointer font-bold text-[11px] uppercase tracking-wide text-muted-foreground"
+                                    className="rounded-xl py-2 gap-3 cursor-pointer font-bold text-[11px] text-muted-foreground"
                                 >
                                     <Users className="size-4" />
                                     Trocar para {currentUser.role === 'ADMIN' ? 'Member' : 'Admin'}
@@ -251,7 +251,7 @@ export function Sidebar() {
 
                             <DropdownMenuItem
                                 variant="destructive"
-                                className="rounded-xl py-2.5 gap-3 cursor-pointer font-bold text-xs uppercase tracking-wide"
+                                className="rounded-xl py-2.5 gap-3 cursor-pointer font-bold text-xs"
                             >
                                 <LogOut className="size-4" />
                                 Sair

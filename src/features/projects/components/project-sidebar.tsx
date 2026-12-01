@@ -23,8 +23,8 @@ export function ProjectSidebar() {
                             <FolderKanban className="size-5 text-white" />
                         </div>
                         <div>
-                            <h2 className="text-sm font-black font-mono uppercase tracking-tighter">Projeto Alpha</h2>
-                            <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-widest">Sprint 12 em curso</p>
+                            <h2 className="text-sm font-semibold font-mono tracking-tighter">Projeto Alpha</h2>
+                            <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.1em]">Sprint 12 em curso</p>
                         </div>
                     </div>
 
@@ -48,7 +48,7 @@ export function ProjectSidebar() {
                                     <span className="text-xs font-bold">{item.label}</span>
                                 </div>
                                 {item.count && (
-                                    <span className="text-[11px] font-mono opacity-60 font-black">{item.count}</span>
+                                    <span className="text-[11px] font-mono opacity-60 font-semibold">{item.count}</span>
                                 )}
                             </button>
                         ))}
@@ -59,7 +59,7 @@ export function ProjectSidebar() {
                 <div className="space-y-4">
                     <div className="flex items-center gap-2 px-2">
                         <Target className="size-3.5 text-primary" />
-                        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground">Metas da Semana</h3>
+                        <h3 className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground">Metas da Semana</h3>
                     </div>
 
                     <div className="p-5 rounded-3xl bg-background/50 border border-border/50 space-y-4 relative overflow-hidden group">
@@ -68,7 +68,7 @@ export function ProjectSidebar() {
                         </div>
 
                         <div className="space-y-3 relative z-10">
-                            <div className="flex items-center justify-between text-[11px] font-black uppercase tracking-widest">
+                            <div className="flex items-center justify-between text-[11px] font-semibold">
                                 <span>Tasks Finalizadas</span>
                                 <span className="text-primary">82%</span>
                             </div>
@@ -83,7 +83,7 @@ export function ProjectSidebar() {
 
                 {/* 3. Quick Actions */}
                 <div className="mt-auto pt-6 border-t border-border/40">
-                    <Button variant="ghost" className="w-full justify-between text-[11px] font-black uppercase tracking-widest group text-muted-foreground hover:text-primary">
+                    <Button variant="ghost" className="w-full justify-between text-[11px] font-semibold uppercase tracking-[0.1em] group text-muted-foreground hover:text-primary">
                         Configurações do Projeto
                         <Settings className="size-3 group-hover:rotate-45 transition-transform" />
                     </Button>

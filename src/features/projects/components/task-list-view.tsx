@@ -27,7 +27,7 @@ export function TaskListView({ tasks }: TaskListViewProps) {
     const getPriorityColor = (priority: string) => {
         switch (priority) {
             case "URGENT": return "bg-destructive/10 text-destructive border-destructive/20";
-            case "HIGH": return "bg-orange-500/10 text-orange-800 dark:text-orange-400 border-orange-500/20";
+            case "HIGH": return "bg-amber-500/10 text-amber-800 dark:text-amber-400 border-amber-500/20";
             case "MEDIUM": return "bg-primary/10 text-primary border-primary/20";
             default: return "bg-muted text-muted-foreground border-muted-foreground/20";
         }
@@ -46,7 +46,7 @@ export function TaskListView({ tasks }: TaskListViewProps) {
     const getStatusColor = (status: string) => {
         switch (status) {
             case "DONE": return "text-green-500";
-            case "REVIEW": return "text-blue-700 dark:text-blue-400";
+            case "REVIEW": return "text-primary";
             case "IN_PROGRESS": return "text-primary";
             default: return "text-muted-foreground";
         }
@@ -61,11 +61,11 @@ export function TaskListView({ tasks }: TaskListViewProps) {
                             <TableHead className="w-[40px] px-4">
                                 <Checkbox className="rounded-[4px]" />
                             </TableHead>
-                            <TableHead className="font-mono text-xs uppercase tracking-wider">Tarefa</TableHead>
-                            <TableHead className="font-mono text-xs uppercase tracking-wider text-center">Status</TableHead>
-                            <TableHead className="font-mono text-xs uppercase tracking-wider text-center">Prioridade</TableHead>
-                            <TableHead className="font-mono text-xs uppercase tracking-wider text-center">Data</TableHead>
-                            <TableHead className="font-mono text-xs uppercase tracking-wider text-right">Responsável</TableHead>
+                            <TableHead className="font-mono text-xs">Tarefa</TableHead>
+                            <TableHead className="font-mono text-xs text-center">Status</TableHead>
+                            <TableHead className="font-mono text-xs text-center">Prioridade</TableHead>
+                            <TableHead className="font-mono text-xs text-center">Data</TableHead>
+                            <TableHead className="font-mono text-xs text-right">Responsável</TableHead>
                             <TableHead className="w-[50px]"></TableHead>
                         </TableRow>
                     </TableHeader>

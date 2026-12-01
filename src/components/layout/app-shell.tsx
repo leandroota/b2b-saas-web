@@ -82,17 +82,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                             <div className="relative shrink-0">
                                 <Avatar className="size-10 rounded-full border-2 border-border/50">
                                     <AvatarImage src={LAST_UNREAD.avatar} />
-                                    <AvatarFallback className="text-xs font-black">{LAST_UNREAD.name[0]}</AvatarFallback>
+                                    <AvatarFallback className="text-xs font-semibold">{LAST_UNREAD.name[0]}</AvatarFallback>
                                 </Avatar>
                                 {unreadCount > 0 && (
-                                    <span className="absolute -top-0.5 -right-0.5 size-4 rounded-full bg-primary text-primary-foreground text-[11px] font-black flex items-center justify-center border border-background">
+                                    <span className="absolute -top-0.5 -right-0.5 size-4 rounded-full bg-primary text-primary-foreground text-[11px] font-semibold flex items-center justify-center border border-background">
                                         {unreadCount}
                                     </span>
                                 )}
                             </div>
                             <div className="text-left min-w-0 max-w-[180px]">
                                 <div className="flex items-center gap-2">
-                                    <p className="text-xs font-black uppercase tracking-tight truncate group-hover:text-primary transition-colors">
+                                    <p className="text-xs font-semibold tracking-tight truncate group-hover:text-primary transition-colors">
                                         {LAST_UNREAD.name}
                                     </p>
                                     <span className="text-[11px] text-muted-foreground font-bold shrink-0">{LAST_UNREAD.time}</span>

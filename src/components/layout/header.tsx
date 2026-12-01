@@ -61,7 +61,7 @@ export function Header() {
             >
                 <item.icon className={cn("size-5 transition-all", isActive && "text-primary")} />
                 <span className={cn(
-                    "hidden sm:block text-[11px] font-black uppercase tracking-widest transition-all",
+                    "hidden sm:block text-[11px] font-semibold transition-all",
                     isActive ? "text-primary" : "text-muted-foreground"
                 )}>
                     {item.label}
@@ -77,10 +77,10 @@ export function Header() {
         <header className="h-14 shrink-0 border-b border-border/60 bg-background/80 backdrop-blur-xl sticky top-0 z-40 flex items-center px-4 sm:px-6 gap-4">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 shrink-0 mr-2">
-                <div className="size-8 rounded-xl bg-primary/20 flex items-center justify-center text-primary text-xs font-black shadow-inner shadow-primary/10">
+                <div className="size-8 rounded-xl bg-primary/20 flex items-center justify-center text-primary text-xs font-semibold shadow-inner shadow-primary/10">
                     Fl
                 </div>
-                <span className="font-mono font-black text-sm uppercase tracking-tighter hidden sm:block">Flyproj</span>
+                <span className="font-mono font-semibold text-sm tracking-tighter hidden sm:block">Flyproj</span>
             </Link>
 
             {/* Center Nav */}
@@ -104,7 +104,7 @@ export function Header() {
                     size="sm"
                     onClick={toggleFocusMode}
                     className={cn(
-                        "hidden sm:flex items-center gap-1.5 h-8 px-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all",
+                        "hidden sm:flex items-center gap-1.5 h-8 px-3 rounded-xl text-xs font-semibold transition-all",
                         focusMode
                             ? "bg-primary/10 text-primary hover:bg-primary/15"
                             : "text-muted-foreground hover:text-foreground"
@@ -142,7 +142,7 @@ export function Header() {
                     <DropdownMenuTrigger aria-label="Menu do usuário" className="relative rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary group block">
                         <Avatar className="size-8 rounded-full border border-border/50 group-hover:ring-2 group-hover:ring-primary/20 transition-all">
                             <AvatarImage src={`https://i.pravatar.cc/100?u=${currentUser.id}`} />
-                            <AvatarFallback className="text-xs font-black">{currentUser.name?.[0] ?? "U"}</AvatarFallback>
+                            <AvatarFallback className="text-xs font-semibold">{currentUser.name?.[0] ?? "U"}</AvatarFallback>
                         </Avatar>
                         <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-emerald-500 border-2 border-background pointer-events-none" />
                     </DropdownMenuTrigger>
@@ -156,10 +156,10 @@ export function Header() {
                         <div className="flex items-center gap-3 px-3 py-3 mb-1">
                             <Avatar className="size-12 border-2 border-border/50 shrink-0">
                                 <AvatarImage src={`https://i.pravatar.cc/100?u=${currentUser.id}`} />
-                                <AvatarFallback className="text-sm font-black">{currentUser.name?.[0] ?? "U"}</AvatarFallback>
+                                <AvatarFallback className="text-sm font-semibold">{currentUser.name?.[0] ?? "U"}</AvatarFallback>
                             </Avatar>
                             <div className="min-w-0 flex-1">
-                                <p className="text-sm font-black uppercase tracking-tight truncate">{currentUser.name}</p>
+                                <p className="text-sm font-semibold tracking-tight truncate">{currentUser.name}</p>
                                 <p className="text-[11px] font-bold text-muted-foreground truncate">{currentUser.jobTitle}</p>
                                 <p className="text-[11px] text-muted-foreground truncate">{currentUser.email}</p>
                             </div>
@@ -168,7 +168,7 @@ export function Header() {
                         <DropdownMenuSeparator className="bg-border/50 my-1" />
 
                         <DropdownMenuItem
-                            className="rounded-xl py-2.5 gap-3 cursor-pointer font-bold text-xs uppercase tracking-wide"
+                            className="rounded-xl py-2.5 gap-3 cursor-pointer font-bold text-xs"
                             onClick={() => router.push('/tasks')}
                         >
                             <UserCircle className="size-4 text-primary" />
@@ -177,7 +177,7 @@ export function Header() {
                         </DropdownMenuItem>
 
                         <DropdownMenuItem
-                            className="rounded-xl py-2.5 gap-3 cursor-pointer font-bold text-xs uppercase tracking-wide"
+                            className="rounded-xl py-2.5 gap-3 cursor-pointer font-bold text-xs"
                             onClick={() => router.push('/settings')}
                         >
                             <Settings className="size-4 text-muted-foreground" />
@@ -188,12 +188,12 @@ export function Header() {
                         <DropdownMenuSeparator className="bg-border/50 my-1" />
 
                         <DropdownMenuGroup>
-                            <DropdownMenuLabel className="px-3 py-1 text-[11px] font-black uppercase tracking-widest text-muted-foreground">
+                            <DropdownMenuLabel className="px-3 py-1 text-[11px] font-semibold text-muted-foreground">
                                 Papel: {currentUser.role}
                             </DropdownMenuLabel>
                             <DropdownMenuItem
                                 onClick={() => setUserRole(currentUser.role === 'ADMIN' ? 'MEMBER' : 'ADMIN')}
-                                className="rounded-xl py-2 gap-3 cursor-pointer font-bold text-[11px] uppercase tracking-wide text-muted-foreground"
+                                className="rounded-xl py-2 gap-3 cursor-pointer font-bold text-[11px] text-muted-foreground"
                             >
                                 <Users className="size-4" />
                                 Trocar para {currentUser.role === 'ADMIN' ? 'Member' : 'Admin'}
@@ -204,7 +204,7 @@ export function Header() {
 
                         <DropdownMenuItem
                             variant="destructive"
-                            className="rounded-xl py-2.5 gap-3 cursor-pointer font-bold text-xs uppercase tracking-wide"
+                            className="rounded-xl py-2.5 gap-3 cursor-pointer font-bold text-xs"
                         >
                             <LogOut className="size-4" />
                             Sair

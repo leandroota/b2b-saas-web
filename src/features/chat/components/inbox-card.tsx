@@ -25,7 +25,7 @@ export function InboxCard() {
                         isMessagingOpen ? "text-white" : "text-primary"
                     )} />
                     <span className={cn(
-                        "text-[11px] font-black font-mono uppercase tracking-[0.2em]",
+                        "text-[11px] font-semibold font-mono tracking-[0.2em]",
                         isMessagingOpen ? "text-white/80" : "text-primary"
                     )}>
                         Inbox Mensagens
@@ -48,7 +48,7 @@ export function InboxCard() {
                 <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
                         <p className={cn(
-                            "text-xs font-bold font-mono uppercase truncate",
+                            "text-xs font-bold font-mono truncate",
                             isMessagingOpen ? "text-white" : "text-foreground"
                         )}>
                             Ana Luiza

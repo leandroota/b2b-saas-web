@@ -57,7 +57,7 @@ function FocusModeView({ tasks, currentUser, toggleFocusMode }: {
 }) {
     const priorityConfig: Record<FocusTask['priority'], { label: string; className: string }> = {
         URGENT: { label: "Urgente", className: "bg-red-500/15 text-red-700 dark:text-red-400 border-red-500/30" },
-        HIGH:   { label: "Alta",    className: "bg-orange-500/15 text-orange-800 dark:text-orange-400 border-orange-500/30" },
+        HIGH:   { label: "Alta",    className: "bg-amber-500/15 text-amber-800 dark:text-amber-400 border-amber-500/30" },
         MEDIUM: { label: "Média",   className: "bg-yellow-500/15 text-yellow-500 border-yellow-500/30" },
         LOW:    { label: "Baixa",   className: "bg-muted text-muted-foreground border-border" },
     };
@@ -82,9 +82,9 @@ function FocusModeView({ tasks, currentUser, toggleFocusMode }: {
                     <div>
                         <div className="flex items-center gap-2 mb-1">
                             <Zap className="size-4 text-primary fill-primary" />
-                            <span className="text-xs font-black uppercase tracking-[0.18em] text-primary">Modo Foco</span>
+                            <span className="text-xs font-semibold tracking-[0.18em] text-primary">Modo Foco</span>
                         </div>
-                        <h2 className="text-xl font-black">
+                        <h2 className="text-xl font-semibold">
                             {focusTasks.length} {focusTasks.length === 1 ? "tarefa" : "tarefas"} pendentes
                         </h2>
                         <p className="text-xs text-muted-foreground font-medium mt-0.5">
@@ -105,7 +105,7 @@ function FocusModeView({ tasks, currentUser, toggleFocusMode }: {
                 {focusTasks.length === 0 ? (
                     <div className="text-center py-20">
                         <CheckCircle2 className="size-12 mx-auto text-primary mb-3" />
-                        <p className="text-sm font-black">Tudo em dia! ✨</p>
+                        <p className="text-sm font-semibold">Tudo em dia! ✨</p>
                         <p className="text-xs text-muted-foreground mt-1">Nenhuma tarefa pendente. Aproveite.</p>
                     </div>
                 ) : (
@@ -129,14 +129,14 @@ function FocusModeView({ tasks, currentUser, toggleFocusMode }: {
                                                     <p className="text-[11px] text-muted-foreground mt-0.5 line-clamp-1">{task.story}</p>
                                                 )}
                                                 {task.dueDate && (
-                                                    <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-widest mt-1">
+                                                    <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.1em] mt-1">
                                                         Vence {formatDistanceToNow(new Date(task.dueDate), { addSuffix: true, locale: ptBR })}
                                                     </p>
                                                 )}
                                             </div>
                                             <Badge
                                                 variant="outline"
-                                                className={cn("text-[11px] font-black uppercase tracking-widest shrink-0", cfg.className)}
+                                                className={cn("text-[11px] font-semibold shrink-0", cfg.className)}
                                             >
                                                 {cfg.label}
                                             </Badge>
@@ -179,14 +179,14 @@ function Widget({
                     <div className="flex items-center gap-2">
                         {Icon && <Icon className="size-3.5 text-primary" />}
                         {/* section-ttl: 12px */}
-                        <span className="text-xs font-black uppercase tracking-[0.18em] text-foreground/80">
+                        <span className="text-xs font-semibold tracking-[0.18em] text-foreground/80">
                             {title}
                         </span>
                     </div>
                     {action && (
                         <Link href={action.href} className="inline-flex min-h-8 items-center px-1 -mr-1 rounded-lg focus-visible:ring-2 focus-visible:ring-primary outline-none">
                             {/* link interativo: 12px mínimo */}
-                            <span className="text-xs font-bold uppercase tracking-wider text-primary hover:underline flex items-center gap-0.5">
+                            <span className="text-xs font-bold uppercase tracking-[0.1em] text-primary hover:underline flex items-center gap-0.5">
                                 {action.label}
                                 <ChevronRight className="size-3" />
                             </span>
@@ -280,12 +280,12 @@ export default function Home() {
                                         <div className="flex items-center gap-3">
                                             <Avatar className="size-12 rounded-full border-2 border-border/50 shrink-0">
                                                 <AvatarImage src={`https://i.pravatar.cc/100?u=${currentUser.id}`} />
-                                                <AvatarFallback className="text-sm font-black">{currentUser.name?.[0] ?? "U"}</AvatarFallback>
+                                                <AvatarFallback className="text-sm font-semibold">{currentUser.name?.[0] ?? "U"}</AvatarFallback>
                                             </Avatar>
                                             <div className="flex-1 min-w-0">
-                                                <p className="text-xs font-black uppercase tracking-tight truncate">{currentUser.name}</p>
+                                                <p className="text-xs font-semibold tracking-tight truncate">{currentUser.name}</p>
                                                 <p className="text-[11px] font-bold text-muted-foreground truncate">{currentUser.jobTitle}</p>
-                                                <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-widest truncate">{currentUser.email}</p>
+                                                <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.1em] truncate">{currentUser.email}</p>
                                             </div>
                                         </div>
                                         {currentUser.jobObjective && (
@@ -293,20 +293,20 @@ export default function Home() {
                                         )}
                                         <div className="grid grid-cols-3 gap-2 mt-3">
                                             <div className="p-2 rounded-xl bg-muted/40 text-center space-y-0.5">
-                                                <p className="text-base font-black font-mono leading-none">{myProjects.length}</p>
-                                                <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Projetos</p>
+                                                <p className="text-base font-semibold font-mono leading-none">{myProjects.length}</p>
+                                                <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Projetos</p>
                                             </div>
                                             <div className="p-2 rounded-xl bg-muted/40 text-center space-y-0.5">
-                                                <p className="text-base font-black font-mono leading-none">{myTasks.length}</p>
-                                                <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Tarefas</p>
+                                                <p className="text-base font-semibold font-mono leading-none">{myTasks.length}</p>
+                                                <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Tarefas</p>
                                             </div>
                                             <div className="p-2 rounded-xl bg-muted/40 text-center space-y-0.5">
-                                                <p className="text-base font-black font-mono leading-none">{joinedComms.length}</p>
-                                                <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Grupos</p>
+                                                <p className="text-base font-semibold font-mono leading-none">{joinedComms.length}</p>
+                                                <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Grupos</p>
                                             </div>
                                         </div>
                                         <Link href="/tasks" className="block">
-                                            <Button variant="outline" size="sm" className="w-full mt-3 h-8 text-[11px] font-black uppercase tracking-widest rounded-xl">
+                                            <Button variant="outline" size="sm" className="w-full mt-3 h-8 text-[11px] font-semibold rounded-xl">
                                                 Ver Perfil Completo
                                             </Button>
                                         </Link>
@@ -319,7 +319,7 @@ export default function Home() {
                                 {urgentTasks.length === 0 ? (
                                     <div className="flex items-center gap-3 py-2 text-muted-foreground">
                                         <CheckCircle2 className="size-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
-                                        <p className="text-xs font-bold uppercase tracking-wide">Tudo em dia!</p>
+                                        <p className="text-xs font-bold">Tudo em dia!</p>
                                     </div>
                                 ) : (
                                     <div className="space-y-2 pt-1">
@@ -340,15 +340,15 @@ export default function Home() {
                                                         <Badge
                                                             variant="outline"
                                                             className={cn(
-                                                                "text-[11px] font-black uppercase px-1.5 h-5 shrink-0",
+                                                                "text-[11px] font-semibold px-1.5 h-5 shrink-0",
                                                                 isUrgent ? "bg-primary text-primary-foreground border-transparent" : "border-primary/20 text-primary"
                                                             )}
                                                         >
                                                             {task.priority}
                                                         </Badge>
-                                                        <span className="text-[11px] font-bold text-muted-foreground uppercase truncate">{proj?.name}</span>
+                                                        <span className="text-[11px] font-bold text-muted-foreground truncate">{proj?.name}</span>
                                                     </div>
-                                                    <p className="text-xs font-bold uppercase tracking-tight leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                                                    <p className="text-xs font-bold tracking-tight leading-snug line-clamp-2 group-hover:text-primary transition-colors">
                                                         {task.title}
                                                     </p>
                                                 </div>
@@ -363,24 +363,24 @@ export default function Home() {
                                 {/* KPI row */}
                                 <div className="grid grid-cols-3 gap-2 mb-4">
                                     <div className="p-2.5 rounded-xl bg-muted/50 text-center space-y-1">
-                                        <p className="text-xl font-black font-mono leading-none">{myProjects.length}</p>
-                                        <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Ativos</p>
+                                        <p className="text-xl font-semibold font-mono leading-none">{myProjects.length}</p>
+                                        <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Ativos</p>
                                     </div>
                                     <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-center space-y-1">
-                                        <p className="text-xl font-black font-mono text-emerald-700 dark:text-emerald-400 leading-none">{onTime}</p>
-                                        <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Prazo</p>
+                                        <p className="text-xl font-semibold font-mono text-emerald-700 dark:text-emerald-400 leading-none">{onTime}</p>
+                                        <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-emerald-700 dark:text-emerald-400">Prazo</p>
                                     </div>
                                     <div className="p-2.5 rounded-xl bg-destructive/5 border border-destructive/20 text-center space-y-1">
-                                        <p className="text-xl font-black font-mono text-destructive leading-none">{delayed}</p>
-                                        <p className="text-[11px] font-bold uppercase tracking-widest text-red-700 dark:text-red-400">Atraso</p>
+                                        <p className="text-xl font-semibold font-mono text-red-700 dark:text-red-400 leading-none">{delayed}</p>
+                                        <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-red-700 dark:text-red-400">Atraso</p>
                                     </div>
                                 </div>
 
                                 {/* Completion bar */}
                                 <div className="mb-4 space-y-1.5">
                                     <div className="flex justify-between items-center">
-                                        <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Conclusão média</span>
-                                        <span className="text-xs font-black font-mono text-primary">{avgCompletion}%</span>
+                                        <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Conclusão média</span>
+                                        <span className="text-xs font-semibold font-mono text-primary">{avgCompletion}%</span>
                                     </div>
                                     <div className="h-1.5 w-full bg-muted/50 rounded-full overflow-hidden">
                                         <motion.div
@@ -398,16 +398,16 @@ export default function Home() {
                                         <Link key={proj.id} href={`/projects/${proj.id}`}>
                                             <div className="flex items-center gap-2.5 px-2 py-2 rounded-xl hover:bg-muted/50 transition-colors group cursor-pointer">
                                                 <div className={cn("size-2 rounded-full shrink-0", proj.color)} />
-                                                <span className="text-xs font-bold uppercase tracking-tight truncate flex-1 group-hover:text-primary transition-colors">
+                                                <span className="text-xs font-bold tracking-tight truncate flex-1 group-hover:text-primary transition-colors">
                                                     {proj.name}
                                                 </span>
-                                                <span className="text-xs font-black font-mono text-muted-foreground">{proj.completionRate}%</span>
+                                                <span className="text-xs font-semibold font-mono text-muted-foreground">{proj.completionRate}%</span>
                                             </div>
                                         </Link>
                                     ))}
                                     {myProjects.length > 4 && (
                                         <Link href="/projects">
-                                            <p className="text-xs font-bold uppercase tracking-widest text-center text-muted-foreground hover:text-primary transition-colors py-2">
+                                            <p className="text-xs font-bold uppercase tracking-[0.1em] text-center text-muted-foreground hover:text-primary transition-colors py-2">
                                                 +{myProjects.length - 4} projetos
                                             </p>
                                         </Link>
@@ -459,7 +459,7 @@ export default function Home() {
                                                         <span className="text-xl shrink-0 mt-0.5">{comm.emoji}</span>
                                                         <div className="min-w-0 flex-1">
                                                             {/* item-title: 12px */}
-                                                            <p className="text-xs font-black uppercase tracking-tight truncate group-hover:text-primary transition-colors">
+                                                            <p className="text-xs font-semibold tracking-tight truncate group-hover:text-primary transition-colors">
                                                                 {comm.name}
                                                             </p>
                                                             {lastPost ? (
@@ -469,7 +469,7 @@ export default function Home() {
                                                                 </p>
                                                             ) : (
                                                                 /* meta: 11px */
-                                                                <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mt-0.5">
+                                                                <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em] mt-0.5">
                                                                     {comm.memberCount} membros
                                                                 </p>
                                                             )}
@@ -492,7 +492,7 @@ export default function Home() {
                                                     <div className="flex items-center gap-2">
                                                         <span className="text-sm">{post.communityEmoji}</span>
                                                         {/* badge: 10px */}
-                                                        <span className="text-[11px] font-black uppercase tracking-widest text-primary">
+                                                        <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">
                                                             {post.communityName}
                                                         </span>
                                                         {/* meta: 11px — timestamp */}
@@ -505,7 +505,7 @@ export default function Home() {
                                                         {post.content}
                                                     </p>
                                                     {/* meta: 11px */}
-                                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">
+                                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
                                                         {post.userName.split(' ')[0]}
                                                         {post.likesCount > 0 && ` · ${post.likesCount} curtidas`}
                                                     </p>
@@ -525,19 +525,19 @@ export default function Home() {
                                                 <div className="group flex items-start gap-3 px-2 py-2.5 rounded-xl hover:bg-muted/50 transition-colors cursor-pointer">
                                                     {/* Date block */}
                                                     <div className="shrink-0 w-9 flex flex-col items-center rounded-lg bg-primary/10 border border-primary/20 py-1 px-1">
-                                                        <span className="text-[11px] font-black uppercase tracking-widest text-primary leading-none">
+                                                        <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary leading-none">
                                                             {format(ev.date, "MMM", { locale: ptBR })}
                                                         </span>
-                                                        <span className="text-lg font-black font-mono text-primary leading-tight">
+                                                        <span className="text-lg font-semibold font-mono text-primary leading-tight">
                                                             {format(ev.date, "d")}
                                                         </span>
                                                     </div>
                                                     <div className="min-w-0 flex-1">
-                                                        <p className="text-xs font-black uppercase tracking-tight truncate group-hover:text-primary transition-colors leading-snug">
+                                                        <p className="text-xs font-semibold tracking-tight truncate group-hover:text-primary transition-colors leading-snug">
                                                             {ev.title}
                                                         </p>
                                                         <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-                                                            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">
+                                                            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
                                                                 {ev.communityEmoji} {ev.communityName}
                                                             </span>
                                                         </div>
@@ -545,9 +545,9 @@ export default function Home() {
                                                             {ev.type === "online" ? (
                                                                 <Monitor className="size-3 text-primary shrink-0" />
                                                             ) : (
-                                                                <MapPin className="size-3 text-orange-800 dark:text-orange-400 shrink-0" />
+                                                                <MapPin className="size-3 text-amber-800 dark:text-amber-400 shrink-0" />
                                                             )}
-                                                            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest truncate">
+                                                            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em] truncate">
                                                                 {ev.time} · {ev.duration}
                                                                 {ev.type === "presencial" && ev.location ? ` · ${ev.location.split('·')[0].trim()}` : ""}
                                                             </span>
@@ -569,9 +569,9 @@ export default function Home() {
                                                 <div className="flex items-center gap-2.5">
                                                     <span className="text-xl shrink-0">{comm.emoji}</span>
                                                     <div className="min-w-0">
-                                                        <p className="text-xs font-black uppercase tracking-tight truncate">{comm.name}</p>
+                                                        <p className="text-xs font-semibold tracking-tight truncate">{comm.name}</p>
                                                         {/* meta: 11px */}
-                                                        <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">{comm.memberCount} membros</p>
+                                                        <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">{comm.memberCount} membros</p>
                                                     </div>
                                                 </div>
                                                 {/* body: 12px */}
@@ -581,7 +581,7 @@ export default function Home() {
                                                     <Button
                                                         size="sm"
                                                         variant="outline"
-                                                        className="w-full h-8 text-xs font-bold uppercase tracking-wider rounded-lg border-primary/30 text-primary hover:bg-primary/5"
+                                                        className="w-full h-8 text-xs font-bold rounded-lg border-primary/30 text-primary hover:bg-primary/5"
                                                     >
                                                         Ver Grupo
                                                     </Button>

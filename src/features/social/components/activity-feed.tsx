@@ -73,10 +73,10 @@ const MOCK_ACTIVITIES: Activity[] = [
 const getActivityIcon = (type: ActivityType) => {
     switch (type) {
         case "TASK_COMPLETED": return <CheckCircle2 className="size-4 text-green-500" />;
-        case "TASK_CREATED": return <PlusCircle className="size-4 text-blue-700 dark:text-blue-400" />;
-        case "PROJECT_MEMBER_ADDED": return <UserPlus className="size-4 text-purple-700 dark:text-purple-400" />;
+        case "TASK_CREATED": return <PlusCircle className="size-4 text-primary" />;
+        case "PROJECT_MEMBER_ADDED": return <UserPlus className="size-4 text-primary" />;
         case "PROJECT_MILESTONE": return <Trophy className="size-4 text-yellow-500" />;
-        case "TASK_UPDATED": return <Clock className="size-4 text-orange-800 dark:text-orange-400" />;
+        case "TASK_UPDATED": return <Clock className="size-4 text-amber-800 dark:text-amber-400" />;
         case "COMMUNITY_POST": return <Users className="size-4 text-primary" />;
         default: return <Clock className="size-4 text-muted-foreground" />;
     }
@@ -162,10 +162,10 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
             <div className="py-6 border-b border-border bg-transparent px-8">
                 <div className="flex items-center justify-between mb-8">
                     <div className="flex flex-col gap-1">
-                        <h2 className="text-xl font-bold font-mono uppercase tracking-tight">Atividade do Workspace</h2>
-                        <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Acompanhamento de Fluxo em Tempo Real</p>
+                        <h2 className="text-xl font-bold font-mono tracking-tight">Atividade do Workspace</h2>
+                        <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">Acompanhamento de Fluxo em Tempo Real</p>
                     </div>
-                    <Badge variant="secondary" className="font-mono text-[11px] uppercase bg-primary/10 text-primary border-primary/20 animate-pulse px-3 py-1">Ao vivo</Badge>
+                    <Badge variant="secondary" className="font-mono text-[11px] bg-primary/10 text-primary border-primary/20 animate-pulse px-3 py-1">Ao vivo</Badge>
                 </div>
 
                 {/* Stories/Status Row */}
@@ -183,7 +183,7 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                     </div>
                                     <Avatar className="size-full">
                                         <AvatarImage src={`https://i.pravatar.cc/100?u=${currentUser.id}`} />
-                                        <AvatarFallback className="text-xs font-black">{currentUser.name?.[0] ?? "U"}</AvatarFallback>
+                                        <AvatarFallback className="text-xs font-semibold">{currentUser.name?.[0] ?? "U"}</AvatarFallback>
                                     </Avatar>
                                 </button>
                             ) : (
@@ -193,7 +193,7 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                     </div>
                                 </Link>
                             )}
-                            <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground text-center leading-tight w-full truncate">
+                            <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground text-center leading-tight w-full truncate">
                                 {myStatus ? "Você" : "Seu Status"}
                             </span>
                         </div>
@@ -208,10 +208,10 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                     <div className="absolute -top-0.5 -right-0.5 size-3 rounded-full bg-emerald-500 border-2 border-background z-10 animate-pulse" />
                                     <Avatar className="size-full">
                                         <AvatarImage src={`https://i.pravatar.cc/100?u=${status.userId}`} />
-                                        <AvatarFallback className="text-xs font-black">{status.userName[0]}</AvatarFallback>
+                                        <AvatarFallback className="text-xs font-semibold">{status.userName[0]}</AvatarFallback>
                                     </Avatar>
                                 </button>
-                                <span className="text-[11px] font-bold uppercase tracking-wider text-center leading-tight w-full truncate">
+                                <span className="text-[11px] font-bold text-center leading-tight w-full truncate">
                                     {status.userName.split(' ')[0]}
                                 </span>
                             </div>
@@ -240,23 +240,23 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex items-center gap-2 flex-wrap mb-1">
-                                                    <p className="text-xs font-black uppercase tracking-tight text-foreground">
+                                                    <p className="text-xs font-semibold tracking-tight text-foreground">
                                                         {isMe ? "Você está trabalhando em:" : `${s.userName.split(' ')[0]} está trabalhando em:`}
                                                     </p>
                                                     <Badge variant="outline" className="text-[11px] font-mono px-1.5 border-emerald-500/30 text-emerald-700 dark:text-emerald-400 bg-emerald-500/5">
                                                         há {elapsed}min
                                                     </Badge>
                                                 </div>
-                                                <p className="text-sm font-black tracking-tight text-foreground/90 truncate">{s.taskTitle}</p>
+                                                <p className="text-sm font-semibold tracking-tight text-foreground/90 truncate">{s.taskTitle}</p>
                                                 <div className="flex items-center gap-1.5 mt-1">
                                                     <FolderKanban className="size-3 text-muted-foreground" />
-                                                    <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">{s.projectName}</span>
+                                                    <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">{s.projectName}</span>
                                                 </div>
                                             </div>
                                             {!isMe && (
                                                 <Button
                                                     size="sm"
-                                                    className="h-8 px-3 rounded-xl text-[11px] font-black uppercase tracking-widest gap-1.5 bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/20 shrink-0"
+                                                    className="h-8 px-3 rounded-xl text-[11px] font-semibold gap-1.5 bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/20 shrink-0"
                                                     onClick={() => useAppStore.getState().openConversation({
                                                         id: s.userId,
                                                         type: 'person',
@@ -309,15 +309,15 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                                         <AvatarFallback>{post.userName[0]}</AvatarFallback>
                                                     </Avatar>
                                                     <div className="space-y-0.5">
-                                                        <p className="text-[11px] font-black text-foreground uppercase tracking-tight">{post.userName}</p>
+                                                        <p className="text-[11px] font-semibold text-foreground tracking-tight">{post.userName}</p>
                                                         <div className="flex items-center gap-2">
-                                                            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">
+                                                            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
                                                                 {post.userRole} · {mounted ? formatDistanceToNow(new Date(post.createdAt), { addSuffix: true, locale: ptBR }) : ''}
                                                             </span>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <Badge className="bg-primary/10 text-primary border-primary/20 text-[11px] font-black tracking-widest px-2 py-0.5 rounded-lg shrink-0">
+                                                <Badge className="bg-primary/10 text-primary border-primary/20 text-[11px] font-semibold px-2 py-0.5 rounded-lg shrink-0">
                                                     {post.communityEmoji} {post.communityName}
                                                 </Badge>
                                             </div>
@@ -358,7 +358,7 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                                             )}
                                                             {post.mediaUrls!.length > 4 && idx === 3 && (
                                                                 <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-                                                                    <span className="text-white text-xl font-black">+{post.mediaUrls!.length - 4}</span>
+                                                                    <span className="text-white text-xl font-semibold">+{post.mediaUrls!.length - 4}</span>
                                                                 </div>
                                                             )}
                                                         </div>
@@ -367,11 +367,11 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                             )}
 
                                             <div className="flex items-center gap-1 pt-1 border-t border-primary/10 mt-2">
-                                                <Button variant="ghost" size="icon-xs" className="h-7 w-auto px-2 gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground hover:text-primary">
+                                                <Button variant="ghost" size="icon-xs" className="h-7 w-auto px-2 gap-1.5 text-[11px] font-bold text-muted-foreground hover:text-primary">
                                                     <ThumbsUp className="size-3" />
                                                     {post.likesCount > 0 ? post.likesCount : 'Curtir'}
                                                 </Button>
-                                                <Button variant="ghost" size="icon-xs" className="h-7 w-auto px-2 gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground hover:text-primary">
+                                                <Button variant="ghost" size="icon-xs" className="h-7 w-auto px-2 gap-1.5 text-[11px] font-bold text-muted-foreground hover:text-primary">
                                                     <MessageSquare className="size-3" />
                                                     {post.commentsCount > 0 ? post.commentsCount : 'Comentar'}
                                                 </Button>
@@ -400,9 +400,9 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                                     <AvatarFallback>{activity.user?.name[0]}</AvatarFallback>
                                                 </Avatar>
                                                 <div className="space-y-0.5">
-                                                    <p className="text-[11px] font-black text-foreground uppercase tracking-tight">{activity.user?.name}</p>
+                                                    <p className="text-[11px] font-semibold text-foreground tracking-tight">{activity.user?.name}</p>
                                                     <div className="flex items-center gap-2">
-                                                        <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">
+                                                        <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
                                                             {activity.user?.role ?? ''} · {mounted ? formatDistanceToNow(new Date(activity.createdAt), { addSuffix: true, locale: ptBR }) : ''}
                                                         </span>
                                                     </div>
@@ -410,10 +410,10 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                             </div>
 
                                             {(activity.type as string) === 'DEPLOY' && (
-                                                <Badge className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20 text-[11px] font-black tracking-widest px-2 py-0.5 rounded-lg">NOVO DEPLOY</Badge>
+                                                <Badge className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20 text-[11px] font-semibold px-2 py-0.5 rounded-lg">NOVO DEPLOY</Badge>
                                             )}
                                             {(activity.type as string) === 'BUG_FIX' && (
-                                                <Badge className="bg-amber-500/10 text-amber-800 dark:text-amber-400 border-amber-500/20 text-[11px] font-black tracking-widest px-2 py-0.5 rounded-lg">BUG CORRIGIDO</Badge>
+                                                <Badge className="bg-amber-500/10 text-amber-800 dark:text-amber-400 border-amber-500/20 text-[11px] font-semibold px-2 py-0.5 rounded-lg">BUG CORRIGIDO</Badge>
                                             )}
                                         </div>
 
@@ -428,8 +428,8 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                                         <Rocket className="size-4" />
                                                     </div>
                                                     <div>
-                                                        <p className="text-[11px] font-black font-mono uppercase text-foreground">v2.4.0-production-build</p>
-                                                        <p className="text-[11px] font-bold text-muted-foreground uppercase">Pipeline finalizado com sucesso</p>
+                                                        <p className="text-[11px] font-semibold font-mono text-foreground">v2.4.0-production-build</p>
+                                                        <p className="text-[11px] font-bold text-muted-foreground">Pipeline finalizado com sucesso</p>
                                                     </div>
                                                 </div>
                                                 <ArrowUpRight className="size-4 text-muted-foreground opacity-0 group-hover/deploy:opacity-100 transition-all" />
@@ -439,25 +439,25 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                         {(activity.type as string) === 'BUG_FIX' && (
                                             <div className="mt-4 ml-11 grid grid-cols-2 gap-4">
                                                 <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/10 text-center space-y-1">
-                                                    <p className="text-xl font-black font-mono text-emerald-700 dark:text-emerald-400">428</p>
-                                                    <p className="text-[11px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Testes Passados</p>
+                                                    <p className="text-xl font-semibold font-mono text-emerald-700 dark:text-emerald-400">428</p>
+                                                    <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-emerald-700 dark:text-emerald-400">Testes Passados</p>
                                                 </div>
                                                 <div className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/10 text-center space-y-1">
-                                                    <p className="text-xl font-black font-mono text-amber-800 dark:text-amber-400">0</p>
-                                                    <p className="text-[11px] font-black uppercase tracking-widest text-amber-800 dark:text-amber-400">Bugs Críticos</p>
+                                                    <p className="text-xl font-semibold font-mono text-amber-800 dark:text-amber-400">0</p>
+                                                    <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-amber-800 dark:text-amber-400">Bugs Críticos</p>
                                                 </div>
                                             </div>
                                         )}
 
                                         <div className="flex items-center gap-1 pt-1 border-t border-border/50 mt-2">
-                                            <Button variant="ghost" size="icon-xs" className="h-7 w-auto px-2 gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground hover:text-primary">
+                                            <Button variant="ghost" size="icon-xs" className="h-7 w-auto px-2 gap-1.5 text-[11px] font-bold text-muted-foreground hover:text-primary">
                                                 <ThumbsUp className="size-3" />
                                                 Curtir
                                             </Button>
                                             <Button
                                                 variant="ghost"
                                                 size="icon-xs"
-                                                className="h-7 w-auto px-2 gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground hover:text-primary"
+                                                className="h-7 w-auto px-2 gap-1.5 text-[11px] font-bold text-muted-foreground hover:text-primary"
                                                 onClick={() => useAppStore.getState().openConversation({
                                                     id: activity.user?.id,
                                                     type: 'person',

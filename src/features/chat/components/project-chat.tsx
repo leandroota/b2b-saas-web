@@ -92,13 +92,13 @@ export function ProjectChat() {
                         <Hash className="size-4" />
                     </div>
                     <div>
-                        <h3 className="text-sm font-bold font-mono tracking-tight flex items-center gap-1.5 uppercase">
+                        <h3 className="text-sm font-bold font-mono tracking-tight flex items-center gap-1.5">
                             Geral
                             <ChevronDown className="size-3 text-muted-foreground" />
                         </h3>
                         <div className="flex items-center gap-1.5">
                             <div className="size-1.5 rounded-full bg-green-500 animate-pulse" />
-                            <span className="text-[11px] text-muted-foreground font-medium uppercase tracking-wider">3 ativos</span>
+                            <span className="text-[11px] text-muted-foreground font-medium uppercase tracking-[0.1em]">3 ativos</span>
                         </div>
                     </div>
                 </div>
@@ -145,7 +145,7 @@ export function ProjectChat() {
                                 )}>
                                     {showAvatar && (
                                         <div className="flex items-center gap-2 mb-0.5">
-                                            <span className="text-[11px] font-bold font-mono uppercase tracking-wide text-foreground/80">
+                                            <span className="text-[11px] font-bold font-mono text-foreground/80">
                                                 {message.senderName}
                                             </span>
                                             <span className="text-[11px] text-muted-foreground font-mono">
@@ -214,7 +214,7 @@ export function ProjectChat() {
                         </Button>
                     </div>
                 </div>
-                <p className="text-[11px] text-muted-foreground mt-2 px-1 text-center font-medium uppercase tracking-[0.05em]">
+                <p className="text-[11px] text-muted-foreground mt-2 px-1 text-center font-medium tracking-[0.05em]">
                     Pressione <span className="font-mono bg-muted px-1 rounded">Enter</span> para enviar
                 </p>
             </div>

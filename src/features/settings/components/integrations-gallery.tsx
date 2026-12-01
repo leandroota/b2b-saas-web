@@ -97,7 +97,7 @@ export function IntegrationsGallery() {
                                 <div className="space-y-1">
                                     <div className="flex items-center gap-2">
                                         <CardTitle className="text-base font-bold">{item.name}</CardTitle>
-                                        <Badge variant="outline" className="text-[11px] uppercase font-mono py-0 h-4 border-muted-foreground/20 text-muted-foreground">
+                                        <Badge variant="outline" className="text-[11px] font-mono py-0 h-4 border-muted-foreground/20 text-muted-foreground">
                                             {item.category}
                                         </Badge>
                                     </div>
@@ -108,15 +108,15 @@ export function IntegrationsGallery() {
                             </div>
                             <div className="flex flex-col items-end gap-2">
                                 {item.status === "connected" ? (
-                                    <Badge className="bg-emerald-500 text-white border-0 text-[11px] font-bold uppercase tracking-widest px-2">
+                                    <Badge className="bg-emerald-500 text-white border-0 text-[11px] font-bold px-2">
                                         Conectado
                                     </Badge>
                                 ) : item.status === "pending" ? (
-                                    <Badge className="bg-orange-500 text-white border-0 text-[11px] font-bold uppercase tracking-widest px-2 animate-pulse">
+                                    <Badge className="bg-amber-500 text-white border-0 text-[11px] font-bold px-2 animate-pulse">
                                         Configuração Pendente
                                     </Badge>
                                 ) : (
-                                    <Badge variant="secondary" className="text-[11px] font-bold uppercase tracking-widest px-2">
+                                    <Badge variant="secondary" className="text-[11px] font-bold px-2">
                                         Não Conectado
                                     </Badge>
                                 )}
@@ -125,7 +125,7 @@ export function IntegrationsGallery() {
                         <CardContent className="px-6 pb-6">
                             <div className="flex items-center gap-3 text-[11px] font-mono text-muted-foreground bg-muted/20 p-2.5 rounded-lg border border-border/50">
                                 <Zap className="size-3 text-primary" />
-                                <span className="uppercase tracking-widest">
+                                <span className="">
                                     {item.id === "github" ? "Webhooks + REST API 2.0" : "OAuth 2.0 + Real-time Sync"}
                                 </span>
                             </div>
@@ -137,7 +137,7 @@ export function IntegrationsGallery() {
                             <Button
                                 variant={item.status === "connected" ? "outline" : "default"}
                                 size="sm"
-                                className="h-8 min-w-[100px] font-bold uppercase text-[11px] tracking-widest"
+                                className="h-8 min-w-[100px] font-bold text-[11px]"
                                 onClick={() => handleToggle(item.id)}
                                 disabled={connectingId === item.id || item.status === "pending"}
                             >
@@ -155,12 +155,12 @@ export function IntegrationsGallery() {
                     <Webhook className="size-8 text-primary" />
                 </div>
                 <div className="space-y-2">
-                    <h3 className="text-lg font-mono font-bold uppercase tracking-widest">Webhook Playground</h3>
+                    <h3 className="text-lg font-mono font-bold">Webhook Playground</h3>
                     <p className="text-sm text-muted-foreground max-w-lg mx-auto">
                         Crie endpoints personalizados para receber dados de qualquer ferramenta externa ou envie disparos automáticos para APIs customizadas.
                     </p>
                 </div>
-                <Button variant="outline" className="gap-2 font-mono text-[11px] font-bold uppercase tracking-widest px-8">
+                <Button variant="outline" className="gap-2 font-mono text-[11px] font-bold px-8">
                     Abrir Configurador de Webhooks <ArrowRight className="size-4" />
                 </Button>
             </div>

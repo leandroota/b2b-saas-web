@@ -146,18 +146,18 @@ export default function ProjectPage() {
                                         <DropdownMenu>
                                             <DropdownMenuTrigger className="h-auto p-0 hover:bg-transparent group outline-none border-none ring-0 focus:ring-0">
                                                 <div className="flex items-center gap-2">
-                                                    <h1 className="text-3xl font-black font-mono tracking-tighter uppercase group-hover:text-primary transition-colors">{projectData.name}</h1>
+                                                    <h1 className="text-3xl font-bold font-mono tracking-tighter group-hover:text-primary transition-colors">{projectData.name}</h1>
                                                     <ChevronDown className="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
                                                 </div>
                                             </DropdownMenuTrigger>
                                             <DropdownMenuContent className="w-80 rounded-2xl border-border/50 bg-card/90 backdrop-blur-xl shadow-2xl p-2 select-none" align="start">
                                                 <div className="px-3 py-2 border-b border-border/50 mb-1 flex items-center justify-between">
-                                                    <span className="text-[11px] font-black uppercase text-muted-foreground tracking-widest">Alternar Contexto</span>
+                                                    <span className="text-[11px] font-semibold uppercase text-muted-foreground tracking-[0.1em]">Alternar Contexto</span>
                                                     <Badge variant="secondary" className="text-[11px] h-4">Alpha v1.2</Badge>
                                                 </div>
                                                 <DropdownMenuItem
                                                     onClick={() => router.push('/')}
-                                                    className="rounded-xl py-3 gap-3 cursor-pointer group hover:bg-primary/10 transition-all font-bold text-xs uppercase tracking-tight"
+                                                    className="rounded-xl py-3 gap-3 cursor-pointer group hover:bg-primary/10 transition-all font-bold text-xs tracking-tight"
                                                 >
                                                     <LayoutDashboard className="size-4 text-primary group-hover:scale-110 transition-transform" />
                                                     Overview Global
@@ -176,21 +176,21 @@ export default function ProjectPage() {
                                                             <FolderKanban className="size-4" />
                                                         </div>
                                                         <div className="flex flex-col">
-                                                            <span className="font-bold text-[11px] uppercase tracking-tighter group-hover:text-primary transition-colors">{proj.name}</span>
-                                                            <span className="text-[11px] text-muted-foreground uppercase font-mono">{proj.status} • Global Context</span>
+                                                            <span className="font-bold text-[11px] tracking-tighter group-hover:text-primary transition-colors">{proj.name}</span>
+                                                            <span className="text-[11px] text-muted-foreground font-mono">{proj.status} • Global Context</span>
                                                         </div>
                                                     </DropdownMenuItem>
                                                 ))}
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                         <Badge variant="outline" className={cn(
-                                            "text-[11px] font-black tracking-widest px-2 h-4 border-primary/20 text-primary font-mono",
+                                            "text-[11px] font-semibold px-2 h-4 border-primary/20 text-primary font-mono",
                                             projectData.status === "Crítico" && "bg-destructive/10 text-destructive border-destructive/20"
                                         )}>
                                             {projectData.status.toUpperCase()}
                                         </Badge>
                                     </div>
-                                    <p className="text-[11px] text-muted-foreground font-black font-mono uppercase tracking-[0.2em] mt-1 italic">
+                                    <p className="text-[11px] text-muted-foreground font-semibold font-mono tracking-[0.2em] mt-1 italic">
                                         {projectData.methodology} • SPRINT ATIVO
                                     </p>
                                 </div>
@@ -212,7 +212,7 @@ export default function ProjectPage() {
                                     <Plus className="size-3 text-muted-foreground" />
                                 </button>
                             </div>
-                            <Button variant="outline" size="sm" className="gap-2 h-9 font-bold text-[11px] uppercase tracking-widest rounded-xl border-border/50">
+                            <Button variant="outline" size="sm" className="gap-2 h-9 font-bold text-[11px] rounded-xl border-border/50">
                                 <Share2 className="size-3.5" />
                                 Compartilhar
                             </Button>
@@ -251,7 +251,7 @@ export default function ProjectPage() {
                                                 <div className="max-w-4xl mx-auto px-8 py-10 space-y-8">
                                                     <div className="flex items-center gap-3 px-4 mb-4">
                                                         <div className="size-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px] shadow-primary" />
-                                                        <h3 className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground">Log de Atividades do Projeto</h3>
+                                                        <h3 className="text-[11px] font-semibold tracking-[0.3em] text-muted-foreground">Log de Atividades do Projeto</h3>
                                                     </div>
                                                     <ActivityFeed />
                                                 </div>
@@ -275,12 +275,12 @@ export default function ProjectPage() {
                                                 <Settings2 className="size-8 text-muted-foreground" />
                                             </div>
                                             <div className="space-y-2">
-                                                <h2 className="text-xl font-black font-mono tracking-tighter uppercase">Em Construção</h2>
-                                                <p className="text-muted-foreground text-[11px] font-medium uppercase tracking-widest max-w-xs mx-auto">
+                                                <h2 className="text-xl font-semibold font-mono tracking-tighter">Em Construção</h2>
+                                                <p className="text-muted-foreground text-[11px] font-medium uppercase tracking-[0.1em] max-w-xs mx-auto">
                                                     O módulo {activeTab} está sendo calibrado para performance máxima.
                                                 </p>
                                             </div>
-                                            <Button variant="secondary" className="font-bold text-[11px] uppercase tracking-widest h-9 px-6 rounded-xl">
+                                            <Button variant="secondary" className="font-bold text-[11px] h-9 px-6 rounded-xl">
                                                 Ver Roadmap
                                             </Button>
                                         </div>
