@@ -61,7 +61,7 @@ function DetailBody({ task, onClose }: { task: Task; onClose: () => void }) {
 
     return (
         <>
-            <SheetHeader>
+            <SheetHeader className="px-5">
                 <span className="text-[13px] font-medium text-muted-foreground">{task.id}</span>
                 <SheetTitle className="sr-only">{task.title}</SheetTitle>
                 <SheetDescription className="sr-only">Detalhes da tarefa {task.id}</SheetDescription>

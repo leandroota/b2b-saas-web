@@ -26,9 +26,9 @@ export function CreateTaskSheet({ open, onOpenChange, projectId, defaultStatus, 
     return (
         <Sheet open={open} onOpenChange={onOpenChange}>
             <SheetContent className="w-full overflow-y-auto border-l border-border bg-card shadow-2xl data-[side=right]:w-full data-[side=right]:sm:max-w-md">
-                <SheetHeader>
-                    <SheetTitle className="font-mono text-xl">Nova tarefa</SheetTitle>
-                    <SheetDescription>Descreva o trabalho e escolha a coluna, a prioridade e quem cuida.</SheetDescription>
+                <SheetHeader className="px-5">
+                    <SheetTitle className="text-[22px] font-bold tracking-tight">Nova tarefa</SheetTitle>
+                    <SheetDescription>Descreva o trabalho e defina status, prioridade e responsável.</SheetDescription>
                 </SheetHeader>
                 <CreateTaskForm
                     projectId={pid}
