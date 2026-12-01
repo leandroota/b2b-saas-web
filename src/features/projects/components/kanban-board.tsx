@@ -217,13 +217,13 @@ export function KanbanBoard({ projectId }: { projectId: string }) {
 
     if (!ready) return <KanbanSkeleton />;
 
-    const chip = "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary";
+    const chip = "inline-flex h-8 items-center gap-1.5 rounded-full border border-transparent px-3.5 text-[13px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary";
 
     return (
         <div className="flex h-full flex-col overflow-hidden">
             <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2 px-4 pb-3 sm:px-8" role="group" aria-label="Filtros do quadro">
                 <div className="flex items-center gap-1.5" role="group" aria-label="Filtrar por pessoa">
-                    <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Pessoa</span>
+                    <span className="mr-1 text-xs font-medium text-muted-foreground">Pessoa</span>
                     {PEOPLE.map((p) => {
                         const on = people.includes(p.id);
                         return (
@@ -245,7 +245,7 @@ export function KanbanBoard({ projectId }: { projectId: string }) {
                     })}
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por prioridade">
-                    <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Prioridade</span>
+                    <span className="mr-1 text-xs font-medium text-muted-foreground">Prioridade</span>
                     {PRIORITIES.map((p) => {
                         const on = priorities.includes(p.id);
                         return (
@@ -254,7 +254,7 @@ export function KanbanBoard({ projectId }: { projectId: string }) {
                                 type="button"
                                 aria-pressed={on}
                                 onClick={() => setPriorities(toggle(priorities, p.id))}
-                                className={cn(chip, on ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background text-foreground/80 hover:bg-muted")}
+                                className={cn(chip, on ? "bg-primary text-primary-foreground" : "bg-muted text-foreground hover:bg-muted/70")}
                             >
                                 {p.label}
                             </button>
@@ -262,15 +262,15 @@ export function KanbanBoard({ projectId }: { projectId: string }) {
                     })}
                 </div>
                 {filtered && (
-                    <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-xs" onClick={() => { setPeople([]); setPriorities([]); }}>
+                    <Button variant="ghost" size="sm" className="h-8 gap-1.5 text-[13px]" onClick={() => { setPeople([]); setPriorities([]); }}>
                         <X className="size-3" /> Limpar filtros
                     </Button>
                 )}
-                <span className="font-mono text-[11px] text-muted-foreground" aria-live="polite">
+                <span className="text-[13px] text-muted-foreground" aria-live="polite">
                     {filtered ? `${visibleCount} de ${projectTasks.length} tarefas` : `${projectTasks.length} tarefas`}
                 </span>
-                <Button size="sm" className="ml-auto h-8 gap-1.5 text-xs font-bold" onClick={() => openCreate("TODO")}>
-                    <Plus className="size-3.5" /> Nova tarefa
+                <Button className="ml-auto px-5" onClick={() => openCreate("TODO")}>
+                    <Plus className="size-4" /> Nova tarefa
                 </Button>
             </div>
 

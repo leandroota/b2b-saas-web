@@ -9,10 +9,10 @@ export const COLUMNS: { id: TaskStatus; label: string }[] = [
 ];
 
 export const PRIORITIES: { id: TaskPriority; label: string; className: string }[] = [
-    { id: "URGENT", label: "Urgente", className: "bg-destructive/10 text-destructive border-destructive/20" },
-    { id: "HIGH", label: "Alta", className: "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20" },
-    { id: "MEDIUM", label: "Média", className: "bg-primary/10 text-primary border-primary/20" },
-    { id: "LOW", label: "Baixa", className: "bg-muted text-muted-foreground border-muted-foreground/20" },
+    { id: "URGENT", label: "Urgente", className: "bg-red-500/10 text-red-700 dark:text-red-400 border-transparent" },
+    { id: "HIGH", label: "Alta", className: "bg-amber-500/10 text-amber-800 dark:text-amber-400 border-transparent" },
+    { id: "MEDIUM", label: "Média", className: "bg-primary/10 text-primary border-transparent" },
+    { id: "LOW", label: "Baixa", className: "bg-muted text-muted-foreground border-transparent" },
 ];
 
 // Pessoas fictícias do workspace de exemplo

@@ -133,31 +133,31 @@ export default function ProjectPage() {
                 <motion.header
                     initial={{ y: -20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    className="shrink-0 border-b border-border/50 bg-card/30 backdrop-blur-md px-8 py-6 z-20"
+                    className="shrink-0 border-b border-border/50 bg-card/30 backdrop-blur-md px-4 sm:px-8 py-5 z-20"
                 >
-                    <div className="flex items-start justify-between">
-                        <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-4">
+                        <div className="min-w-0">
                             <div className="flex items-center gap-4">
-                                <div className="size-10 rounded-xl bg-primary flex items-center justify-center shadow-sm">
-                                    <Users className="size-5 text-white" />
+                                <div className="hidden sm:flex size-11 shrink-0 rounded-2xl bg-primary/10 items-center justify-center">
+                                    <Users className="size-5 text-primary" />
                                 </div>
-                                <div className="flex flex-col">
-                                    <div className="flex items-center gap-3">
+                                <div className="flex min-w-0 flex-col">
+                                    <div className="flex min-w-0 items-center gap-3">
                                         <DropdownMenu>
                                             <DropdownMenuTrigger className="h-auto p-0 hover:bg-transparent group outline-none border-none ring-0 focus:ring-0">
                                                 <div className="flex items-center gap-2">
-                                                    <h1 className="text-3xl font-bold font-mono tracking-tighter group-hover:text-primary transition-colors">{projectData.name}</h1>
+                                                    <h1 className="truncate text-[28px] font-bold leading-tight tracking-tight group-hover:text-primary transition-colors">{projectData.name}</h1>
                                                     <ChevronDown className="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
                                                 </div>
                                             </DropdownMenuTrigger>
                                             <DropdownMenuContent className="w-80 rounded-2xl border-border/50 bg-card/90 backdrop-blur-xl shadow-2xl p-2 select-none" align="start">
                                                 <div className="px-3 py-2 border-b border-border/50 mb-1 flex items-center justify-between">
-                                                    <span className="text-[11px] font-semibold uppercase text-muted-foreground tracking-[0.04em]">Alternar Contexto</span>
-                                                    <Badge variant="secondary" className="text-[11px] h-4">Alpha v1.2</Badge>
+                                                    <span className="text-xs font-medium text-muted-foreground">Alternar projeto</span>
+                                                    <Badge variant="secondary">Alpha v1.2</Badge>
                                                 </div>
                                                 <DropdownMenuItem
                                                     onClick={() => router.push('/')}
-                                                    className="rounded-xl py-3 gap-3 cursor-pointer group hover:bg-primary/10 transition-all font-bold text-xs tracking-tight"
+                                                    className="rounded-xl py-3 gap-3 cursor-pointer group hover:bg-primary/10 transition-all text-sm font-medium"
                                                 >
                                                     <LayoutDashboard className="size-4 text-primary group-hover:scale-110 transition-transform" />
                                                     Overview Global
@@ -176,32 +176,32 @@ export default function ProjectPage() {
                                                             <FolderKanban className="size-4" />
                                                         </div>
                                                         <div className="flex flex-col">
-                                                            <span className="font-bold text-[11px] tracking-tighter group-hover:text-primary transition-colors">{proj.name}</span>
-                                                            <span className="text-[11px] text-muted-foreground font-mono">{proj.status} • Global Context</span>
+                                                            <span className="text-sm font-medium group-hover:text-primary transition-colors">{proj.name}</span>
+                                                            <span className="text-xs text-muted-foreground">{proj.status}</span>
                                                         </div>
                                                     </DropdownMenuItem>
                                                 ))}
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                         <Badge variant="outline" className={cn(
-                                            "text-[11px] font-semibold px-2 h-4 border-primary/20 text-primary font-mono",
-                                            projectData.status === "Crítico" && "bg-destructive/10 text-destructive border-destructive/20"
+                                            "hidden shrink-0 border-transparent bg-primary/10 text-primary sm:inline-flex",
+                                            projectData.status === "Crítico" && "bg-destructive/10 text-destructive"
                                         )}>
-                                            {projectData.status.toUpperCase()}
+                                            {projectData.status}
                                         </Badge>
                                     </div>
-                                    <p className="text-[11px] text-muted-foreground font-semibold font-mono mt-1 italic">
-                                        {projectData.methodology} • SPRINT ATIVO
+                                    <p className="mt-0.5 whitespace-nowrap text-[13px] text-muted-foreground">
+                                        {projectData.methodology.charAt(0) + projectData.methodology.slice(1).toLowerCase()} · Sprint ativo<span className="sm:hidden"> · {projectData.status}</span>
                                     </p>
                                 </div>
-                                <Button variant="ghost" size="icon-xs" className="text-muted-foreground hover:text-yellow-500 transition-colors ml-2">
+                                <Button variant="ghost" size="icon-xs" aria-label="Favoritar projeto" className="text-muted-foreground hover:text-amber-500 transition-colors ml-1 size-8">
                                     <Star className="size-4" />
                                 </Button>
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-3">
-                            <div className="flex -space-x-3 mr-4">
+                        <div className="flex shrink-0 items-center gap-3">
+                            <div className="hidden md:flex -space-x-3 mr-2">
                                 {[1, 2, 3].map((i) => (
                                     <Avatar key={i} className="size-9 border-4 border-background ring-2 ring-transparent hover:ring-primary/20 transition-all cursor-pointer hover:-translate-y-1">
                                         <AvatarImage src={`https://avatar.vercel.sh/${i}`} />
@@ -212,11 +212,11 @@ export default function ProjectPage() {
                                     <Plus className="size-3 text-muted-foreground" />
                                 </button>
                             </div>
-                            <Button variant="outline" size="sm" className="gap-2 h-9 font-bold text-[11px] rounded-xl border-border/50">
-                                <Share2 className="size-3.5" />
-                                Compartilhar
+                            <Button variant="outline" aria-label="Compartilhar" className="gap-2 px-3 sm:px-4">
+                                <Share2 className="size-4" />
+                                <span className="hidden sm:inline">Compartilhar</span>
                             </Button>
-                            <Button variant="secondary" size="icon" className="size-9 rounded-xl">
+                            <Button variant="secondary" size="icon" aria-label="Configurações do projeto" className="size-9">
                                 <Settings2 className="size-4" />
                             </Button>
                         </div>
@@ -299,7 +299,7 @@ export default function ProjectPage() {
             </div>
 
             {/* 3. Right Column Architecture: Integrated Intelligence Cockpit */}
-            <div className="hidden lg:flex h-full overflow-hidden border-l border-border bg-card/5">
+            <div className={cn("hidden h-full overflow-hidden border-l border-border bg-card/5", activeTab !== "kanban" && "xl:flex")}>
                 {/* 3.1 Contextual Insights */}
                 <div className="w-[380px] shrink-0 relative">
                     <ExecutionInsights projectId={id} />
