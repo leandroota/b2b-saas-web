@@ -29,7 +29,7 @@ export function NextTasks() {
                 </div>
                 <div className="space-y-1">
                     <p className="font-bold text-sm uppercase tracking-tight">Tudo em dia!</p>
-                    <p className="text-[10px] text-muted-foreground uppercase font-medium">Não há tarefas urgentes pendentes no momento.</p>
+                    <p className="text-[11px] text-muted-foreground uppercase font-medium">Não há tarefas urgentes pendentes no momento.</p>
                 </div>
             </div>
         );
@@ -40,9 +40,9 @@ export function NextTasks() {
             <div className="flex items-center justify-between px-2">
                 <div className="flex items-center gap-2">
                     <div className="size-2 rounded-full bg-primary animate-pulse" />
-                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Foco Imediato</h3>
+                    <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground">Foco Imediato</h3>
                 </div>
-                <Button variant="link" size="sm" className="h-auto p-0 text-[10px] font-bold uppercase tracking-widest text-primary hover:no-underline">
+                <Button variant="link" size="sm" className="h-auto p-0 text-[11px] font-bold uppercase tracking-widest text-primary hover:no-underline">
                     Ver Tudo
                     <ChevronRight className="size-3 ml-1" />
                 </Button>
@@ -79,13 +79,13 @@ export function NextTasks() {
                                     <Badge
                                         variant="outline"
                                         className={cn(
-                                            "text-[8px] font-black uppercase tracking-widest px-2 h-4",
-                                            isUrgent ? "bg-primary text-white border-transparent" : "border-primary/20 text-primary"
+                                            "text-[11px] font-black uppercase tracking-widest px-2 h-4",
+                                            isUrgent ? "bg-primary text-primary-foreground border-transparent" : "border-primary/20 text-primary"
                                         )}
                                     >
                                         {task.priority}
                                     </Badge>
-                                    <span className="text-[9px] font-bold text-muted-foreground uppercase opacity-60">
+                                    <span className="text-[11px] font-bold text-muted-foreground uppercase opacity-60">
                                         {project?.name}
                                     </span>
                                 </div>
@@ -94,20 +94,20 @@ export function NextTasks() {
                                     <h4 className="font-bold text-xs uppercase leading-tight tracking-tight group-hover:text-primary group-hover:translate-x-1 transition-all duration-300 line-clamp-2">
                                         {task.title}
                                     </h4>
-                                    <p className="text-[9px] text-muted-foreground font-medium uppercase tracking-tighter italic group-hover:translate-x-1 transition-all duration-300">
+                                    <p className="text-[11px] text-muted-foreground font-medium uppercase tracking-tighter italic group-hover:translate-x-1 transition-all duration-300">
                                         Story: {task.story || 'General Execution'}
                                     </p>
                                 </div>
 
                                 <div className="flex items-center gap-2 pt-1">
                                     <Clock className="size-3 text-muted-foreground" />
-                                    <span className="text-[10px] font-bold text-muted-foreground">AGORA</span>
+                                    <span className="text-[11px] font-bold text-muted-foreground">AGORA</span>
                                 </div>
                             </div>
 
 
                             {/* Perspective Chevron */}
-                            <div className="absolute right-[-10px] top-1/2 -translate-y-1/2 opacity-0 group-hover:right-4 group-hover:opacity-100 transition-all duration-500 pointer-events-none">
+                            <div className="absolute right-[-10px] top-1/2 -translate-y-1/2 opacity-0 group-hover:right-4 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 transition-all duration-500 pointer-events-none">
                                 <ChevronRight className="size-4 text-primary" />
                             </div>
 

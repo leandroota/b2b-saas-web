@@ -85,7 +85,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                                     <AvatarFallback className="text-xs font-black">{LAST_UNREAD.name[0]}</AvatarFallback>
                                 </Avatar>
                                 {unreadCount > 0 && (
-                                    <span className="absolute -top-0.5 -right-0.5 size-4 rounded-full bg-primary text-white text-[9px] font-black flex items-center justify-center border border-background">
+                                    <span className="absolute -top-0.5 -right-0.5 size-4 rounded-full bg-primary text-primary-foreground text-[11px] font-black flex items-center justify-center border border-background">
                                         {unreadCount}
                                     </span>
                                 )}
@@ -95,7 +95,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                                     <p className="text-xs font-black uppercase tracking-tight truncate group-hover:text-primary transition-colors">
                                         {LAST_UNREAD.name}
                                     </p>
-                                    <span className="text-[10px] text-muted-foreground/50 font-bold shrink-0">{LAST_UNREAD.time}</span>
+                                    <span className="text-[11px] text-muted-foreground font-bold shrink-0">{LAST_UNREAD.time}</span>
                                 </div>
                                 <p className="text-[11px] text-muted-foreground truncate">{LAST_UNREAD.lastMsg}</p>
                             </div>

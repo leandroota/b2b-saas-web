@@ -63,7 +63,7 @@ export function InviteMemberModal({ open, onOpenChange }: InviteMemberModalProps
                     {isSuccess ? (
                         <div className="flex flex-col items-center justify-center py-8 space-y-4 animate-in zoom-in-95 duration-300">
                             <div className="size-16 rounded-full bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
-                                <Check className="size-8 text-emerald-500" />
+                                <Check className="size-8 text-emerald-700 dark:text-emerald-400" />
                             </div>
                             <h3 className="text-lg font-bold">Convite Enviado!</h3>
                             <p className="text-sm text-muted-foreground text-center">Um e-mail de confirmação foi enviado para <br /><strong>{email}</strong>.</p>
@@ -72,10 +72,11 @@ export function InviteMemberModal({ open, onOpenChange }: InviteMemberModalProps
                         <>
                             <div className="space-y-4">
                                 <div className="space-y-2">
-                                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">E-mail do Colaborador</Label>
+                                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">E-mail do Colaborador</Label>
                                     <div className="relative">
                                         <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                                         <Input
+                                            aria-label="exemplo@empresa.com"
                                             placeholder="exemplo@empresa.com"
                                             className="pl-10 bg-background/50 h-11"
                                             value={email}
@@ -85,7 +86,7 @@ export function InviteMemberModal({ open, onOpenChange }: InviteMemberModalProps
                                 </div>
 
                                 <div className="space-y-2">
-                                    <Label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Cargo Inicial</Label>
+                                    <Label className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Cargo Inicial</Label>
                                     <Select value={role} onValueChange={(val) => val && setRole(val)}>
                                         <SelectTrigger className="bg-background/50 h-11">
                                             <SelectValue placeholder="Selecione um cargo" />
@@ -108,11 +109,11 @@ export function InviteMemberModal({ open, onOpenChange }: InviteMemberModalProps
 
                 {!isSuccess && (
                     <DialogFooter className="p-6 bg-muted/30 border-t border-border/50">
-                        <Button variant="ghost" onClick={() => onOpenChange(false)} className="font-bold uppercase text-[10px] tracking-widest">Cancelar</Button>
+                        <Button variant="ghost" onClick={() => onOpenChange(false)} className="font-bold uppercase text-[11px] tracking-widest">Cancelar</Button>
                         <Button
                             disabled={!email || isSending}
                             onClick={handleInvite}
-                            className="font-bold uppercase text-[10px] tracking-widest px-8"
+                            className="font-bold uppercase text-[11px] tracking-widest px-8"
                         >
                             {isSending ? "Enviando..." : "Enviar Convite"}
                         </Button>

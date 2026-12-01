@@ -20,15 +20,15 @@ import { ExecutiveCharts } from "./executive-charts";
 import { HERO_NUMBER } from "./charts/chart-utils";
 
 const healthConfig = {
-    "on-time": { label: "No Prazo",   color: "text-emerald-500", bg: "bg-emerald-500/10 border-emerald-500/20" },
-    "ahead":   { label: "Adiantado",  color: "text-blue-500",    bg: "bg-blue-500/10 border-blue-500/20" },
-    "delayed": { label: "Atrasado",   color: "text-red-500",     bg: "bg-red-500/10 border-red-500/20" },
+    "on-time": { label: "No Prazo",   color: "text-emerald-700 dark:text-emerald-400", bg: "bg-emerald-500/10 border-emerald-500/20" },
+    "ahead":   { label: "Adiantado",  color: "text-blue-700 dark:text-blue-400",    bg: "bg-blue-500/10 border-blue-500/20" },
+    "delayed": { label: "Atrasado",   color: "text-red-700 dark:text-red-400",     bg: "bg-red-500/10 border-red-500/20" },
 };
 
 const priorityConfig = {
-    URGENT: { label: "Urgente", color: "text-red-500",    bg: "bg-red-500/10 border-red-500/20" },
-    HIGH:   { label: "Alta",    color: "text-orange-500", bg: "bg-orange-500/10 border-orange-500/20" },
-    MEDIUM: { label: "Média",   color: "text-blue-500",   bg: "bg-blue-500/10 border-blue-500/20" },
+    URGENT: { label: "Urgente", color: "text-red-700 dark:text-red-400",    bg: "bg-red-500/10 border-red-500/20" },
+    HIGH:   { label: "Alta",    color: "text-orange-800 dark:text-orange-400", bg: "bg-orange-500/10 border-orange-500/20" },
+    MEDIUM: { label: "Média",   color: "text-blue-700 dark:text-blue-400",   bg: "bg-blue-500/10 border-blue-500/20" },
     LOW:    { label: "Baixa",   color: "text-muted-foreground", bg: "bg-muted/30 border-border/40" },
 };
 
@@ -98,7 +98,7 @@ export function ManagementDashboard() {
 
             {/* ─── Page title ─── */}
             <div>
-                <p className="text-[10px] font-black font-mono tracking-[0.2em] uppercase text-primary mb-0.5">Admin · Management Suite</p>
+                <p className="text-[11px] font-black font-mono tracking-[0.2em] uppercase text-primary mb-0.5">Admin · Management Suite</p>
                 <h1 className="text-2xl font-black font-mono tracking-tighter uppercase text-foreground">Visão Executiva</h1>
             </div>
 
@@ -119,7 +119,7 @@ export function ManagementDashboard() {
                         value: criticalTasks.length,
                         sub: `Urgente + Alta prioridade`,
                         icon: AlertTriangle,
-                        accent: "text-red-500",
+                        accent: "text-red-700 dark:text-red-400",
                         bg: "bg-red-500/5 border-red-500/10",
                         alert: criticalTasks.length > 3,
                     },
@@ -128,7 +128,7 @@ export function ManagementDashboard() {
                         value: blockedTasks.length,
                         sub: "tarefas em revisão",
                         icon: Clock,
-                        accent: "text-amber-500",
+                        accent: "text-amber-800 dark:text-amber-400",
                         bg: "bg-amber-500/5 border-amber-500/10",
                         alert: blockedTasks.length > 2,
                     },
@@ -137,7 +137,7 @@ export function ManagementDashboard() {
                         value: teamStatus.length,
                         sub: "membros trabalhando",
                         icon: Radio,
-                        accent: "text-emerald-500",
+                        accent: "text-emerald-700 dark:text-emerald-400",
                         bg: "bg-emerald-500/5 border-emerald-500/10",
                         alert: false,
                     },
@@ -172,7 +172,7 @@ export function ManagementDashboard() {
                 <Card className="xl:col-span-2 border-border/50 bg-card/30">
                     <CardHeader className="px-5 pt-5 pb-3 flex flex-row items-center justify-between space-y-0">
                         <div>
-                            <p className="text-[10px] font-black uppercase tracking-widest text-primary">Monitoramento</p>
+                            <p className="text-[11px] font-black uppercase tracking-widest text-primary">Monitoramento</p>
                             <h2 className="text-sm font-black uppercase tracking-tight">Saúde dos Projetos</h2>
                         </div>
                         {/* Filter pills */}
@@ -182,7 +182,7 @@ export function ManagementDashboard() {
                                     key={f}
                                     onClick={() => setProjectFilter(f)}
                                     className={cn(
-                                        "px-2.5 h-6 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all",
+                                        "px-3 h-8 rounded-lg text-[11px] font-black uppercase tracking-widest transition-all",
                                         projectFilter === f ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"
                                     )}
                                 >
@@ -196,11 +196,11 @@ export function ManagementDashboard() {
                             {/* Table header */}
                             <div className="grid grid-cols-[2fr_1fr_1fr_100px_80px] gap-3 px-3 py-2">
                                 {["Projeto", "Saúde", "Método", "Progresso", ""].map(h => (
-                                    <span key={h} className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">{h}</span>
+                                    <span key={h} className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">{h}</span>
                                 ))}
                             </div>
                             {filteredProjects.length === 0 && (
-                                <p className="text-xs text-muted-foreground/40 text-center py-6 font-bold uppercase tracking-widest">Nenhum projeto</p>
+                                <p className="text-xs text-muted-foreground text-center py-6 font-bold uppercase tracking-widest">Nenhum projeto</p>
                             )}
                             {filteredProjects.map(project => {
                                 const health = healthConfig[project.health];
@@ -219,14 +219,14 @@ export function ManagementDashboard() {
                                             </span>
                                         </div>
                                         {/* Health */}
-                                        <span className={cn("text-[10px] font-bold uppercase tracking-wide flex items-center gap-1", health.color)}>
+                                        <span className={cn("text-[11px] font-bold uppercase tracking-wide flex items-center gap-1", health.color)}>
                                             {project.health === "delayed" && <AlertTriangle className="size-3 shrink-0" />}
                                             {project.health === "ahead" && <TrendingUp className="size-3 shrink-0" />}
                                             {project.health === "on-time" && <CheckCircle2 className="size-3 shrink-0" />}
                                             {health.label}
                                         </span>
                                         {/* Methodology */}
-                                        <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/40">
+                                        <span className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">
                                             {project.methodology ?? "—"}
                                         </span>
                                         {/* Progress */}
@@ -237,14 +237,16 @@ export function ManagementDashboard() {
                                                     style={{ width: `${project.completionRate}%` }}
                                                 />
                                             </div>
-                                            <span className="text-[10px] font-black font-mono shrink-0">{project.completionRate}%</span>
+                                            <span className="text-[11px] font-black font-mono shrink-0">{project.completionRate}%</span>
                                         </div>
                                         {/* Actions */}
-                                        <div className="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                                            <Link href={`/projects/${project.id}`}>
-                                                <button className="size-6 rounded-lg flex items-center justify-center hover:bg-primary/10 text-primary transition-colors">
-                                                    <ExternalLink className="size-3" />
-                                                </button>
+                                        <div className="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">
+                                            <Link
+                                                href={`/projects/${project.id}`}
+                                                aria-label={`Abrir ${project.name}`}
+                                                className="size-8 rounded-lg flex items-center justify-center hover:bg-primary/10 text-primary transition-colors focus-visible:ring-2 focus-visible:ring-primary outline-none"
+                                            >
+                                                <ExternalLink className="size-3.5" />
                                             </Link>
                                         </div>
                                     </div>
@@ -257,15 +259,15 @@ export function ManagementDashboard() {
                 {/* ── Critical Tasks (1/3) ── */}
                 <Card className="border-border/50 bg-card/30 flex flex-col">
                     <CardHeader className="px-5 pt-5 pb-3 space-y-0">
-                        <p className="text-[10px] font-black uppercase tracking-widest text-red-500">Atenção Imediata</p>
+                        <p className="text-[11px] font-black uppercase tracking-widest text-red-700 dark:text-red-400">Atenção Imediata</p>
                         <h2 className="text-sm font-black uppercase tracking-tight">Tarefas Críticas</h2>
-                        <p className="text-[10px] text-muted-foreground/50 font-bold">{topCritical.length} tarefas urgente / alta</p>
+                        <p className="text-[11px] text-muted-foreground font-bold">{topCritical.length} tarefas urgente / alta</p>
                     </CardHeader>
                     <CardContent className="px-5 pb-5 space-y-2 overflow-y-auto scrollbar-hide" style={{ maxHeight: "calc(100% - 88px)" }}>
                         {topCritical.length === 0 && (
                             <div className="flex flex-col items-center py-8 gap-2">
-                                <CheckCircle2 className="size-8 text-emerald-500/40" />
-                                <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground/40">Tudo sob controle</p>
+                                <CheckCircle2 className="size-8 text-emerald-700 dark:text-emerald-400" />
+                                <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Tudo sob controle</p>
                             </div>
                         )}
                         {topCritical.map(task => {
@@ -275,10 +277,10 @@ export function ManagementDashboard() {
                             return (
                                 <div key={task.id} className="p-3 rounded-xl border border-border/40 bg-background/40 hover:border-primary/20 transition-all group space-y-2">
                                     <div className="flex items-center justify-between gap-2">
-                                        <Badge variant="outline" className={cn("text-[9px] font-black uppercase h-5 px-2 border", prio.bg, prio.color)}>
+                                        <Badge variant="outline" className={cn("text-[11px] font-black uppercase h-5 px-2 border", prio.bg, prio.color)}>
                                             {prio.label}
                                         </Badge>
-                                        <span className="text-[9px] font-bold text-muted-foreground/40 uppercase tracking-widest truncate">
+                                        <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest truncate">
                                             {proj?.name ?? "—"}
                                         </span>
                                     </div>
@@ -291,19 +293,19 @@ export function ManagementDashboard() {
                                             <>
                                                 <Avatar className="size-4 shrink-0">
                                                     <AvatarImage src={`https://i.pravatar.cc/100?u=${assignee.id}`} />
-                                                    <AvatarFallback className="text-[8px] font-black">{assignee.name[0]}</AvatarFallback>
+                                                    <AvatarFallback className="text-[11px] font-black">{assignee.name[0]}</AvatarFallback>
                                                 </Avatar>
-                                                <span className="text-[10px] font-bold text-muted-foreground/70 truncate">{assignee.name}</span>
+                                                <span className="text-[11px] font-bold text-muted-foreground truncate">{assignee.name}</span>
                                             </>
                                         ) : (
-                                            <Badge variant="outline" className="text-[9px] font-black uppercase border-amber-500/30 text-amber-500 bg-amber-500/10 h-4 px-1.5">
+                                            <Badge variant="outline" className="text-[11px] font-black uppercase border-amber-500/30 text-amber-800 dark:text-amber-400 bg-amber-500/10 h-4 px-1.5">
                                                 Sem Responsável
                                             </Badge>
                                         )}
                                     </div>
                                     <div className="flex items-center gap-2 pt-1">
                                         <Link href={`/projects/${task.projectId}`} className="flex-1">
-                                            <button className="w-full h-7 rounded-lg border border-border/50 text-[10px] font-black uppercase tracking-widest hover:bg-muted/40 hover:border-primary/20 transition-all flex items-center justify-center gap-1">
+                                            <button className="w-full h-8 rounded-lg border border-border/50 text-[11px] font-black uppercase tracking-widest hover:bg-muted/40 hover:border-primary/20 transition-all flex items-center justify-center gap-1">
                                                 <ExternalLink className="size-3" />
                                                 Ver Tarefa
                                             </button>
@@ -313,7 +315,7 @@ export function ManagementDashboard() {
                                                 const member = assignee ? teamStatus.find(m => m.userId === assignee.id) : undefined;
                                                 member ? handleChatWith(member) : openMessaging();
                                             }}
-                                            className="h-7 px-3 rounded-lg border border-border/50 text-[10px] font-black uppercase tracking-widest hover:bg-primary/10 hover:border-primary/20 text-primary transition-all flex items-center gap-1"
+                                            className="h-8 px-3 rounded-lg border border-border/50 text-[11px] font-black uppercase tracking-widest hover:bg-primary/10 hover:border-primary/20 text-primary transition-all flex items-center gap-1"
                                         >
                                             <MessageSquare className="size-3" />
                                             Chat
@@ -333,17 +335,17 @@ export function ManagementDashboard() {
                 <Card className="border-border/50 bg-card/30">
                     <CardHeader className="px-5 pt-5 pb-3 space-y-0 flex flex-row items-center justify-between">
                         <div>
-                            <p className="text-[10px] font-black uppercase tracking-widest text-emerald-500">Tempo Real</p>
+                            <p className="text-[11px] font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Tempo Real</p>
                             <h2 className="text-sm font-black uppercase tracking-tight">Time em Ação</h2>
                         </div>
                         <div className="flex items-center gap-1.5">
                             <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                            <span className="text-[10px] font-bold text-emerald-500 uppercase tracking-widest">{teamStatus.length} ativos</span>
+                            <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-widest">{teamStatus.length} ativos</span>
                         </div>
                     </CardHeader>
                     <CardContent className="px-5 pb-5 space-y-2">
                         {teamStatus.length === 0 && (
-                            <p className="text-xs text-muted-foreground/40 text-center py-6 font-bold uppercase tracking-widest">Nenhum membro ativo</p>
+                            <p className="text-xs text-muted-foreground text-center py-6 font-bold uppercase tracking-widest">Nenhum membro ativo</p>
                         )}
                         {teamStatus.map(member => {
                             const elapsed = formatDistanceToNow(new Date(member.startedAt), { locale: ptBR, addSuffix: false });
@@ -358,13 +360,13 @@ export function ManagementDashboard() {
                                     </div>
                                     <div className="min-w-0 flex-1">
                                         <p className="text-xs font-black uppercase tracking-tight truncate">{member.userName}</p>
-                                        <p className="text-[10px] text-muted-foreground/60 font-bold truncate">{member.taskTitle}</p>
-                                        <p className="text-[9px] text-muted-foreground/40 font-bold uppercase tracking-widest">{member.projectName} · {elapsed}</p>
+                                        <p className="text-[11px] text-muted-foreground font-bold truncate">{member.taskTitle}</p>
+                                        <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-widest">{member.projectName} · {elapsed}</p>
                                     </div>
-                                    <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+                                    <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity shrink-0">
                                         <button
                                             onClick={() => handleChatWith(member)}
-                                            className="size-7 rounded-lg border border-border/50 flex items-center justify-center hover:bg-primary/10 hover:border-primary/20 text-primary transition-all"
+                                            aria-label="Abrir chat" className="size-8 rounded-lg border border-border/50 flex items-center justify-center hover:bg-primary/10 hover:border-primary/20 text-primary transition-all"
                                             title="Abrir chat"
                                         >
                                             <MessageSquare className="size-3.5" />
@@ -379,7 +381,7 @@ export function ManagementDashboard() {
                 {/* ── Quick Post to Mural ── */}
                 <Card className="border-border/50 bg-card/30">
                     <CardHeader className="px-5 pt-5 pb-3 space-y-0">
-                        <p className="text-[10px] font-black uppercase tracking-widest text-primary">Comunicação Rápida</p>
+                        <p className="text-[11px] font-black uppercase tracking-widest text-primary">Comunicação Rápida</p>
                         <h2 className="text-sm font-black uppercase tracking-tight">Publicar no Mural</h2>
                     </CardHeader>
                     <CardContent className="px-5 pb-5 space-y-3">
@@ -391,14 +393,15 @@ export function ManagementDashboard() {
                             <textarea
                                 value={postText}
                                 onChange={e => setPostText(e.target.value)}
+                                aria-label="Compartilhe uma atualização com o time..."
                                 placeholder="Compartilhe uma atualização com o time..."
-                                className="flex-1 min-h-[100px] resize-none rounded-xl border border-border/50 bg-background/50 p-3 text-xs font-medium placeholder:text-muted-foreground/30 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/30 transition-all"
+                                className="flex-1 min-h-[100px] resize-none rounded-xl border border-border/50 bg-background/50 p-3 text-xs font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/30 transition-all"
                             />
                         </div>
 
                         <div className="flex items-center justify-between gap-3">
                             <div className="flex items-center gap-2">
-                                <button className="flex items-center gap-1.5 h-7 px-3 rounded-xl border border-border/50 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:border-primary/20 hover:text-primary transition-all">
+                                <button className="flex items-center gap-1.5 h-8 px-3 rounded-xl border border-border/50 text-[11px] font-black uppercase tracking-widest text-muted-foreground hover:border-primary/20 hover:text-primary transition-all">
                                     <Users className="size-3" />
                                     Todo o Time
                                     <ChevronDown className="size-3" />
@@ -411,7 +414,7 @@ export function ManagementDashboard() {
                                         initial={{ opacity: 0, scale: 0.9 }}
                                         animate={{ opacity: 1, scale: 1 }}
                                         exit={{ opacity: 0 }}
-                                        className="flex items-center gap-1.5 text-emerald-500 text-[10px] font-black uppercase tracking-widest"
+                                        className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 text-[11px] font-black uppercase tracking-widest"
                                     >
                                         <CheckCircle2 className="size-4" />
                                         Publicado!
@@ -421,7 +424,7 @@ export function ManagementDashboard() {
                                         key="btn"
                                         onClick={handleSendPost}
                                         disabled={!postText.trim()}
-                                        className="flex items-center gap-2 h-8 px-4 rounded-xl bg-primary text-primary-foreground text-[10px] font-black uppercase tracking-widest hover:bg-primary/90 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                                        className="flex items-center gap-2 h-8 px-4 rounded-xl bg-primary text-primary-foreground text-[11px] font-black uppercase tracking-widest hover:bg-primary/90 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
                                     >
                                         <Send className="size-3" />
                                         Publicar
@@ -432,22 +435,22 @@ export function ManagementDashboard() {
 
                         {/* Quick shortcuts */}
                         <div className="pt-2 border-t border-border/40 flex items-center gap-2 flex-wrap">
-                            <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground/30">Ações rápidas:</span>
+                            <span className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">Ações rápidas:</span>
                             <button
                                 onClick={() => openMessaging()}
-                                className="flex items-center gap-1.5 h-6 px-2.5 rounded-lg bg-muted/40 text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
+                                className="flex items-center gap-1.5 h-8 px-3 rounded-lg bg-muted/40 text-[11px] font-black uppercase tracking-widest text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
                             >
                                 <MessagesSquare className="size-3" />
                                 Abrir Chat
                             </button>
                             <Link href="/communities">
-                                <button className="flex items-center gap-1.5 h-6 px-2.5 rounded-lg bg-muted/40 text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all">
+                                <button className="flex items-center gap-1.5 h-8 px-3 rounded-lg bg-muted/40 text-[11px] font-black uppercase tracking-widest text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all">
                                     <Users className="size-3" />
                                     Ver Grupos
                                 </button>
                             </Link>
                             <Link href="/projects">
-                                <button className="flex items-center gap-1.5 h-6 px-2.5 rounded-lg bg-muted/40 text-[9px] font-black uppercase tracking-widest text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all">
+                                <button className="flex items-center gap-1.5 h-8 px-3 rounded-lg bg-muted/40 text-[11px] font-black uppercase tracking-widest text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all">
                                     <FolderKanban className="size-3" />
                                     Projetos
                                 </button>

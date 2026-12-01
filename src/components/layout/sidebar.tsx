@@ -170,9 +170,9 @@ export function Sidebar() {
                                     className="min-w-0 flex-1 text-left"
                                 >
                                     <p className="text-xs font-black uppercase tracking-tight truncate leading-tight">{currentUser.name}</p>
-                                    <p className="text-[10px] font-bold text-muted-foreground/60 uppercase tracking-widest truncate">{currentUser.jobTitle}</p>
+                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest truncate">{currentUser.jobTitle}</p>
                                 </motion.div>
-                                <ChevronRight className="size-3.5 text-muted-foreground/40 shrink-0" />
+                                <ChevronRight className="size-3.5 text-muted-foreground shrink-0" />
                             </DropdownMenuTrigger>
                         ) : (
                             <Tooltip>
@@ -208,7 +208,7 @@ export function Sidebar() {
                                 <div className="min-w-0 flex-1">
                                     <p className="text-sm font-black uppercase tracking-tight truncate">{currentUser.name}</p>
                                     <p className="text-[11px] font-bold text-muted-foreground truncate">{currentUser.jobTitle}</p>
-                                    <p className="text-[10px] text-muted-foreground/50 truncate">{currentUser.email}</p>
+                                    <p className="text-[11px] text-muted-foreground truncate">{currentUser.email}</p>
                                 </div>
                             </div>
 
@@ -220,7 +220,7 @@ export function Sidebar() {
                             >
                                 <UserCircle className="size-4 text-primary" />
                                 Ver Perfil Completo
-                                <ChevronRight className="size-3.5 ml-auto text-muted-foreground/40" />
+                                <ChevronRight className="size-3.5 ml-auto text-muted-foreground" />
                             </DropdownMenuItem>
 
                             <DropdownMenuItem
@@ -229,18 +229,18 @@ export function Sidebar() {
                             >
                                 <Settings className="size-4 text-muted-foreground" />
                                 Configurações
-                                <ChevronRight className="size-3.5 ml-auto text-muted-foreground/40" />
+                                <ChevronRight className="size-3.5 ml-auto text-muted-foreground" />
                             </DropdownMenuItem>
 
                             <DropdownMenuSeparator className="bg-border/50 my-1" />
 
                             <DropdownMenuGroup>
-                                <DropdownMenuLabel className="px-3 py-1 text-[9px] font-black uppercase tracking-widest text-muted-foreground/50">
+                                <DropdownMenuLabel className="px-3 py-1 text-[11px] font-black uppercase tracking-widest text-muted-foreground">
                                     Papel: {currentUser.role}
                                 </DropdownMenuLabel>
                                 <DropdownMenuItem
                                     onClick={() => setUserRole(currentUser.role === 'ADMIN' ? 'MEMBER' : 'ADMIN')}
-                                    className="rounded-xl py-2 gap-3 cursor-pointer font-bold text-[10px] uppercase tracking-wide text-muted-foreground"
+                                    className="rounded-xl py-2 gap-3 cursor-pointer font-bold text-[11px] uppercase tracking-wide text-muted-foreground"
                                 >
                                     <Users className="size-4" />
                                     Trocar para {currentUser.role === 'ADMIN' ? 'Member' : 'Admin'}

@@ -27,7 +27,7 @@ export function TaskListView({ tasks }: TaskListViewProps) {
     const getPriorityColor = (priority: string) => {
         switch (priority) {
             case "URGENT": return "bg-destructive/10 text-destructive border-destructive/20";
-            case "HIGH": return "bg-orange-500/10 text-orange-500 border-orange-500/20";
+            case "HIGH": return "bg-orange-500/10 text-orange-800 dark:text-orange-400 border-orange-500/20";
             case "MEDIUM": return "bg-primary/10 text-primary border-primary/20";
             default: return "bg-muted text-muted-foreground border-muted-foreground/20";
         }
@@ -46,7 +46,7 @@ export function TaskListView({ tasks }: TaskListViewProps) {
     const getStatusColor = (status: string) => {
         switch (status) {
             case "DONE": return "text-green-500";
-            case "REVIEW": return "text-blue-500";
+            case "REVIEW": return "text-blue-700 dark:text-blue-400";
             case "IN_PROGRESS": return "text-primary";
             default: return "text-muted-foreground";
         }
@@ -82,11 +82,11 @@ export function TaskListView({ tasks }: TaskListViewProps) {
                                         </span>
                                         <div className="flex items-center gap-3">
                                             {task.labels.map(label => (
-                                                <span key={label} className="text-[10px] text-muted-foreground font-mono bg-muted px-1.5 py-0.5 rounded leading-none italic">
+                                                <span key={label} className="text-[11px] text-muted-foreground font-mono bg-muted px-1.5 py-0.5 rounded leading-none italic">
                                                     #{label}
                                                 </span>
                                             ))}
-                                            <div className="flex items-center gap-1 text-[10px] text-muted-foreground">
+                                            <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
                                                 <MessageSquare className="size-3" />
                                                 <span>2</span>
                                             </div>
@@ -94,12 +94,12 @@ export function TaskListView({ tasks }: TaskListViewProps) {
                                     </div>
                                 </TableCell>
                                 <TableCell className="text-center">
-                                    <span className={`text-[10px] font-bold font-mono tracking-tight uppercase ${getStatusColor(task.status)}`}>
+                                    <span className={`text-[11px] font-bold font-mono tracking-tight uppercase ${getStatusColor(task.status)}`}>
                                         {task.status.replace("_", " ")}
                                     </span>
                                 </TableCell>
                                 <TableCell className="text-center">
-                                    <Badge variant="outline" className={`text-[9px] px-1.5 py-0 uppercase tracking-widest font-mono border-0 h-5 ${getPriorityColor(task.priority)}`}>
+                                    <Badge variant="outline" className={`text-[11px] px-1.5 py-0 uppercase tracking-widest font-mono border-0 h-5 ${getPriorityColor(task.priority)}`}>
                                         {getPriorityLabel(task.priority)}
                                     </Badge>
                                 </TableCell>
@@ -113,12 +113,12 @@ export function TaskListView({ tasks }: TaskListViewProps) {
                                     <div className="flex justify-end">
                                         <Avatar className="size-7 border border-background shadow-sm ring-1 ring-border/50">
                                             <AvatarImage src={`https://avatar.vercel.sh/${task.assigneeId || 'guest'}`} />
-                                            <AvatarFallback className="text-[9px]">U</AvatarFallback>
+                                            <AvatarFallback className="text-[11px]">U</AvatarFallback>
                                         </Avatar>
                                     </div>
                                 </TableCell>
                                 <TableCell className="text-right px-4">
-                                    <Button variant="ghost" size="icon-xs" className="size-7 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <Button variant="ghost" size="icon-xs" aria-label="Mais ações da tarefa" className="size-8 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">
                                         <MoreHorizontal className="size-4 text-muted-foreground" />
                                     </Button>
                                 </TableCell>

@@ -19,7 +19,7 @@ import { COLUMNS, PEOPLE, PRIORITIES, avatarUrl, personName } from "../lib/kanba
 import type { Task, TaskPriority, TaskStatus } from "../lib/task-schema";
 import { FieldSelect } from "./field-select";
 
-const fieldLabel = "text-[10px] font-bold uppercase tracking-widest text-muted-foreground";
+const fieldLabel = "text-[11px] font-bold uppercase tracking-widest text-muted-foreground";
 
 interface TaskDetailSheetProps {
     taskId: string | null;
@@ -62,7 +62,7 @@ function DetailBody({ task, onClose }: { task: Task; onClose: () => void }) {
     return (
         <>
             <SheetHeader>
-                <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{task.id}</span>
+                <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted-foreground">{task.id}</span>
                 <SheetTitle className="sr-only">{task.title}</SheetTitle>
                 <SheetDescription className="sr-only">Detalhes da tarefa {task.id}</SheetDescription>
                 <Input
@@ -83,6 +83,7 @@ function DetailBody({ task, onClose }: { task: Task; onClose: () => void }) {
                     <Textarea
                         id="d-desc"
                         rows={4}
+                        aria-label="Adicione contexto, links e critérios de pronto…"
                         placeholder="Adicione contexto, links e critérios de pronto…"
                         defaultValue={task.description ?? ""}
                         onBlur={(e) => e.target.value !== (task.description ?? "") && updateBoardTask(task.id, { description: e.target.value })}
@@ -138,7 +139,7 @@ function DetailBody({ task, onClose }: { task: Task; onClose: () => void }) {
                 <section aria-labelledby="d-check" className="space-y-3">
                     <div className="flex items-center justify-between">
                         <h3 id="d-check" className={fieldLabel}>Checklist</h3>
-                        {task.checklist.length > 0 && <span className="font-mono text-[10px] text-muted-foreground">{done}/{task.checklist.length}</span>}
+                        {task.checklist.length > 0 && <span className="font-mono text-[11px] text-muted-foreground">{done}/{task.checklist.length}</span>}
                     </div>
                     {task.checklist.length > 0 && <Progress value={(done / task.checklist.length) * 100} className="h-1" />}
                     <ul className="space-y-1">
@@ -158,7 +159,7 @@ function DetailBody({ task, onClose }: { task: Task; onClose: () => void }) {
                                     variant="ghost"
                                     size="icon-xs"
                                     aria-label={`Remover item ${item.text}`}
-                                    className="opacity-0 focus-visible:opacity-100 group-hover:opacity-100 max-sm:opacity-100"
+                                    className="opacity-0 focus-visible:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 max-sm:opacity-100"
                                     onClick={() => setChecklist(task.checklist.filter((c) => c.id !== item.id))}
                                 >
                                     <X className="size-3" />

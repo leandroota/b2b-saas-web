@@ -46,7 +46,7 @@ export function ProjectAICockpit() {
                         <Sparkles className="size-5 text-primary" />
                         AI Intel
                     </h2>
-                    <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">PM Super-Assistant Flow</p>
+                    <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-widest">PM Super-Assistant Flow</p>
                 </div>
 
                 <div className="space-y-3">
@@ -54,17 +54,17 @@ export function ProjectAICockpit() {
                         <div key={agent.id} className="p-4 rounded-2xl border border-border/50 bg-card/30 hover:bg-card/50 transition-all cursor-pointer group">
                             <div className="flex items-center justify-between mb-2">
                                 <agent.icon className="size-5 text-primary" />
-                                <Badge variant="outline" className="text-[8px] font-black tracking-[0.1em] h-4">
+                                <Badge variant="outline" className="text-[11px] font-black tracking-[0.1em] h-4">
                                     {agent.status}
                                 </Badge>
                             </div>
                             <h3 className="text-xs font-bold font-mono uppercase tracking-tight">{agent.name}</h3>
-                            <p className="text-[10px] text-muted-foreground leading-snug mt-1">{agent.desc}</p>
+                            <p className="text-[11px] text-muted-foreground leading-snug mt-1">{agent.desc}</p>
                         </div>
                     ))}
                 </div>
 
-                <Button variant="outline" className="w-full h-10 rounded-xl border-dashed border-border/60 font-bold text-[10px] uppercase tracking-widest">
+                <Button variant="outline" className="w-full h-10 rounded-xl border-dashed border-border/60 font-bold text-[11px] uppercase tracking-widest">
                     <History className="size-3.5 mr-2" />
                     Histórico de Geração
                 </Button>
@@ -90,6 +90,7 @@ export function ProjectAICockpit() {
                             </div>
                             <div className="p-1.5 bg-background/50 border border-border/50 rounded-2xl flex items-center">
                                 <textarea
+                                    aria-label="Comece a digitar ou arraste um arquivo .txt..."
                                     placeholder="Comece a digitar ou arraste um arquivo .txt..."
                                     className="flex-1 bg-transparent border-none focus:ring-0 text-[13px] p-4 min-h-[120px] resize-none font-mono"
                                 />
@@ -112,7 +113,7 @@ export function ProjectAICockpit() {
                             </div>
                             <div className="space-y-1">
                                 <h3 className="text-xl font-black font-mono tracking-tighter uppercase">Sincronizando Neurônios</h3>
-                                <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest animate-pulse">Extraindo Histórias, Regras e Tasks...</p>
+                                <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-widest animate-pulse">Extraindo Histórias, Regras e Tasks...</p>
                             </div>
                         </div>
                     )}
@@ -125,8 +126,8 @@ export function ProjectAICockpit() {
                                 className="w-full h-full flex flex-col text-left p-8 space-y-6"
                             >
                                 <div className="flex items-center justify-between">
-                                    <Badge className="bg-green-500/10 text-green-500 border-green-500/20 font-black text-[9px] uppercase tracking-widest">Geração Concluída</Badge>
-                                    <Button variant="ghost" size="sm" onClick={() => setOutput(null)} className="h-8 font-bold text-[10px] uppercase">Novo Fluxo</Button>
+                                    <Badge className="bg-green-500/10 text-green-500 border-green-500/20 font-black text-[11px] uppercase tracking-widest">Geração Concluída</Badge>
+                                    <Button variant="ghost" size="sm" onClick={() => setOutput(null)} className="h-8 font-bold text-[11px] uppercase">Novo Fluxo</Button>
                                 </div>
                                 <div className="flex-1 p-6 bg-background rounded-3xl border border-border/50 overflow-hidden flex flex-col">
                                     <div className="flex items-center gap-3 mb-6">
@@ -145,10 +146,10 @@ export function ProjectAICockpit() {
                                         </div>
                                     </ScrollArea>
                                     <div className="pt-6 border-t border-border/40 mt-auto flex items-center gap-4">
-                                        <Button className="flex-1 h-11 rounded-xl bg-primary/10 border border-primary/20 text-primary font-bold text-[10px] uppercase tracking-widest hover:bg-primary/20">
+                                        <Button className="flex-1 h-11 rounded-xl bg-primary/10 border border-primary/20 text-primary font-bold text-[11px] uppercase tracking-widest hover:bg-primary/20">
                                             Vincular ao Backlog
                                         </Button>
-                                        <Button className="flex-1 h-11 rounded-xl bg-primary text-white font-bold text-[10px] uppercase tracking-widest gap-2">
+                                        <Button className="flex-1 h-11 rounded-xl bg-primary text-primary-foreground font-bold text-[11px] uppercase tracking-widest gap-2">
                                             <Plus className="size-3.5" />
                                             Criar Kanban Cards
                                         </Button>

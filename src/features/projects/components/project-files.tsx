@@ -17,9 +17,9 @@ export function ProjectFiles() {
             <div className="flex items-center justify-between">
                 <div className="space-y-1">
                     <h2 className="text-xl font-black font-mono tracking-tighter uppercase">Arquivo de Assets</h2>
-                    <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Documentos, Specs e Media do Projeto</p>
+                    <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-widest">Documentos, Specs e Media do Projeto</p>
                 </div>
-                <Button className="gap-2 font-bold text-[10px] uppercase tracking-widest h-9 px-4">
+                <Button className="gap-2 font-bold text-[11px] uppercase tracking-widest h-9 px-4">
                     <Upload className="size-3.5" />
                     Upload
                 </Button>
@@ -29,6 +29,7 @@ export function ProjectFiles() {
                 <div className="flex-1 relative">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                     <Input
+                        aria-label="Buscar arquivos..."
                         placeholder="Buscar arquivos..."
                         className="pl-10 h-10 bg-card/20 border-border/50 rounded-xl focus-visible:ring-primary/20"
                     />
@@ -55,14 +56,14 @@ export function ProjectFiles() {
                             <div className="size-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-4 border border-primary/20">
                                 {file.type === 'PDF' ? <FileIcon className="size-6" /> : <FileText className="size-6" />}
                             </div>
-                            <Button variant="ghost" size="icon" className="size-8 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+                            <Button variant="ghost" size="icon" className="size-8 rounded-full opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">
                                 <MoreVertical className="size-4" />
                             </Button>
                         </div>
 
                         <div className="space-y-1 relative z-10">
                             <h3 className="font-mono font-bold text-sm truncate uppercase tracking-tight">{file.name}</h3>
-                            <div className="flex items-center gap-3 text-[10px] text-muted-foreground font-medium uppercase tracking-widest">
+                            <div className="flex items-center gap-3 text-[11px] text-muted-foreground font-medium uppercase tracking-widest">
                                 <span>{file.type}</span>
                                 <span>•</span>
                                 <span>{file.size}</span>
@@ -77,7 +78,7 @@ export function ProjectFiles() {
                     <div className="size-10 rounded-full bg-muted/50 flex items-center justify-center group-hover:scale-110 transition-transform">
                         <Plus className="size-5 text-muted-foreground" />
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Adicionar Novo</span>
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Adicionar Novo</span>
                 </button>
             </div>
         </div>

@@ -54,7 +54,7 @@ export function CreateCommunityModal({ open, onOpenChange }: CreateCommunityModa
                         </div>
                         <div>
                             <h2 className="text-sm font-black uppercase tracking-tight">Novo Grupo</h2>
-                            <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">Crie um espaço de interesse compartilhado</p>
+                            <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-wider">Crie um espaço de interesse compartilhado</p>
                         </div>
                     </div>
                 </div>
@@ -62,7 +62,7 @@ export function CreateCommunityModal({ open, onOpenChange }: CreateCommunityModa
                 <form onSubmit={handleSubmit(onSubmit)} className="px-6 py-5 space-y-5">
                     {/* Emoji Picker */}
                     <div className="space-y-2">
-                        <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Ícone</Label>
+                        <Label className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">Ícone</Label>
                         <div className="flex flex-wrap gap-2">
                             {EMOJI_OPTIONS.map((emoji) => (
                                 <button
@@ -83,18 +83,19 @@ export function CreateCommunityModal({ open, onOpenChange }: CreateCommunityModa
 
                     {/* Name */}
                     <div className="space-y-2">
-                        <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Nome do Grupo</Label>
+                        <Label className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">Nome do Grupo</Label>
                         <Input
                             {...register("name")}
+                            aria-label="ex: Psicologia & UX, RPG Lovers..."
                             placeholder="ex: Psicologia & UX, RPG Lovers..."
                             className="rounded-xl bg-muted/30 border-border/50 font-medium text-sm"
                         />
-                        {errors.name && <p className="text-[10px] text-destructive font-bold">{errors.name.message}</p>}
+                        {errors.name && <p className="text-[11px] text-destructive font-bold">{errors.name.message}</p>}
                     </div>
 
                     {/* Category */}
                     <div className="space-y-2">
-                        <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Categoria</Label>
+                        <Label className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">Categoria</Label>
                         <Select onValueChange={(v: string | null) => { if (v) setValue("category", v); }}>
                             <SelectTrigger className="rounded-xl bg-muted/30 border-border/50 font-medium text-sm">
                                 <SelectValue placeholder="Selecione uma categoria" />
@@ -107,18 +108,19 @@ export function CreateCommunityModal({ open, onOpenChange }: CreateCommunityModa
                                 ))}
                             </SelectContent>
                         </Select>
-                        {errors.category && <p className="text-[10px] text-destructive font-bold">{errors.category.message}</p>}
+                        {errors.category && <p className="text-[11px] text-destructive font-bold">{errors.category.message}</p>}
                     </div>
 
                     {/* Description */}
                     <div className="space-y-2">
-                        <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Descrição</Label>
+                        <Label className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">Descrição</Label>
                         <Textarea
                             {...register("description")}
+                            aria-label="Descreva o propósito deste grupo..."
                             placeholder="Descreva o propósito deste grupo..."
                             className="rounded-xl bg-muted/30 border-border/50 font-medium text-sm resize-none min-h-[80px]"
                         />
-                        {errors.description && <p className="text-[10px] text-destructive font-bold">{errors.description.message}</p>}
+                        {errors.description && <p className="text-[11px] text-destructive font-bold">{errors.description.message}</p>}
                     </div>
 
                     {/* Actions */}
@@ -127,13 +129,13 @@ export function CreateCommunityModal({ open, onOpenChange }: CreateCommunityModa
                             type="button"
                             variant="ghost"
                             onClick={() => onOpenChange(false)}
-                            className="h-10 px-5 rounded-xl font-black uppercase text-[10px] tracking-widest"
+                            className="h-10 px-5 rounded-xl font-black uppercase text-[11px] tracking-widest"
                         >
                             Cancelar
                         </Button>
                         <Button
                             type="submit"
-                            className="h-10 px-6 rounded-xl bg-primary hover:bg-primary/90 text-white font-black uppercase text-[10px] tracking-widest shadow-lg shadow-primary/20 active:scale-95 transition-all"
+                            className="h-10 px-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-black uppercase text-[11px] tracking-widest shadow-lg shadow-primary/20 active:scale-95 transition-all"
                         >
                             Criar Grupo
                         </Button>

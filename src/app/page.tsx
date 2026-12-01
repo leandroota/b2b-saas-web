@@ -33,7 +33,7 @@ import { FLAT_AGENDA } from "@/features/communities/lib/agenda-mock";
 // item-title  : text-xs font-bold uppercase tracking-tight       → nome de item (12px)
 // body        : text-xs font-medium leading-relaxed              → corpo legível (12px)
 // meta        : text-[11px] font-bold uppercase tracking-widest  → info suplementar bold (11px)
-// badge       : text-[10px] font-black uppercase tracking-widest → pills/badges curtos (10px)
+// badge       : text-[11px] font-black uppercase tracking-widest → pills/badges curtos (10px)
 // ─────────────────────────────────────────────────────────────────────────────
 
 // ─── Focus Mode View types ────────────────────────────────────────────────────
@@ -56,8 +56,8 @@ function FocusModeView({ tasks, currentUser, toggleFocusMode }: {
     toggleFocusMode: () => void;
 }) {
     const priorityConfig: Record<FocusTask['priority'], { label: string; className: string }> = {
-        URGENT: { label: "Urgente", className: "bg-red-500/15 text-red-500 border-red-500/30" },
-        HIGH:   { label: "Alta",    className: "bg-orange-500/15 text-orange-500 border-orange-500/30" },
+        URGENT: { label: "Urgente", className: "bg-red-500/15 text-red-700 dark:text-red-400 border-red-500/30" },
+        HIGH:   { label: "Alta",    className: "bg-orange-500/15 text-orange-800 dark:text-orange-400 border-orange-500/30" },
         MEDIUM: { label: "Média",   className: "bg-yellow-500/15 text-yellow-500 border-yellow-500/30" },
         LOW:    { label: "Baixa",   className: "bg-muted text-muted-foreground border-border" },
     };
@@ -129,14 +129,14 @@ function FocusModeView({ tasks, currentUser, toggleFocusMode }: {
                                                     <p className="text-[11px] text-muted-foreground mt-0.5 line-clamp-1">{task.story}</p>
                                                 )}
                                                 {task.dueDate && (
-                                                    <p className="text-[10px] text-muted-foreground/60 font-bold uppercase tracking-widest mt-1">
+                                                    <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-widest mt-1">
                                                         Vence {formatDistanceToNow(new Date(task.dueDate), { addSuffix: true, locale: ptBR })}
                                                     </p>
                                                 )}
                                             </div>
                                             <Badge
                                                 variant="outline"
-                                                className={cn("text-[10px] font-black uppercase tracking-widest shrink-0", cfg.className)}
+                                                className={cn("text-[11px] font-black uppercase tracking-widest shrink-0", cfg.className)}
                                             >
                                                 {cfg.label}
                                             </Badge>
@@ -184,7 +184,7 @@ function Widget({
                         </span>
                     </div>
                     {action && (
-                        <Link href={action.href}>
+                        <Link href={action.href} className="inline-flex min-h-8 items-center px-1 -mr-1 rounded-lg focus-visible:ring-2 focus-visible:ring-primary outline-none">
                             {/* link interativo: 12px mínimo */}
                             <span className="text-xs font-bold uppercase tracking-wider text-primary hover:underline flex items-center gap-0.5">
                                 {action.label}
@@ -285,27 +285,27 @@ export default function Home() {
                                             <div className="flex-1 min-w-0">
                                                 <p className="text-xs font-black uppercase tracking-tight truncate">{currentUser.name}</p>
                                                 <p className="text-[11px] font-bold text-muted-foreground truncate">{currentUser.jobTitle}</p>
-                                                <p className="text-[10px] text-muted-foreground/60 font-bold uppercase tracking-widest truncate">{currentUser.email}</p>
+                                                <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-widest truncate">{currentUser.email}</p>
                                             </div>
                                         </div>
                                         {currentUser.jobObjective && (
-                                            <p className="text-xs text-muted-foreground/70 leading-relaxed mt-3 line-clamp-2">{currentUser.jobObjective}</p>
+                                            <p className="text-xs text-muted-foreground leading-relaxed mt-3 line-clamp-2">{currentUser.jobObjective}</p>
                                         )}
                                         <div className="grid grid-cols-3 gap-2 mt-3">
                                             <div className="p-2 rounded-xl bg-muted/40 text-center space-y-0.5">
                                                 <p className="text-base font-black font-mono leading-none">{myProjects.length}</p>
-                                                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Projetos</p>
+                                                <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Projetos</p>
                                             </div>
                                             <div className="p-2 rounded-xl bg-muted/40 text-center space-y-0.5">
                                                 <p className="text-base font-black font-mono leading-none">{myTasks.length}</p>
-                                                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Tarefas</p>
+                                                <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Tarefas</p>
                                             </div>
                                             <div className="p-2 rounded-xl bg-muted/40 text-center space-y-0.5">
                                                 <p className="text-base font-black font-mono leading-none">{joinedComms.length}</p>
-                                                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Grupos</p>
+                                                <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Grupos</p>
                                             </div>
                                         </div>
-                                        <Link href="/tasks">
+                                        <Link href="/tasks" className="block">
                                             <Button variant="outline" size="sm" className="w-full mt-3 h-8 text-[11px] font-black uppercase tracking-widest rounded-xl">
                                                 Ver Perfil Completo
                                             </Button>
@@ -318,7 +318,7 @@ export default function Home() {
                             <Widget title="Foco Imediato" icon={Zap} action={{ label: "Ver tudo", href: "/tasks" }} delay={0.05}>
                                 {urgentTasks.length === 0 ? (
                                     <div className="flex items-center gap-3 py-2 text-muted-foreground">
-                                        <CheckCircle2 className="size-4 text-emerald-500 shrink-0" />
+                                        <CheckCircle2 className="size-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                                         <p className="text-xs font-bold uppercase tracking-wide">Tudo em dia!</p>
                                     </div>
                                 ) : (
@@ -340,13 +340,13 @@ export default function Home() {
                                                         <Badge
                                                             variant="outline"
                                                             className={cn(
-                                                                "text-[10px] font-black uppercase px-1.5 h-5 shrink-0",
-                                                                isUrgent ? "bg-primary text-white border-transparent" : "border-primary/20 text-primary"
+                                                                "text-[11px] font-black uppercase px-1.5 h-5 shrink-0",
+                                                                isUrgent ? "bg-primary text-primary-foreground border-transparent" : "border-primary/20 text-primary"
                                                             )}
                                                         >
                                                             {task.priority}
                                                         </Badge>
-                                                        <span className="text-[11px] font-bold text-muted-foreground/60 uppercase truncate">{proj?.name}</span>
+                                                        <span className="text-[11px] font-bold text-muted-foreground uppercase truncate">{proj?.name}</span>
                                                     </div>
                                                     <p className="text-xs font-bold uppercase tracking-tight leading-snug line-clamp-2 group-hover:text-primary transition-colors">
                                                         {task.title}
@@ -367,12 +367,12 @@ export default function Home() {
                                         <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Ativos</p>
                                     </div>
                                     <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-center space-y-1">
-                                        <p className="text-xl font-black font-mono text-emerald-500 leading-none">{onTime}</p>
-                                        <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-600/70">Prazo</p>
+                                        <p className="text-xl font-black font-mono text-emerald-700 dark:text-emerald-400 leading-none">{onTime}</p>
+                                        <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Prazo</p>
                                     </div>
                                     <div className="p-2.5 rounded-xl bg-destructive/5 border border-destructive/20 text-center space-y-1">
                                         <p className="text-xl font-black font-mono text-destructive leading-none">{delayed}</p>
-                                        <p className="text-[11px] font-bold uppercase tracking-widest text-destructive/70">Atraso</p>
+                                        <p className="text-[11px] font-bold uppercase tracking-widest text-red-700 dark:text-red-400">Atraso</p>
                                     </div>
                                 </div>
 
@@ -469,7 +469,7 @@ export default function Home() {
                                                                 </p>
                                                             ) : (
                                                                 /* meta: 11px */
-                                                                <p className="text-[11px] font-bold text-muted-foreground/60 uppercase tracking-widest mt-0.5">
+                                                                <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mt-0.5">
                                                                     {comm.memberCount} membros
                                                                 </p>
                                                             )}
@@ -492,11 +492,11 @@ export default function Home() {
                                                     <div className="flex items-center gap-2">
                                                         <span className="text-sm">{post.communityEmoji}</span>
                                                         {/* badge: 10px */}
-                                                        <span className="text-[10px] font-black uppercase tracking-widest text-primary">
+                                                        <span className="text-[11px] font-black uppercase tracking-widest text-primary">
                                                             {post.communityName}
                                                         </span>
                                                         {/* meta: 11px — timestamp */}
-                                                        <span className="text-[11px] font-medium text-muted-foreground/50 ml-auto shrink-0">
+                                                        <span className="text-[11px] font-medium text-muted-foreground ml-auto shrink-0">
                                                             {mounted ? formatDistanceToNow(new Date(post.createdAt), { addSuffix: false, locale: ptBR }) : ''}
                                                         </span>
                                                     </div>
@@ -505,7 +505,7 @@ export default function Home() {
                                                         {post.content}
                                                     </p>
                                                     {/* meta: 11px */}
-                                                    <p className="text-[11px] font-bold text-muted-foreground/50 uppercase tracking-widest">
+                                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">
                                                         {post.userName.split(' ')[0]}
                                                         {post.likesCount > 0 && ` · ${post.likesCount} curtidas`}
                                                     </p>
@@ -525,7 +525,7 @@ export default function Home() {
                                                 <div className="group flex items-start gap-3 px-2 py-2.5 rounded-xl hover:bg-muted/50 transition-colors cursor-pointer">
                                                     {/* Date block */}
                                                     <div className="shrink-0 w-9 flex flex-col items-center rounded-lg bg-primary/10 border border-primary/20 py-1 px-1">
-                                                        <span className="text-[9px] font-black uppercase tracking-widest text-primary/70 leading-none">
+                                                        <span className="text-[11px] font-black uppercase tracking-widest text-primary leading-none">
                                                             {format(ev.date, "MMM", { locale: ptBR })}
                                                         </span>
                                                         <span className="text-lg font-black font-mono text-primary leading-tight">
@@ -537,17 +537,17 @@ export default function Home() {
                                                             {ev.title}
                                                         </p>
                                                         <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-                                                            <span className="text-[10px] font-bold text-muted-foreground/60 uppercase tracking-widest">
+                                                            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">
                                                                 {ev.communityEmoji} {ev.communityName}
                                                             </span>
                                                         </div>
                                                         <div className="flex items-center gap-1.5 mt-1">
                                                             {ev.type === "online" ? (
-                                                                <Monitor className="size-3 text-primary/50 shrink-0" />
+                                                                <Monitor className="size-3 text-primary shrink-0" />
                                                             ) : (
-                                                                <MapPin className="size-3 text-orange-500/60 shrink-0" />
+                                                                <MapPin className="size-3 text-orange-800 dark:text-orange-400 shrink-0" />
                                                             )}
-                                                            <span className="text-[10px] font-bold text-muted-foreground/50 uppercase tracking-widest truncate">
+                                                            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest truncate">
                                                                 {ev.time} · {ev.duration}
                                                                 {ev.type === "presencial" && ev.location ? ` · ${ev.location.split('·')[0].trim()}` : ""}
                                                             </span>
@@ -571,7 +571,7 @@ export default function Home() {
                                                     <div className="min-w-0">
                                                         <p className="text-xs font-black uppercase tracking-tight truncate">{comm.name}</p>
                                                         {/* meta: 11px */}
-                                                        <p className="text-[11px] font-bold text-muted-foreground/60 uppercase tracking-widest">{comm.memberCount} membros</p>
+                                                        <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">{comm.memberCount} membros</p>
                                                     </div>
                                                 </div>
                                                 {/* body: 12px */}

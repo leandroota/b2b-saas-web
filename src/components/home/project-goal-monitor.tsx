@@ -21,9 +21,9 @@ export function ProjectGoalMonitor() {
             <div className="flex items-center justify-between px-2">
                 <div className="flex items-center gap-2">
                     <Target className="size-4 text-primary" />
-                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Monitor de Metas</h3>
+                    <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground">Monitor de Metas</h3>
                 </div>
-                <Badge variant="outline" className="text-[8px] font-black border-primary/20 text-primary uppercase h-5">
+                <Badge variant="outline" className="text-[11px] font-black border-primary/20 text-primary uppercase h-5">
                     {visibleProjects.length} PROJETOS
                 </Badge>
             </div>
@@ -50,15 +50,15 @@ export function ProjectGoalMonitor() {
                                         <Badge
                                             variant="secondary"
                                             className={cn(
-                                                "text-[8px] font-bold px-1.5 h-4 uppercase tracking-tighter",
+                                                "text-[11px] font-bold px-1.5 h-4 uppercase tracking-tighter",
                                                 isDelayed && "bg-destructive/10 text-destructive",
-                                                isAhead && "bg-emerald-500/10 text-emerald-500",
+                                                isAhead && "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
                                                 !isDelayed && !isAhead && "bg-primary/10 text-primary"
                                             )}
                                         >
                                             {project.health === 'ahead' ? 'Adiantado' : project.health === 'delayed' ? 'Atrasado' : 'No Prazo'}
                                         </Badge>
-                                        <span className="text-[9px] font-mono text-muted-foreground uppercase">
+                                        <span className="text-[11px] font-mono text-muted-foreground uppercase">
                                             {project.methodology}
                                         </span>
                                     </div>
@@ -81,7 +81,7 @@ export function ProjectGoalMonitor() {
                                     />
                                 </div>
 
-                                <div className="flex items-center justify-between text-[8px] font-bold text-muted-foreground/60 uppercase tracking-widest">
+                                <div className="flex items-center justify-between text-[11px] font-bold text-muted-foreground uppercase tracking-widest">
                                     <div className="flex items-center gap-1">
                                         <Clock className="size-2.5" />
                                         <span>ENTREGA EM 4D</span>

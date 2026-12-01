@@ -53,7 +53,7 @@ export function Header() {
             <Link
                 href={item.href}
                 className={cn(
-                    "flex flex-col items-center gap-0.5 px-3 sm:px-4 py-2 rounded-xl transition-all relative",
+                    "flex flex-col items-center gap-0.5 px-1.5 sm:px-4 py-2 rounded-xl transition-all relative",
                     isActive
                         ? "text-primary"
                         : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
@@ -61,8 +61,8 @@ export function Header() {
             >
                 <item.icon className={cn("size-5 transition-all", isActive && "text-primary")} />
                 <span className={cn(
-                    "hidden sm:block text-[9px] font-black uppercase tracking-widest transition-all",
-                    isActive ? "text-primary" : "text-muted-foreground/70"
+                    "hidden sm:block text-[11px] font-black uppercase tracking-widest transition-all",
+                    isActive ? "text-primary" : "text-muted-foreground"
                 )}>
                     {item.label}
                 </span>
@@ -115,12 +115,12 @@ export function Header() {
                     <span>Foco</span>
                 </Button>
 
-                <Button variant="ghost" size="icon" className="size-9 rounded-xl text-muted-foreground hover:text-foreground">
+                <Button variant="ghost" size="icon" aria-label="Buscar" className="hidden sm:inline-flex size-9 rounded-xl text-muted-foreground hover:text-foreground">
                     <Search className="size-4" />
                 </Button>
 
                 <DropdownMenu>
-                    <DropdownMenuTrigger className="relative size-9 rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-all focus:outline-none">
+                    <DropdownMenuTrigger aria-label="Notificações" className="relative size-9 rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                         <Bell className="size-4" />
                         <span className="absolute top-1.5 right-1.5 size-2 bg-primary rounded-full animate-pulse" />
                     </DropdownMenuTrigger>
@@ -137,9 +137,9 @@ export function Header() {
                 <ModeToggle />
 
                 {/* Profile dropdown */}
-                <div className="ml-1 sm:ml-2 pl-2 sm:pl-3 border-l border-border/50 flex items-center">
+                <div className="ml-0 sm:ml-2 pl-1 sm:pl-3 sm:border-l border-border/50 flex items-center">
                 <DropdownMenu>
-                    <DropdownMenuTrigger className="relative rounded-full focus:outline-none group block">
+                    <DropdownMenuTrigger aria-label="Menu do usuário" className="relative rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary group block">
                         <Avatar className="size-8 rounded-full border border-border/50 group-hover:ring-2 group-hover:ring-primary/20 transition-all">
                             <AvatarImage src={`https://i.pravatar.cc/100?u=${currentUser.id}`} />
                             <AvatarFallback className="text-xs font-black">{currentUser.name?.[0] ?? "U"}</AvatarFallback>
@@ -161,7 +161,7 @@ export function Header() {
                             <div className="min-w-0 flex-1">
                                 <p className="text-sm font-black uppercase tracking-tight truncate">{currentUser.name}</p>
                                 <p className="text-[11px] font-bold text-muted-foreground truncate">{currentUser.jobTitle}</p>
-                                <p className="text-[10px] text-muted-foreground/50 truncate">{currentUser.email}</p>
+                                <p className="text-[11px] text-muted-foreground truncate">{currentUser.email}</p>
                             </div>
                         </div>
 
@@ -173,7 +173,7 @@ export function Header() {
                         >
                             <UserCircle className="size-4 text-primary" />
                             Ver Perfil Completo
-                            <ChevronRight className="size-3.5 ml-auto text-muted-foreground/40" />
+                            <ChevronRight className="size-3.5 ml-auto text-muted-foreground" />
                         </DropdownMenuItem>
 
                         <DropdownMenuItem
@@ -182,18 +182,18 @@ export function Header() {
                         >
                             <Settings className="size-4 text-muted-foreground" />
                             Configurações
-                            <ChevronRight className="size-3.5 ml-auto text-muted-foreground/40" />
+                            <ChevronRight className="size-3.5 ml-auto text-muted-foreground" />
                         </DropdownMenuItem>
 
                         <DropdownMenuSeparator className="bg-border/50 my-1" />
 
                         <DropdownMenuGroup>
-                            <DropdownMenuLabel className="px-3 py-1 text-[9px] font-black uppercase tracking-widest text-muted-foreground/50">
+                            <DropdownMenuLabel className="px-3 py-1 text-[11px] font-black uppercase tracking-widest text-muted-foreground">
                                 Papel: {currentUser.role}
                             </DropdownMenuLabel>
                             <DropdownMenuItem
                                 onClick={() => setUserRole(currentUser.role === 'ADMIN' ? 'MEMBER' : 'ADMIN')}
-                                className="rounded-xl py-2 gap-3 cursor-pointer font-bold text-[10px] uppercase tracking-wide text-muted-foreground"
+                                className="rounded-xl py-2 gap-3 cursor-pointer font-bold text-[11px] uppercase tracking-wide text-muted-foreground"
                             >
                                 <Users className="size-4" />
                                 Trocar para {currentUser.role === 'ADMIN' ? 'Member' : 'Admin'}

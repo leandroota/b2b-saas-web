@@ -56,8 +56,8 @@ export function HomeHeader() {
                             <item.icon className={cn("size-5 transition-all", isActive && "text-primary")} />
                             {/* Label: oculto em mobile, visível em sm+ */}
                             <span className={cn(
-                                "hidden sm:block text-[9px] font-black uppercase tracking-widest transition-all",
-                                isActive ? "text-primary" : "text-muted-foreground/70"
+                                "hidden sm:block text-[11px] font-black uppercase tracking-widest transition-all",
+                                isActive ? "text-primary" : "text-muted-foreground"
                             )}>
                                 {item.label}
                             </span>

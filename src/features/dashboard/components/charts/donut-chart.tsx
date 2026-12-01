@@ -133,7 +133,7 @@ export function DonutChart({
                 <CountUp value={total} active={active} reduced={reduced} className={HERO_NUMBER} />
               )}
             </p>
-            <p className="mt-0.5 max-w-[90px] text-[10px] font-bold uppercase tracking-[0.12em] text-foreground/70">
+            <p className="mt-0.5 max-w-[90px] text-[11px] font-bold uppercase tracking-[0.12em] text-foreground/70">
               {hot ? hot.label : unitLabel}
             </p>
           </div>

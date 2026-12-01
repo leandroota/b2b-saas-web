@@ -152,8 +152,8 @@ export default function ProjectPage() {
                                             </DropdownMenuTrigger>
                                             <DropdownMenuContent className="w-80 rounded-2xl border-border/50 bg-card/90 backdrop-blur-xl shadow-2xl p-2 select-none" align="start">
                                                 <div className="px-3 py-2 border-b border-border/50 mb-1 flex items-center justify-between">
-                                                    <span className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Alternar Contexto</span>
-                                                    <Badge variant="secondary" className="text-[8px] h-4">Alpha v1.2</Badge>
+                                                    <span className="text-[11px] font-black uppercase text-muted-foreground tracking-widest">Alternar Contexto</span>
+                                                    <Badge variant="secondary" className="text-[11px] h-4">Alpha v1.2</Badge>
                                                 </div>
                                                 <DropdownMenuItem
                                                     onClick={() => router.push('/')}
@@ -177,20 +177,20 @@ export default function ProjectPage() {
                                                         </div>
                                                         <div className="flex flex-col">
                                                             <span className="font-bold text-[11px] uppercase tracking-tighter group-hover:text-primary transition-colors">{proj.name}</span>
-                                                            <span className="text-[8px] text-muted-foreground uppercase font-mono">{proj.status} • Global Context</span>
+                                                            <span className="text-[11px] text-muted-foreground uppercase font-mono">{proj.status} • Global Context</span>
                                                         </div>
                                                     </DropdownMenuItem>
                                                 ))}
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                         <Badge variant="outline" className={cn(
-                                            "text-[9px] font-black tracking-widest px-2 h-4 border-primary/20 text-primary font-mono",
+                                            "text-[11px] font-black tracking-widest px-2 h-4 border-primary/20 text-primary font-mono",
                                             projectData.status === "Crítico" && "bg-destructive/10 text-destructive border-destructive/20"
                                         )}>
                                             {projectData.status.toUpperCase()}
                                         </Badge>
                                     </div>
-                                    <p className="text-[10px] text-muted-foreground font-black font-mono uppercase tracking-[0.2em] mt-1 italic">
+                                    <p className="text-[11px] text-muted-foreground font-black font-mono uppercase tracking-[0.2em] mt-1 italic">
                                         {projectData.methodology} • SPRINT ATIVO
                                     </p>
                                 </div>
@@ -212,7 +212,7 @@ export default function ProjectPage() {
                                     <Plus className="size-3 text-muted-foreground" />
                                 </button>
                             </div>
-                            <Button variant="outline" size="sm" className="gap-2 h-9 font-bold text-[10px] uppercase tracking-widest rounded-xl border-border/50">
+                            <Button variant="outline" size="sm" className="gap-2 h-9 font-bold text-[11px] uppercase tracking-widest rounded-xl border-border/50">
                                 <Share2 className="size-3.5" />
                                 Compartilhar
                             </Button>
@@ -251,7 +251,7 @@ export default function ProjectPage() {
                                                 <div className="max-w-4xl mx-auto px-8 py-10 space-y-8">
                                                     <div className="flex items-center gap-3 px-4 mb-4">
                                                         <div className="size-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px] shadow-primary" />
-                                                        <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground">Log de Atividades do Projeto</h3>
+                                                        <h3 className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground">Log de Atividades do Projeto</h3>
                                                     </div>
                                                     <ActivityFeed />
                                                 </div>
@@ -272,7 +272,7 @@ export default function ProjectPage() {
                                     <div className="p-8 h-full overflow-auto">
                                         <div className="rounded-[2.5rem] border-2 border-dashed border-border/40 h-full flex flex-col items-center justify-center text-center p-12 space-y-4 bg-card/5">
                                             <div className="size-16 rounded-[1.5rem] bg-muted/30 flex items-center justify-center border border-border/50">
-                                                <Settings2 className="size-8 text-muted-foreground/50" />
+                                                <Settings2 className="size-8 text-muted-foreground" />
                                             </div>
                                             <div className="space-y-2">
                                                 <h2 className="text-xl font-black font-mono tracking-tighter uppercase">Em Construção</h2>
@@ -280,7 +280,7 @@ export default function ProjectPage() {
                                                     O módulo {activeTab} está sendo calibrado para performance máxima.
                                                 </p>
                                             </div>
-                                            <Button variant="secondary" className="font-bold text-[10px] uppercase tracking-widest h-9 px-6 rounded-xl">
+                                            <Button variant="secondary" className="font-bold text-[11px] uppercase tracking-widest h-9 px-6 rounded-xl">
                                                 Ver Roadmap
                                             </Button>
                                         </div>

@@ -50,12 +50,13 @@ export function CreateTaskForm({ projectId, defaultStatus = "TODO", onCreated }:
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-1 flex-col gap-5 px-4 pb-4" noValidate>
             <div className="space-y-1.5">
-                <Label htmlFor="new-title" className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                <Label htmlFor="new-title" className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
                     Título
                 </Label>
                 <Input
                     id="new-title"
                     autoFocus
+                    aria-label="O que precisa ser feito?"
                     placeholder="O que precisa ser feito?"
                     aria-invalid={!!errors.title}
                     aria-describedby={errors.title ? "new-title-error" : undefined}
@@ -95,7 +96,7 @@ export function CreateTaskForm({ projectId, defaultStatus = "TODO", onCreated }:
             />
 
             <div className="space-y-1.5">
-                <Label htmlFor="new-label" className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                <Label htmlFor="new-label" className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
                     Tag (opcional)
                 </Label>
                 <Input id="new-label" placeholder="Ex.: UI/UX" className={inputClass} {...register("label")} />
@@ -103,7 +104,7 @@ export function CreateTaskForm({ projectId, defaultStatus = "TODO", onCreated }:
             </div>
 
             <div className="space-y-1.5">
-                <Label htmlFor="new-description" className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                <Label htmlFor="new-description" className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
                     Descrição (opcional)
                 </Label>
                 <Textarea id="new-description" rows={3} className="resize-none bg-muted/30 border-border text-sm" {...register("description")} />

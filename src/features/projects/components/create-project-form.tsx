@@ -55,6 +55,7 @@ export function CreateProjectForm({ onSuccess }: CreateProjectFormProps) {
                     <Label htmlFor="name">Nome do Projeto</Label>
                     <Input
                         id="name"
+                        aria-label="Ex: Redesign do Dashboard"
                         placeholder="Ex: Redesign do Dashboard"
                         {...register("name")}
                         className={errors.name ? "border-destructive focus-visible:ring-destructive" : ""}
@@ -68,6 +69,7 @@ export function CreateProjectForm({ onSuccess }: CreateProjectFormProps) {
                     <Label htmlFor="description">Descrição (Opcional)</Label>
                     <Textarea
                         id="description"
+                        aria-label="Breve resumo dos objetivos..."
                         placeholder="Breve resumo dos objetivos..."
                         className="resize-none"
                         {...register("description")}

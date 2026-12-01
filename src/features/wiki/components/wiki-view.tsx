@@ -150,8 +150,9 @@ export function WikiView() {
                     <div className="mt-4 relative">
                         <Search className="absolute left-2.5 top-2.5 size-3.5 text-muted-foreground" />
                         <Input
+                            aria-label="Pesquisar..."
                             placeholder="Pesquisar..."
-                            className="pl-9 h-9 bg-background/40 border-border/50 text-[10px] uppercase font-bold tracking-widest focus-visible:ring-primary/30"
+                            className="pl-9 h-9 bg-background/40 border-border/50 text-[11px] uppercase font-bold tracking-widest focus-visible:ring-primary/30"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                         />
@@ -162,7 +163,7 @@ export function WikiView() {
                     <div className="px-2 py-2 space-y-6">
                         {/* Categories */}
                         <div>
-                            <p className="px-3 mb-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Categorias</p>
+                            <p className="px-3 mb-2 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Categorias</p>
                             <div className="space-y-1">
                                 {categories.map((cat) => (
                                     <Button
@@ -178,7 +179,7 @@ export function WikiView() {
                                             <Layers className={cn("size-3.5", activeCategory === cat ? "text-primary" : "text-muted-foreground")} />
                                             {cat}
                                         </span>
-                                        <Badge variant="outline" className={cn("h-4 px-1 text-[8px]", activeCategory === cat ? "border-primary/50" : "")}>
+                                        <Badge variant="outline" className={cn("h-4 px-1 text-[11px]", activeCategory === cat ? "border-primary/50" : "")}>
                                             {pages.filter((p: WikiPage) => p.category === cat).length}
                                         </Badge>
                                     </Button>
@@ -188,7 +189,7 @@ export function WikiView() {
 
                         {/* Pages List */}
                         <div>
-                            <p className="px-3 mb-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Páginas</p>
+                            <p className="px-3 mb-2 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Páginas</p>
                             <div className="space-y-0.5">
                                 {filteredPages.map((page: WikiPage) => (
                                     <button
@@ -213,7 +214,7 @@ export function WikiView() {
                                     </button>
                                 ))}
                                 {filteredPages.length === 0 && (
-                                    <p className="px-3 py-4 text-[10px] text-muted-foreground italic text-center">Nenhum resultado...</p>
+                                    <p className="px-3 py-4 text-[11px] text-muted-foreground italic text-center">Nenhum resultado...</p>
                                 )}
                             </div>
                         </div>
@@ -226,12 +227,12 @@ export function WikiView() {
                 {/* Page Header */}
                 <div className="h-14 flex items-center justify-between px-8 border-b border-border bg-background sticky top-0 z-10">
                     <div className="flex items-center gap-4">
-                        <Badge variant="secondary" className="font-mono text-[10px] uppercase tracking-wider h-5 px-1.5 bg-primary/10 text-primary border-none">
+                        <Badge variant="secondary" className="font-mono text-[11px] uppercase tracking-wider h-5 px-1.5 bg-primary/10 text-primary border-none">
                             {selectedPage.category}
                         </Badge>
                         <div className="hidden md:flex items-center gap-2 text-muted-foreground">
                             <Clock className="size-3.5" />
-                            <span className="text-[10px] font-medium uppercase tracking-wider">
+                            <span className="text-[11px] font-medium uppercase tracking-wider">
                                 Atualizado por <strong>{selectedPage.authorName}</strong> em {mounted ? new Date(selectedPage.lastUpdatedAt).toLocaleDateString() : "--/--/----"}
                             </span>
                         </div>
@@ -296,10 +297,11 @@ export function WikiView() {
                                         value={editedContent}
                                         onChange={(e) => setEditedContent(e.target.value)}
                                         className="min-h-[600px] bg-card/30 border-border focus-visible:ring-primary/30 font-mono text-sm leading-relaxed p-6 resize-none"
+                                        aria-label="Escreva aqui..."
                                         placeholder="Escreva aqui..."
                                     />
                                 </div>
-                                <div className="flex items-center gap-2 p-4 bg-primary/5 rounded-xl border border-primary/10 text-[10px] font-medium text-primary uppercase tracking-widest">
+                                <div className="flex items-center gap-2 p-4 bg-primary/5 rounded-xl border border-primary/10 text-[11px] font-medium text-primary uppercase tracking-widest">
                                     <Edit3 className="size-3" />
                                     O conteúdo será salvo como uma nova versão no histórico.
                                 </div>
@@ -312,7 +314,7 @@ export function WikiView() {
                                     </h1>
                                     <div className="flex gap-2">
                                         {selectedPage.tags.map((tag: string) => (
-                                            <Badge key={tag} variant="outline" className="text-[10px] font-mono border-dashed bg-muted/20 hover:bg-primary/5 hover:border-primary/50 cursor-pointer transition-colors">
+                                            <Badge key={tag} variant="outline" className="text-[11px] font-mono border-dashed bg-muted/20 hover:bg-primary/5 hover:border-primary/50 cursor-pointer transition-colors">
                                                 #{tag}
                                             </Badge>
                                         ))}
@@ -387,8 +389,8 @@ export function WikiView() {
                                     {i < 3 && <div className="absolute left-[3.5px] top-4 bottom-0 w-px bg-border" />}
                                     <div className="space-y-1">
                                         <div className="flex items-center justify-between">
-                                            <span className="text-[10px] font-bold font-mono text-primary uppercase">{version.v}</span>
-                                            <span className="text-[9px] font-medium text-muted-foreground uppercase">{version.date}</span>
+                                            <span className="text-[11px] font-bold font-mono text-primary uppercase">{version.v}</span>
+                                            <span className="text-[11px] font-medium text-muted-foreground uppercase">{version.date}</span>
                                         </div>
                                         <p className="text-xs font-semibold text-foreground">{version.user}</p>
                                         <p className="text-[11px] text-muted-foreground leading-snug">{version.note}</p>
@@ -397,7 +399,7 @@ export function WikiView() {
                             ))}
                         </div>
 
-                        <Button variant="outline" className="w-full mt-6 text-[10px] font-bold uppercase tracking-widest h-9 border-primary/20 text-primary">
+                        <Button variant="outline" className="w-full mt-6 text-[11px] font-bold uppercase tracking-widest h-9 border-primary/20 text-primary">
                             Visualizar Todas
                         </Button>
                     </div>

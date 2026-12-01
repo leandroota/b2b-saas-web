@@ -85,7 +85,7 @@ export function Publisher() {
                     {/* Target Community Selector */}
                     <DropdownMenu>
                         <DropdownMenuTrigger className={cn(
-                                "flex items-center gap-2 px-3 py-1.5 rounded-xl border text-[10px] font-black uppercase tracking-widest transition-all outline-none",
+                                "flex items-center gap-2 px-3 py-1.5 rounded-xl border text-[11px] font-black uppercase tracking-widest transition-all outline-none",
                                 selectedCommunity
                                     ? "border-primary/30 bg-primary/5 text-primary"
                                     : "border-border/40 bg-muted/20 text-muted-foreground hover:bg-muted/40"
@@ -107,7 +107,7 @@ export function Publisher() {
                             <DropdownMenuItem
                                 onClick={() => setTargetCommunityId(null)}
                                 className={cn(
-                                    "rounded-lg py-2 gap-2 cursor-pointer font-bold text-[9px] uppercase tracking-wider",
+                                    "rounded-lg py-2 gap-2 cursor-pointer font-bold text-[11px] uppercase tracking-wider",
                                     !targetCommunityId && "bg-primary/10 text-primary"
                                 )}
                             >
@@ -117,7 +117,7 @@ export function Publisher() {
                             {joinedCommunities.length > 0 && (
                                 <>
                                     <DropdownMenuSeparator className="bg-border/50 my-1" />
-                                    <p className="px-2 py-1 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">
+                                    <p className="px-2 py-1 text-[11px] font-black uppercase tracking-widest text-muted-foreground">
                                         Seus Grupos
                                     </p>
                                     {joinedCommunities.map((comm) => (
@@ -125,7 +125,7 @@ export function Publisher() {
                                             key={comm.id}
                                             onClick={() => setTargetCommunityId(comm.id)}
                                             className={cn(
-                                                "rounded-lg py-2 gap-2 cursor-pointer font-bold text-[9px] uppercase tracking-wider",
+                                                "rounded-lg py-2 gap-2 cursor-pointer font-bold text-[11px] uppercase tracking-wider",
                                                 targetCommunityId === comm.id && "bg-primary/10 text-primary"
                                             )}
                                         >
@@ -140,6 +140,7 @@ export function Publisher() {
 
                     <div className="relative group">
                         <Textarea
+                            aria-label="Escrever publicação"
                             value={content}
                             onChange={(e) => setContent(e.target.value)}
                             placeholder={
@@ -150,7 +151,7 @@ export function Publisher() {
                             className="min-h-[80px] bg-muted/30 border-border/50 focus-visible:ring-primary/20 rounded-2xl resize-none p-4 text-sm font-medium leading-relaxed transition-all group-hover:bg-muted/50"
                         />
                         <div className="absolute bottom-3 right-3 opacity-0 group-focus-within:opacity-100 transition-opacity">
-                            <Button size="icon-xs" variant="ghost" className="rounded-xl">
+                            <Button size="icon-xs" variant="ghost" aria-label="Inserir emoji" className="size-8 rounded-xl">
                                 <Smile className="size-4 text-muted-foreground" />
                             </Button>
                         </div>
@@ -201,7 +202,7 @@ export function Publisher() {
                         <div className="flex items-center gap-1.5">
                             <Button
                                 variant="ghost" size="sm"
-                                className="h-9 px-3 rounded-xl gap-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-primary hover:bg-primary/5"
+                                className="h-9 px-3 rounded-xl gap-2 text-[11px] font-bold uppercase tracking-widest text-muted-foreground hover:text-primary hover:bg-primary/5"
                                 onClick={() => imageInputRef.current?.click()}
                                 disabled={media.length >= 4}
                             >
@@ -210,14 +211,14 @@ export function Publisher() {
                             </Button>
                             <Button
                                 variant="ghost" size="sm"
-                                className="h-9 px-3 rounded-xl gap-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-primary hover:bg-primary/5"
+                                className="h-9 px-3 rounded-xl gap-2 text-[11px] font-bold uppercase tracking-widest text-muted-foreground hover:text-primary hover:bg-primary/5"
                                 onClick={() => videoInputRef.current?.click()}
                                 disabled={media.length >= 4}
                             >
                                 <Video className="size-3.5" />
                                 Vídeo
                             </Button>
-                            <Button variant="ghost" size="sm" className="h-9 px-3 rounded-xl gap-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-primary hover:bg-primary/5">
+                            <Button variant="ghost" size="sm" className="h-9 px-3 rounded-xl gap-2 text-[11px] font-bold uppercase tracking-widest text-muted-foreground hover:text-primary hover:bg-primary/5">
                                 <Code className="size-3.5" />
                                 Código
                             </Button>
@@ -226,7 +227,7 @@ export function Publisher() {
                         <Button
                             onClick={handlePublish}
                             disabled={!content.trim() && media.length === 0}
-                            className="h-10 px-6 rounded-2xl bg-primary hover:bg-primary/90 text-white shadow-xl shadow-primary/20 font-black uppercase text-[11px] tracking-widest gap-2 active:scale-95 transition-all disabled:opacity-50"
+                            className="h-10 px-6 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground shadow-xl shadow-primary/20 font-black uppercase text-[11px] tracking-widest gap-2 active:scale-95 transition-all disabled:opacity-50"
                         >
                             Publicar
                             <Send className="size-3.5" />

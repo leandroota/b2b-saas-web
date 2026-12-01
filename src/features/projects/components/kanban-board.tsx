@@ -223,7 +223,7 @@ export function KanbanBoard({ projectId }: { projectId: string }) {
         <div className="flex h-full flex-col overflow-hidden">
             <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2 px-4 pb-3 sm:px-8" role="group" aria-label="Filtros do quadro">
                 <div className="flex items-center gap-1.5" role="group" aria-label="Filtrar por pessoa">
-                    <span className="mr-1 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Pessoa</span>
+                    <span className="mr-1 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Pessoa</span>
                     {PEOPLE.map((p) => {
                         const on = people.includes(p.id);
                         return (
@@ -238,14 +238,14 @@ export function KanbanBoard({ projectId }: { projectId: string }) {
                             >
                                 <Avatar className="size-8">
                                     <AvatarImage src={avatarUrl(p.id)} alt="" />
-                                    <AvatarFallback className="text-[10px]">{p.name.slice(0, 1)}</AvatarFallback>
+                                    <AvatarFallback className="text-[11px]">{p.name.slice(0, 1)}</AvatarFallback>
                                 </Avatar>
                             </button>
                         );
                     })}
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por prioridade">
-                    <span className="mr-1 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Prioridade</span>
+                    <span className="mr-1 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Prioridade</span>
                     {PRIORITIES.map((p) => {
                         const on = priorities.includes(p.id);
                         return (
