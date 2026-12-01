@@ -18,10 +18,6 @@ import {
     FolderKanban,
     Upload,
     Pencil,
-    Github,
-    Slack,
-    Figma,
-    Puzzle,
     Play,
     Heart,
     Share2,
@@ -55,6 +51,7 @@ import {
 import { useAppStore } from "@/store/use-app-store";
 import { cn } from "@/lib/utils";
 import { Publisher } from "@/features/social/components/publisher";
+import { IntegrationsGallery } from "@/features/settings/components/integrations-gallery";
 
 const STATUS_OPTIONS = [
     { label: "Todas", value: "ALL" },
@@ -122,7 +119,7 @@ const TEAMS_DATA: TeamEntry[] = [
         emoji: "🚀",
         type: "squad",
         description: "Squad dedicada ao produto da startup VeVo",
-        color: "text-emerald-400", borderColor: "border-emerald-500/20", bgColor: "bg-emerald-500/5", badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+        color: "text-emerald-400", borderColor: "border-emerald-500/20", bgColor: "bg-emerald-500/5", badgeColor: "bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border-transparent",
         members: [
             { id: "user_5",  name: "Carla M.",        role: "PM",              level: "pm"     },
             { id: "user_4",  name: "Luiz Augusto",    role: "Product Designer",level: "pleno"  },
@@ -135,13 +132,13 @@ const TEAMS_DATA: TeamEntry[] = [
 ];
 
 const LEVEL_CONFIG: Record<MemberLevel, { label: string; color: string }> = {
-    lead:   { label: "Lead",    color: "bg-primary/10 text-primary border-primary/20" },
+    lead:   { label: "Lead",    color: "bg-primary/10 text-primary border-transparent" },
     senior: { label: "Sênior",  color: "bg-primary/10 text-primary border-primary/20" },
-    pleno:  { label: "Pleno",   color: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" },
+    pleno:  { label: "Pleno",   color: "bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border-transparent" },
     junior: { label: "Júnior",  color: "bg-muted text-muted-foreground border-border/50" },
-    po:     { label: "PO",      color: "bg-amber-500/10 text-amber-400 border-amber-500/20" },
-    pm:     { label: "PM",      color: "bg-amber-500/10 text-amber-400 border-amber-500/20" },
-    em:     { label: "EM",      color: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" },
+    po:     { label: "PO",      color: "bg-amber-500/10 text-amber-800 dark:text-amber-400 border-transparent" },
+    pm:     { label: "PM",      color: "bg-amber-500/10 text-amber-800 dark:text-amber-400 border-transparent" },
+    em:     { label: "EM",      color: "bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border-transparent" },
 };
 
 // ─── Inline editable field ───────────────────────────────────────────────────
@@ -358,12 +355,6 @@ export function UserTaskCenter() {
     }), [tasks]);
 
 
-    const integrations = [
-        { name: "GitHub", icon: Github, color: "bg-zinc-900 dark:bg-zinc-800", desc: "Conecte repositórios e commits" },
-        { name: "Slack", icon: Slack, color: "bg-[#4A154B]", desc: "Notificações e alertas em tempo real" },
-        { name: "Figma", icon: Figma, color: "bg-[#1E1E1E]", desc: "Sincronize designs e protótipos" },
-        { name: "Jira", icon: Puzzle, color: "bg-[#0052CC]", desc: "Importe issues e sprints do Jira" },
-    ];
 
     return (
         <div className="flex-1 flex flex-col min-h-0 bg-background overflow-y-auto">
@@ -804,29 +795,29 @@ export function UserTaskCenter() {
 
                 {/* ── Agenda ──────────────────────────────────────────────── */}
                 <TabsContent value="agenda" className="flex-1 mt-0 data-[state=inactive]:hidden">
-                    <div className="max-w-[860px] mx-auto px-6 py-6 w-full">
+                    <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 w-full">
+                      <div className="max-w-4xl">
                         {/* Header + create button */}
                         <div className="flex items-center justify-between mb-6">
                             <div>
-                                <h2 className="text-xs font-semibold uppercase tracking-[0.04em] text-muted-foreground">Agenda dos Grupos</h2>
-                                <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em] mt-0.5">
+                                <h2 className="text-[22px] font-semibold leading-tight tracking-tight">Agenda dos grupos</h2>
+                                <p className="mt-1 text-[15px] text-muted-foreground">
                                     {upcomingEvents.length} próximos eventos
                                 </p>
                             </div>
                             <Button
-                                size="sm"
-                                className="h-9 px-4 rounded-xl font-semibold text-[11px] gap-2 shadow-sm"
+                                className="px-5"
                                 onClick={() => setShowNewEventForm(v => !v)}
                             >
-                                <Plus className="size-3.5" />
-                                Criar Evento
+                                <Plus className="size-4" />
+                                Criar evento
                             </Button>
                         </div>
 
                         {/* New event inline form */}
                         {showNewEventForm && (
-                            <div className="mb-6 rounded-2xl border border-primary/20 bg-primary/5 p-5 space-y-4">
-                                <p className="text-xs font-semibold uppercase tracking-[0.04em] text-primary">Novo Evento</p>
+                            <div className="mb-6 space-y-4 rounded-3xl bg-muted/60 p-6">
+                                <p className="text-[17px] font-semibold tracking-tight">Novo evento</p>
                                 <div className="grid grid-cols-2 gap-3">
                                     <div className="col-span-2">
                                         <Input
@@ -838,9 +829,10 @@ export function UserTaskCenter() {
                                         />
                                     </div>
                                     <select
+                                        aria-label="Grupo do evento"
                                         value={newEvent.communityId}
                                         onChange={e => setNewEvent(v => ({ ...v, communityId: e.target.value }))}
-                                        className="h-10 rounded-xl text-xs font-bold bg-background border border-border/50 px-3 col-span-1 focus:outline-none focus:ring-2 focus:ring-primary/20 text-foreground"
+                                        className="h-10 rounded-xl bg-muted px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                     >
                                         <option value="">Grupo</option>
                                         {joinedCommunityIds.map(id => {
@@ -849,24 +841,27 @@ export function UserTaskCenter() {
                                         })}
                                     </select>
                                     <select
+                                        aria-label="Formato do evento"
                                         value={newEvent.type}
                                         onChange={e => setNewEvent(v => ({ ...v, type: e.target.value as "online" | "presencial" }))}
-                                        className="h-10 rounded-xl text-xs font-bold bg-background border border-border/50 px-3 col-span-1 focus:outline-none focus:ring-2 focus:ring-primary/20 text-foreground"
+                                        className="h-10 rounded-xl bg-muted px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                     >
                                         <option value="online">Online</option>
                                         <option value="presencial">Presencial</option>
                                     </select>
                                     <Input
+                                        aria-label="Data do evento"
                                         type="date"
                                         value={newEvent.date}
                                         onChange={e => setNewEvent(v => ({ ...v, date: e.target.value }))}
-                                        className="h-10 rounded-xl text-xs font-bold bg-background border-border/50 focus-visible:ring-primary/20"
+                                        
                                     />
                                     <Input
+                                        aria-label="Horário do evento"
                                         type="time"
                                         value={newEvent.time}
                                         onChange={e => setNewEvent(v => ({ ...v, time: e.target.value }))}
-                                        className="h-10 rounded-xl text-xs font-bold bg-background border-border/50 focus-visible:ring-primary/20"
+                                        
                                     />
                                     <div className="col-span-2">
                                         <Input
@@ -874,14 +869,13 @@ export function UserTaskCenter() {
                                             placeholder="Descrição (opcional)"
                                             value={newEvent.description}
                                             onChange={e => setNewEvent(v => ({ ...v, description: e.target.value }))}
-                                            className="h-10 rounded-xl text-sm font-medium bg-background border-border/50 focus-visible:ring-primary/20"
+                                            
                                         />
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-3 pt-1">
                                     <Button
-                                        size="sm"
-                                        className="h-9 px-5 rounded-xl font-semibold text-[11px]"
+                                        className="px-5"
                                         onClick={() => {
                                             setShowNewEventForm(false);
                                             setNewEvent({ title: "", communityId: "", type: "online", date: "", time: "", duration: "", description: "" });
@@ -891,8 +885,7 @@ export function UserTaskCenter() {
                                     </Button>
                                     <Button
                                         variant="ghost"
-                                        size="sm"
-                                        className="h-9 px-4 rounded-xl font-semibold text-[11px] text-muted-foreground"
+                                        className="text-muted-foreground"
                                         onClick={() => setShowNewEventForm(false)}
                                     >
                                         Cancelar
@@ -904,7 +897,7 @@ export function UserTaskCenter() {
                         {/* Upcoming */}
                         {upcomingEvents.length > 0 && (
                             <div className="space-y-3 mb-8">
-                                <p className="text-[11px] font-semibold text-muted-foreground px-1">Próximos</p>
+                                <h3 className="px-1 text-[15px] font-semibold">Próximos</h3>
                                 {upcomingEvents.map(ev => {
                                     const isRsvpd = rsvpdIds.has(ev.id);
                                     return (
@@ -925,7 +918,7 @@ export function UserTaskCenter() {
                                                     <span className={cn("text-2xl font-semibold font-mono leading-tight", isRsvpd ? "text-primary" : "text-foreground")}>
                                                         {format(ev.date, "d")}
                                                     </span>
-                                                    <span className={cn("text-[11px] font-bold leading-none", isRsvpd ? "text-primary" : "text-muted-foreground")}>
+                                                    <span className={cn("text-xs font-medium leading-none", isRsvpd ? "text-primary" : "text-muted-foreground")}>
                                                         {format(ev.date, "EEE", { locale: ptBR })}
                                                     </span>
                                                 </div>
@@ -944,18 +937,18 @@ export function UserTaskCenter() {
                                                             {ev.type}
                                                         </Badge>
                                                     </div>
-                                                    <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-primary">
+                                                    <span className="text-[11px] font-semibold text-primary">
                                                         {ev.communityEmoji} {ev.communityName}
                                                     </span>
                                                     <p className="text-xs text-muted-foreground leading-relaxed mt-1.5 line-clamp-2">{ev.description}</p>
 
                                                     <div className="flex items-center gap-3 mt-2 flex-wrap">
-                                                        <span className="flex items-center gap-1 text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">
+                                                        <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground">
                                                             <Clock className="size-3" />
                                                             {ev.time} · {ev.duration}
                                                         </span>
                                                         {ev.type === "presencial" && ev.location && (
-                                                            <span className="flex items-center gap-1 text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em] truncate">
+                                                            <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground truncate">
                                                                 <MapPin className="size-3 shrink-0" />
                                                                 {ev.location}
                                                             </span>
@@ -966,7 +959,7 @@ export function UserTaskCenter() {
                                                                 Acessar link
                                                             </a>
                                                         )}
-                                                        <span className="flex items-center gap-1 text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">
+                                                        <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground">
                                                             <UserCheck className="size-3" />
                                                             {ev.rsvpCount + (isRsvpd && !ev.rsvpdByDefault ? 1 : 0)} confirmados
                                                         </span>
@@ -976,7 +969,7 @@ export function UserTaskCenter() {
 
                                             {/* RSVP button */}
                                             <div className="flex items-center justify-between mt-3 pt-3 border-t border-border/30">
-                                                <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">
+                                                <span className="text-xs font-medium text-muted-foreground">
                                                     Organizado por {ev.host}
                                                 </span>
                                                 <button
@@ -1008,7 +1001,7 @@ export function UserTaskCenter() {
                                 {pastEvents.map(ev => (
                                     <div key={ev.id} className="flex items-center gap-4 px-4 py-3 rounded-xl border border-border/30 bg-muted/10 opacity-60">
                                         <div className="shrink-0 w-10 flex flex-col items-center rounded-lg bg-muted/40 py-1 px-1">
-                                            <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground leading-none">
+                                            <span className="text-[11px] font-semibold text-muted-foreground leading-none">
                                                 {format(ev.date, "MMM", { locale: ptBR })}
                                             </span>
                                             <span className="text-lg font-semibold font-mono text-muted-foreground leading-tight">
@@ -1017,7 +1010,7 @@ export function UserTaskCenter() {
                                         </div>
                                         <div className="min-w-0 flex-1">
                                             <p className="text-xs font-semibold tracking-tight truncate">{ev.title}</p>
-                                            <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em] mt-0.5">
+                                            <p className="text-xs font-medium text-muted-foreground mt-0.5">
                                                 {ev.communityEmoji} {ev.communityName} · {ev.time}
                                             </p>
                                         </div>
@@ -1033,11 +1026,12 @@ export function UserTaskCenter() {
                             <div className="flex flex-col items-center justify-center py-24 bg-card/10 border border-dashed border-border/50 rounded-[2rem]">
                                 <Calendar className="size-10 text-muted-foreground/20 mb-3" />
                                 <h3 className="text-sm font-semibold font-mono tracking-tight mb-1">Nenhum evento agendado</h3>
-                                <p className="text-xs text-muted-foreground font-bold uppercase tracking-[0.04em] text-center mb-4">
+                                <p className="text-xs text-muted-foreground font-bold text-center mb-4">
                                     Participe de grupos para ver os eventos
                                 </p>
                             </div>
                         )}
+                      </div>
                     </div>
                 </TabsContent>
 
@@ -1049,8 +1043,8 @@ export function UserTaskCenter() {
                             /* ── My teams grid ── */
                             <>
                                 <div className="mb-6">
-                                    <h2 className="text-xs font-semibold uppercase tracking-[0.04em] text-muted-foreground mb-0.5">Meus Times & Squads</h2>
-                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">Clique em um card para ver os membros</p>
+                                    <h2 className="text-[22px] font-semibold leading-tight tracking-tight">Meus times e squads</h2>
+                                    <p className="mt-1 text-[15px] text-muted-foreground">Escolha um time para ver os membros</p>
                                 </div>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1097,7 +1091,7 @@ export function UserTaskCenter() {
                                                             </div>
                                                         )}
                                                     </div>
-                                                    <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em] group-hover:text-primary transition-colors">
+                                                    <span className="text-xs font-medium text-muted-foreground group-hover:text-primary transition-colors">
                                                         {team.members.length} membros →
                                                     </span>
                                                 </div>
@@ -1113,17 +1107,17 @@ export function UserTaskCenter() {
                                 <div className="flex items-center gap-4 mb-6">
                                     <button
                                         onClick={() => setSelectedTeam(null)}
-                                        className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground hover:text-foreground transition-colors"
+                                        className="flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary outline-none"
                                     >
-                                        <ChevronRight className="size-3.5 rotate-180" />
+                                        <ChevronRight className="size-4 rotate-180" />
                                         Voltar
                                     </button>
                                     <div className="h-4 w-px bg-border/50" />
                                     <div className="flex items-center gap-3 flex-1 min-w-0">
-                                        <span className="text-xl">{selectedTeam.emoji}</span>
+                                        <span className="text-3xl" aria-hidden>{selectedTeam.emoji}</span>
                                         <div className="min-w-0">
-                                            <p className={cn("text-sm font-semibold tracking-tight truncate", selectedTeam.color)}>{selectedTeam.name}</p>
-                                            <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">{selectedTeam.description}</p>
+                                            <h2 className="truncate text-[22px] font-semibold leading-tight tracking-tight">{selectedTeam.name}</h2>
+                                            <p className="mt-0.5 text-[13px] text-muted-foreground">{selectedTeam.description}</p>
                                         </div>
                                     </div>
                                     <Badge className={cn("text-[11px] font-semibold px-2 py-0.5 border shrink-0", selectedTeam.badgeColor)}>
@@ -1162,7 +1156,7 @@ export function UserTaskCenter() {
                                                         {isMe ? currentUser.name : member.name}
                                                         {isMe && <span className="text-primary ml-1 font-bold">· Você</span>}
                                                     </p>
-                                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em] truncate mt-0.5">
+                                                    <p className="text-xs font-medium text-muted-foreground truncate mt-0.5">
                                                         {isMe ? (currentUser.jobTitle ?? member.role) : member.role}
                                                     </p>
                                                 </div>
@@ -1180,27 +1174,12 @@ export function UserTaskCenter() {
 
                 {/* ── Integrações ─────────────────────────────────────────── */}
                 <TabsContent value="integrations" className="flex-1 mt-0 data-[state=inactive]:hidden">
-                    <div className="max-w-[1440px] mx-auto px-6 sm:px-8 py-8 w-full">
+                    <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 w-full">
                         <div className="mb-6">
-                            <h2 className="text-xs font-semibold uppercase tracking-[0.04em] text-muted-foreground mb-1">Integrações Disponíveis</h2>
-                            <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.04em]">Conecte suas ferramentas favoritas</p>
+                            <h2 className="text-[22px] font-semibold leading-tight tracking-tight">Integrações</h2>
+                            <p className="mt-1 text-[15px] text-muted-foreground">Conecte suas ferramentas favoritas ao fluxo de trabalho</p>
                         </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                            {integrations.map(({ name, icon: Icon, color, desc }) => (
-                                <div key={name} className="relative flex flex-col gap-4 p-6 rounded-2xl bg-card/30 border border-border/50 overflow-hidden opacity-70">
-                                    <div className={cn("size-12 rounded-xl flex items-center justify-center text-white shadow-lg", color)}>
-                                        <Icon className="size-5" />
-                                    </div>
-                                    <div>
-                                        <p className="text-sm font-semibold tracking-tight mb-1">{name}</p>
-                                        <p className="text-xs text-muted-foreground leading-relaxed">{desc}</p>
-                                    </div>
-                                    <Badge className="absolute top-4 right-4 bg-muted text-muted-foreground border border-border/50 text-[11px] font-semibold uppercase tracking-[0.04em]">
-                                        Em breve
-                                    </Badge>
-                                </div>
-                            ))}
-                        </div>
+                        <IntegrationsGallery />
                     </div>
                 </TabsContent>
             </Tabs>
