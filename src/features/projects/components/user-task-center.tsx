@@ -1078,7 +1078,7 @@ export function UserTaskCenter() {
 
                                                 {/* Name + description */}
                                                 <div className="flex-1 min-w-0">
-                                                    <p className={cn("text-sm font-semibold tracking-tight leading-snug mb-1", team.color)}>{team.name}</p>
+                                                    <p className="text-[15px] font-semibold leading-snug mb-1 text-foreground">{team.name}</p>
                                                     <p className="text-[11px] text-muted-foreground leading-relaxed line-clamp-2">{team.description}</p>
                                                 </div>
 
