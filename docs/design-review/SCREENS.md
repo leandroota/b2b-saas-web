@@ -17,7 +17,7 @@ Status: **Pendente** · **Em revisão** · **Feita**. Prioridade: P0 (uso diári
 | --- | --- | --- | --- |
 | 7 | Projeto: cabeçalho e barra lateral (metas, status, entregas) | `/projects/[id]` | Em revisão |
 | 8 | Projeto: Visão geral / Backlog / Lista | `/projects/[id]` | Feita |
-| 9 | Detalhe da tarefa (painel lateral) | sheet | Pendente |
+| 9 | Detalhe da tarefa (painel lateral) | sheet | Feita |
 | 10 | Criar tarefa (painel lateral) | sheet | Pendente |
 | 11 | Tarefas: Meu feed (perfil e capa) | `/tasks?tab=feed` | Pendente |
 | 12 | Grupos: lista | `/communities` | Feita |
@@ -42,3 +42,4 @@ Status: **Pendente** · **Em revisão** · **Feita**. Prioridade: P0 (uso diári
 - **8. Visão geral / Backlog / Lista:** a aba Visão geral era um "Em construção" com botão sem ação e texto técnico. Virou uma visão real (progresso, em aberto, atenção, tarefas por status, carga por pessoa, o que pede atenção), com os mesmos gráficos do Dashboard. O Backlog, que também caía no "Em construção", agora lista as tarefas em Backlog e A fazer. A lista de tarefas (Backlog e Lista) saiu da tabela cinza com data "12 Out" e contador "2 comentários" inventados, caixas de seleção sem função e rótulos em caixa alta; virou cartão com status, prioridade e responsável. Objetivos continua indisponível, agora com texto honesto e saída para a Visão geral.
 - **7. Cabeçalho e coluna lateral do projeto:** o cabeçalho foi refeito na revisão do Kanban; falta revisar a coluna lateral de insights (Metas da semana, Status do projeto, Próximas entregas), que usa dados fixos no código.
 - **12. Grupos: lista:** o quadro de estatísticas (6 / 2 / 209 em caixa alta) virou uma linha de apoio no título; seções "Seus grupos" e "Descobrir" com título de 22 px (eram 12 px); categorias em cápsula segmentada em vez de nove botões com borda; cartão com nome 17 px, categoria e membros em uma linha e ação única (Participar ou Sair), sem as hashtags e a pílula de categoria; estado de participação com ícone e texto, não só cor.
+- **9. Detalhe da tarefa:** título virou campo grande e discreto (20 px, quebra em linhas, sem moldura); as quatro propriedades (status, prioridade, responsável, tag) ficaram juntas numa lista agrupada com rótulo à esquerda e valor à direita, antes da descrição; rótulos em caixa alta viraram texto normal; checklist com caixas de 20 px e contagem "1 de 2"; a sheet ocupava 75% da largura no celular (o `w-3/4` do componente vencia o `w-full`) e agora usa a largura toda, também na sheet de criar tarefa. A exclusão já pedia confirmação e foi mantida.
