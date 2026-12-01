@@ -225,7 +225,7 @@ export default function ProjectPage() {
 
                 {/* 2. Content Area with Transitions */}
                 <div className="flex-1 overflow-hidden relative flex flex-col">
-                    <div className="px-8 pt-8 pb-4 shrink-0">
+                    <div className={cn("shrink-0 px-8 pt-8 pb-4", activeTab === "feed" && "mx-auto w-full max-w-4xl")}>
                         <ProjectTabs
                             methodology={projectData.methodology}
                             activeTab={activeTab}
@@ -245,15 +245,21 @@ export default function ProjectPage() {
                             >
                                 {activeTab === "feed" ? (
                                     <div className="h-full flex flex-col overflow-hidden bg-card/5">
-                                        <Publisher />
+                                        <div className="mx-auto w-full max-w-4xl shrink-0 px-8 pt-2">
+                                            <div className="rounded-3xl bg-card ring-1 ring-foreground/10">
+                                                <Publisher />
+                                            </div>
+                                        </div>
                                         <div className="flex-1 relative overflow-hidden">
                                             <ScrollArea className="h-full">
                                                 <div className="max-w-4xl mx-auto px-8 py-10 space-y-8">
-                                                    <div className="flex items-center gap-3 px-4 mb-4">
+                                                    <div className="flex items-center gap-3 mb-4">
                                                         <div className="size-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px] shadow-primary" />
                                                         <h3 className="text-[11px] font-semibold text-muted-foreground">Log de Atividades do Projeto</h3>
                                                     </div>
-                                                    <ActivityFeed />
+                                                    <div className="-mx-8">
+                                                        <ActivityFeed />
+                                                    </div>
                                                 </div>
                                             </ScrollArea>
                                         </div>

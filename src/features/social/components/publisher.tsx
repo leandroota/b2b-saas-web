@@ -74,7 +74,7 @@ export function Publisher() {
     };
 
     return (
-        <div className="py-6 px-6">
+        <div className="py-5 px-5">
             <div className="flex gap-4">
                 <Avatar className="size-10 rounded-full border-2 border-primary/20 shrink-0">
                     <AvatarImage src={`https://i.pravatar.cc/100?u=${currentUser.id}`} />
@@ -148,7 +148,7 @@ export function Publisher() {
                                     ? `Compartilhe algo com ${selectedCommunity.name}...`
                                     : "Compartilhe uma atualização, imagem, vídeo ou conquista..."
                             }
-                            className="min-h-[80px] bg-muted border-transparent focus-visible:ring-primary/20 rounded-2xl resize-none p-4 text-sm font-medium leading-relaxed transition-all group-hover:bg-muted/50"
+                            className="min-h-[56px] bg-muted border-transparent focus-visible:ring-primary/20 rounded-2xl resize-none px-4 py-3 text-sm font-medium leading-relaxed transition-all group-hover:bg-muted/50"
                         />
                         <div className="absolute bottom-3 right-3 opacity-0 group-focus-within:opacity-100 transition-opacity">
                             <Button size="icon-xs" variant="ghost" aria-label="Inserir emoji" className="size-8 rounded-xl">
