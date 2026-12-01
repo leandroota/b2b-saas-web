@@ -34,7 +34,7 @@ Status: **Pendente** · **Em revisão** · **Feita**. Prioridade: P0 (uso diári
 | 19 | Wiki | `/wiki` e aba do projeto | Feita |
 | 20 | Projeto: Arquivos e Agentes IA | `/projects/[id]` | Feita |
 | 21 | Tarefas: Agenda, Equipe e Integrações | `/tasks` | Feita |
-| 22 | Modo foco | overlay | Pendente |
+| 22 | Modo foco | overlay | Feita |
 | 23 | Criar projeto, criar grupo (modais) | modal | Feita |
 | 24 | Acesso restrito (Member em /dashboard) | `/dashboard` | Feita |
 
@@ -55,8 +55,10 @@ Status: **Pendente** · **Em revisão** · **Feita**. Prioridade: P0 (uso diári
 - **24. Acesso restrito:** era um beco sem saída (emoji de cadeado, "Acesso Restrito" em fonte monoespaçada e nenhuma ação). Agora tem ícone de cadeado, título de 22 px como cabeçalho da página, texto que diz o que fazer ("peça acesso a um administrador"), botão "Ir para a Home" (verificado) e uma dica de que, na demonstração, o papel pode ser trocado pelo menu do avatar.
 
 ## Pendências de produto e escopo
-- **22. Modo foco** não foi revisado: `focus-mode-overlay.tsx` tem alterações do dono do projeto ainda não commitadas.
 - **7. Coluna lateral do projeto** (Metas da semana, Status, Próximas entregas) usa dados fixos; decidir entre ligar a dados reais ou remover.
 - Salvar do Workspace e da Personalização, o convite por e-mail, as chamadas do chat e o histórico da Wiki continuam simulados.
 - Duas fontes de tarefas (`tasks` e `boardTasks`) deixam números divergentes entre /tasks e o Kanban/Dashboard.
 - Dados de exemplo citam empresas reais (Itaú, VeVo); trocar por fictícios antes de publicar.
+
+## Modo foco (tela 22)
+Revisão feita sobre o arquivo com o trabalho em andamento do dono (escolha de método Pomodoro/Flowmodoro, cronômetro, botão de parar), que entrou no mesmo commit a pedido dele. Visual: cabeçalhos e rótulos em caixa alta, com espaçamento largo e 9 a 10 px, viraram texto normal de 13 a 17 px; "Tasks", "Task" e "Timer" viraram "tarefas" e "cronômetro"; prioridades e status com contraste AA (amarelo e vermelho saturados falhavam), prioridade média passou ao azul do sistema; botões de concluir tarefa com nome acessível e área de toque ampliada (eram círculos de 14 px sem nome); reiniciar e pular fase com `aria-label`; chips de status quebram linha em vez de cortar "Concluído" em coluna estreita; botão "Concluir tarefa" com contraste AA. Verificado: abrir o modo foco, escolher Pomodoro, o cronômetro andar (24:59) e o botão Pausar. Pendente: no celular as colunas Detalhes e Método ficam à direita com rolagem horizontal sem indicação, e a Home ainda monta um segundo `FocusModeView` por baixo do overlay (duas implementações do modo foco).
