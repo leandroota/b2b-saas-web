@@ -74,7 +74,7 @@ export function Publisher() {
     };
 
     return (
-        <div className="py-6 px-6 bg-background/30 backdrop-blur-sm">
+        <div className="py-6 px-6">
             <div className="flex gap-4">
                 <Avatar className="size-10 rounded-full border-2 border-primary/20 shrink-0">
                     <AvatarImage src={`https://i.pravatar.cc/100?u=${currentUser.id}`} />
@@ -88,7 +88,7 @@ export function Publisher() {
                                 "flex items-center gap-2 px-3 py-1.5 rounded-xl border text-[11px] font-semibold transition-all outline-none",
                                 selectedCommunity
                                     ? "border-primary/30 bg-primary/5 text-primary"
-                                    : "border-border/40 bg-muted/20 text-muted-foreground hover:bg-muted/40"
+                                    : "border-transparent bg-muted text-muted-foreground hover:bg-muted/70"
                             )}>
                                 {selectedCommunity ? (
                                     <>
@@ -148,7 +148,7 @@ export function Publisher() {
                                     ? `Compartilhe algo com ${selectedCommunity.name}...`
                                     : "Compartilhe uma atualização, imagem, vídeo ou conquista..."
                             }
-                            className="min-h-[80px] bg-muted/30 border-border/50 focus-visible:ring-primary/20 rounded-2xl resize-none p-4 text-sm font-medium leading-relaxed transition-all group-hover:bg-muted/50"
+                            className="min-h-[80px] bg-muted border-transparent focus-visible:ring-primary/20 rounded-2xl resize-none p-4 text-sm font-medium leading-relaxed transition-all group-hover:bg-muted/50"
                         />
                         <div className="absolute bottom-3 right-3 opacity-0 group-focus-within:opacity-100 transition-opacity">
                             <Button size="icon-xs" variant="ghost" aria-label="Inserir emoji" className="size-8 rounded-xl">
