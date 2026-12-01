@@ -3,12 +3,12 @@
 import { useAppStore } from "@/store/use-app-store";
 import { useState, useMemo } from "react";
 import {
-    FolderKanban, Star, MoreHorizontal, ArrowRight, Plus, Clock,
+    FolderKanban, Plus, ChevronRight,
     Search, LayoutGrid, List, CheckCircle2, AlertTriangle, TrendingUp,
-    Filter, ChevronDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
@@ -18,10 +18,35 @@ type StatusFilter = "all" | "active" | "closed";
 type HealthFilter = "all" | "on-time" | "ahead" | "delayed";
 
 const healthConfig = {
-    "on-time": { label: "No Prazo", color: "text-emerald-700 dark:text-emerald-400", bg: "bg-emerald-500/10 border-emerald-500/20", icon: CheckCircle2 },
+    "on-time": { label: "No prazo", color: "text-emerald-700 dark:text-emerald-400", bg: "bg-emerald-500/10 border-emerald-500/20", icon: CheckCircle2 },
     "ahead":   { label: "Adiantado", color: "text-primary",    bg: "bg-primary/10 border-primary/20",    icon: TrendingUp },
     "delayed": { label: "Atrasado",  color: "text-red-700 dark:text-red-400",     bg: "bg-red-500/10 border-red-500/20",      icon: AlertTriangle },
 };
+
+interface SegmentedOption<T extends string> { value: T; label: string; count?: number }
+
+function Segmented<T extends string>({ label, options, value, onChange }: { label: string; options: SegmentedOption<T>[]; value: T; onChange: (v: T) => void }) {
+    return (
+        <div role="group" aria-label={label} className="flex max-w-full items-center gap-1 overflow-x-auto scrollbar-hide rounded-full bg-muted p-1">
+            {options.map(o => (
+                <button
+                    key={o.value}
+                    onClick={() => onChange(o.value)}
+                    aria-pressed={value === o.value}
+                    className={cn(
+                        "flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[13px] font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                        value === o.value ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                    )}
+                >
+                    {o.label}
+                    {o.count !== undefined && <span className="text-xs text-muted-foreground tabular-nums">{o.count}</span>}
+                </button>
+            ))}
+        </div>
+    );
+}
+
+const methodLabel = (m?: string) => (m ? m.charAt(0) + m.slice(1).toLowerCase() : "—");
 
 export default function ProjectsPage() {
     const { projects, currentUser } = useAppStore();
@@ -61,277 +86,188 @@ export default function ProjectsPage() {
     }, [baseProjects]);
 
     return (
-        <div className="flex flex-col h-full bg-background/50 overflow-hidden">
-            {/* Header */}
-            <header className="shrink-0 border-b border-border/50 bg-card/30 backdrop-blur-md px-8 py-5 z-20">
-                <div className="flex items-center justify-between gap-4">
-                    <div>
+        <div className="h-full overflow-y-auto">
+            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 py-6 space-y-6">
+                {/* Cabeçalho */}
+                <div className="flex items-start justify-between gap-4">
+                    <div className="space-y-1">
                         <h1 className="text-[34px] font-bold leading-tight tracking-tight text-foreground">Projetos</h1>
+                        <p className="text-[15px] text-muted-foreground">{counts.active} ativos · {counts.closed} encerrados</p>
                     </div>
-
-                    <div className="flex items-center gap-3">
-                        {isAdmin && (
-                            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/5 border border-amber-500/10">
-                                <Star className="size-3.5 text-amber-800 dark:text-amber-400 animate-pulse" />
-                                <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-amber-800 dark:text-amber-400">Admin</span>
-                            </div>
-                        )}
-                        <Button className="gap-2 font-mono font-bold text-[11px] h-9 px-5 rounded-xl shadow-sm">
-                            <Plus className="size-4" />
-                            Novo Projeto
-                        </Button>
-                    </div>
+                    <Button className="shrink-0 px-5">
+                        <Plus className="size-4" />
+                        Novo projeto
+                    </Button>
                 </div>
 
-                {/* Toolbar */}
-                <div className="flex items-center gap-3 mt-4 flex-wrap">
-                    {/* Search */}
-                    <div className="relative flex-1 min-w-[200px] max-w-xs">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
+                {/* Busca e visualização */}
+                <div className="flex items-center gap-3">
+                    <div className="relative flex-1 sm:max-w-md">
+                        <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                         <input
                             value={search}
                             onChange={e => setSearch(e.target.value)}
-                            aria-label="Buscar projeto..."
-                            placeholder="Buscar projeto..."
-                            className="w-full h-9 pl-9 pr-3 rounded-xl border border-border/60 bg-background/50 text-xs font-bold placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/30 transition-all"
+                            aria-label="Buscar projeto"
+                            placeholder="Buscar projeto"
+                            className="h-10 w-full rounded-xl bg-muted pl-10 pr-3.5 text-sm placeholder:text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         />
                     </div>
-
-                    {/* Status tabs */}
-                    <div className="flex items-center gap-1 p-1 rounded-xl bg-muted/40 border border-border/40">
-                        {([["all", "Todos", counts.all], ["active", "Ativos", counts.active], ["closed", "Encerrados", counts.closed]] as const).map(([val, label, count]) => (
+                    <div role="group" aria-label="Modo de visualização" className="ml-auto flex items-center gap-1 rounded-full bg-muted p-1">
+                        {([["grid", "Visualizar em grade", LayoutGrid], ["list", "Visualizar em lista", List]] as const).map(([mode, label, Icon]) => (
                             <button
-                                key={val}
-                                onClick={() => setStatusFilter(val)}
-                                className={cn(
-                                    "flex items-center gap-1.5 px-3 h-7 rounded-lg text-[11px] font-semibold transition-all",
-                                    statusFilter === val
-                                        ? "bg-background shadow-sm text-foreground"
-                                        : "text-muted-foreground hover:text-foreground"
-                                )}
+                                key={mode}
+                                onClick={() => setView(mode)}
+                                aria-label={label}
+                                aria-pressed={view === mode}
+                                className={cn("flex size-8 items-center justify-center rounded-full transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary", view === mode ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}
                             >
-                                {label}
-                                <span className={cn(
-                                    "text-[11px] px-1.5 py-0.5 rounded-full font-semibold",
-                                    statusFilter === val ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"
-                                )}>{count}</span>
+                                <Icon className="size-4" />
                             </button>
                         ))}
-                    </div>
-
-                    {/* Health filter */}
-                    <div className="flex items-center gap-1 p-1 rounded-xl bg-muted/40 border border-border/40">
-                        <button
-                            onClick={() => setHealthFilter("all")}
-                            className={cn("px-3 h-7 rounded-lg text-[11px] font-semibold transition-all", healthFilter === "all" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground")}
-                        >Todos</button>
-                        {(["on-time", "ahead", "delayed"] as const).map(h => (
-                            <button
-                                key={h}
-                                onClick={() => setHealthFilter(h)}
-                                className={cn(
-                                    "px-3 h-7 rounded-lg text-[11px] font-semibold transition-all",
-                                    healthFilter === h ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"
-                                )}
-                            >
-                                {healthConfig[h].label}
-                            </button>
-                        ))}
-                    </div>
-
-                    {/* Methodology filter — admin only */}
-                    {isAdmin && methodologies.length > 0 && (
-                        <div className="flex items-center gap-1 p-1 rounded-xl bg-muted/40 border border-border/40">
-                            <button
-                                onClick={() => setMethodFilter("all")}
-                                className={cn("px-3 h-7 rounded-lg text-[11px] font-semibold transition-all", methodFilter === "all" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground")}
-                            >Método</button>
-                            {methodologies.map(m => (
-                                <button
-                                    key={m}
-                                    onClick={() => setMethodFilter(m.toUpperCase())}
-                                    className={cn(
-                                        "px-3 h-7 rounded-lg text-[11px] font-semibold transition-all",
-                                        methodFilter === m.toUpperCase() ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"
-                                    )}
-                                >{m}</button>
-                            ))}
-                        </div>
-                    )}
-
-                    {/* Spacer */}
-                    <div className="flex-1" />
-
-                    {/* View toggle */}
-                    <div className="flex items-center gap-1 p-1 rounded-xl bg-muted/40 border border-border/40">
-                        <button
-                            onClick={() => setView("grid")}
-                            aria-label="Visualizar em grade" aria-pressed={view === "grid"}
-                            className={cn("size-8 rounded-lg flex items-center justify-center transition-all", view === "grid" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground")}
-                        ><LayoutGrid className="size-3.5" /></button>
-                        <button
-                            onClick={() => setView("list")}
-                            aria-label="Visualizar em lista" aria-pressed={view === "list"}
-                            className={cn("size-8 rounded-lg flex items-center justify-center transition-all", view === "list" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground")}
-                        ><List className="size-3.5" /></button>
                     </div>
                 </div>
 
-                {/* Results count */}
-                <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">
-                    {filtered.length} {filtered.length === 1 ? "projeto" : "projetos"} encontrado{filtered.length === 1 ? "" : "s"}
-                    {search && <span> para "<span className="text-primary">{search}</span>"</span>}
-                </p>
-            </header>
+                {/* Filtros */}
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+                    <Segmented
+                        label="Status"
+                        value={statusFilter}
+                        onChange={setStatusFilter}
+                        options={[{ value: "all", label: "Todos", count: counts.all }, { value: "active", label: "Ativos", count: counts.active }, { value: "closed", label: "Encerrados", count: counts.closed }]}
+                    />
+                    <Segmented
+                        label="Saúde"
+                        value={healthFilter}
+                        onChange={setHealthFilter}
+                        options={[{ value: "all", label: "Toda saúde" }, { value: "on-time", label: "No prazo" }, { value: "ahead", label: "Adiantado" }, { value: "delayed", label: "Atrasado" }]}
+                    />
+                    {isAdmin && methodologies.length > 0 && (
+                        <Segmented
+                            label="Método"
+                            value={methodFilter}
+                            onChange={setMethodFilter}
+                            options={[{ value: "all", label: "Todo método" }, ...methodologies.map(m => ({ value: m.toUpperCase(), label: methodLabel(m) }))]}
+                        />
+                    )}
+                    <p className="ml-auto text-[13px] text-muted-foreground" aria-live="polite">
+                        {filtered.length} {filtered.length === 1 ? "projeto" : "projetos"}
+                        {search && <> para “{search}”</>}
+                    </p>
+                </div>
 
-            {/* Content */}
-            <div className="flex-1 overflow-y-auto p-8">
+                {/* Conteúdo */}
                 {filtered.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center h-48 gap-3 text-center">
-                        <FolderKanban className="size-10 text-muted-foreground/20" />
-                        <p className="text-sm font-bold text-muted-foreground">Nenhum projeto encontrado</p>
-                        <p className="text-xs text-muted-foreground">Tente ajustar os filtros</p>
+                    <div className="flex flex-col items-center justify-center gap-2 py-16 text-center">
+                        <FolderKanban className="size-10 text-muted-foreground" />
+                        <p className="text-[17px] font-semibold">Nenhum projeto encontrado</p>
+                        <p className="text-sm text-muted-foreground">Ajuste a busca ou os filtros para ver mais resultados</p>
                     </div>
                 ) : view === "grid" ? (
-                    /* ─── GRID VIEW ─── */
-                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
                         {filtered.map((project) => {
                             const health = healthConfig[project.health] ?? healthConfig["on-time"];
                             const isClosed = project.completionRate >= 100;
                             return (
-                                <Link key={project.id} href={`/projects/${project.id}`} className="block group">
-                                    <div className="rounded-2xl border border-border bg-card/40 p-6 space-y-4 hover:bg-card hover:shadow-xl hover: transition-all duration-300 relative overflow-hidden">
-                                        <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:scale-110 transition-transform duration-500">
-                                            <FolderKanban className="size-32" />
-                                        </div>
-
-                                        <div className="flex items-start justify-between relative z-10">
-                                            <div className="flex items-center gap-3">
-                                                <div className={cn("size-10 rounded-xl flex items-center justify-center text-white shadow-lg shadow-current/20 group-hover:scale-110 transition-transform", isClosed ? "bg-muted-foreground/30" : project.color)}>
-                                                    <FolderKanban className="size-5" />
-                                                </div>
-                                                <div>
-                                                    <h3 className="font-mono font-bold text-sm tracking-tight group-hover:text-primary transition-colors">{project.name}</h3>
-                                                    <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-                                                        <Badge variant="outline" className={cn("text-[11px] font-mono h-4 px-1.5", isClosed ? "border-muted-foreground/20 text-muted-foreground" : "border-primary/20 text-primary")}>
-                                                            {isClosed ? "Encerrado" : "Ativo"}
-                                                        </Badge>
-                                                        <span className={cn("text-[11px] font-bold flex items-center gap-1", health.color)}>
-                                                            <health.icon className="size-3" />
+                                <Link key={project.id} href={`/projects/${project.id}`} className="group block rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                    <Card className="h-full gap-5 px-6 py-6 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_16px_48px_-20px_rgba(0,0,0,0.35)]">
+                                        <div className="flex items-center gap-3.5">
+                                            <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                                                <FolderKanban className="size-5" />
+                                            </span>
+                                            <div className="min-w-0 flex-1">
+                                                <h3 className="truncate text-[17px] font-semibold leading-tight tracking-tight">{project.name}</h3>
+                                                <p className="mt-1 flex items-center gap-1.5 text-[13px] text-muted-foreground">
+                                                    {isClosed ? (
+                                                        <span className="font-medium">Encerrado</span>
+                                                    ) : (
+                                                        <span className={cn("flex items-center gap-1 font-medium", health.color)}>
+                                                            <health.icon className="size-3.5" />
                                                             {health.label}
                                                         </span>
-                                                        {project.methodology && (
-                                                            <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">{project.methodology}</span>
-                                                        )}
-                                                    </div>
-                                                </div>
+                                                    )}
+                                                    <span aria-hidden>·</span>
+                                                    {methodLabel(project.methodology)}
+                                                </p>
                                             </div>
-                                            <Button variant="ghost" size="icon" aria-label="Mais ações do projeto" className="size-8 rounded-full opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">
-                                                <MoreHorizontal className="size-4" />
-                                            </Button>
+                                            <ChevronRight className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
                                         </div>
 
-                                        {/* Progress bar */}
-                                        <div className="space-y-1.5 relative z-10">
-                                            <div className="flex justify-between items-center">
-                                                <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Conclusão</span>
-                                                <span className="text-xs font-semibold font-mono text-primary">{project.completionRate}%</span>
+                                        <div className="space-y-2">
+                                            <div className="flex items-baseline justify-between">
+                                                <span className="text-[13px] text-muted-foreground">Progresso</span>
+                                                <span className="text-[15px] font-semibold tabular-nums">{project.completionRate}%</span>
                                             </div>
-                                            <div className="h-1.5 w-full bg-muted/50 rounded-full overflow-hidden">
+                                            <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
                                                 <div
-                                                    className={cn("h-full rounded-full transition-all", isClosed ? "bg-muted-foreground/40" : "bg-primary")}
+                                                    className={cn("h-full rounded-full", isClosed ? "bg-muted-foreground" : project.health === "delayed" ? "bg-red-600 dark:bg-red-400" : "bg-primary")}
                                                     style={{ width: `${project.completionRate}%` }}
                                                 />
                                             </div>
                                         </div>
 
-                                        <div className="pt-3 border-t border-border/50 flex items-center justify-between relative z-10">
+                                        <div className="flex items-center justify-between border-t border-border/60 pt-4">
                                             <div className="flex -space-x-2">
-                                                {[1, 2, 3].map((i) => (
-                                                    <Avatar key={i} className="size-7 border-2 border-background ring-1 ring-border/50">
+                                                {project.involvedMembers.slice(0, 3).map((_, i) => (
+                                                    <Avatar key={i} className="size-7 border-2 border-card">
                                                         <AvatarImage src={`https://avatar.vercel.sh/${project.id}_${i}`} />
                                                         <AvatarFallback>U</AvatarFallback>
                                                     </Avatar>
                                                 ))}
-                                                {project.involvedMembers.length > 3 && (
-                                                    <div className="size-7 rounded-full bg-muted flex items-center justify-center border-2 border-background ring-1 ring-border/50">
-                                                        <span className="text-[11px] font-bold">+{project.involvedMembers.length - 3}</span>
-                                                    </div>
-                                                )}
                                             </div>
-                                            <div className="flex items-center gap-2 text-primary font-mono text-[11px] font-bold uppercase tracking-[0.04em] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300">
-                                                Abrir
-                                                <ArrowRight className="size-3" />
-                                            </div>
+                                            <span className="text-[13px] text-muted-foreground">
+                                                {project.involvedMembers.length} {project.involvedMembers.length === 1 ? "pessoa" : "pessoas"}
+                                            </span>
                                         </div>
-                                    </div>
+                                    </Card>
                                 </Link>
                             );
                         })}
                     </div>
                 ) : (
-                    /* ─── LIST VIEW ─── */
-                    <div className="rounded-2xl border border-border overflow-hidden bg-card/40">
-                        {/* Table header */}
-                        <div className="grid grid-cols-[2fr_1fr_1fr_1fr_120px_80px] gap-4 px-5 py-3 border-b border-border/50 bg-muted/20">
-                            {["Projeto", "Status", "Saúde", "Método", "Progresso", ""].map((h) => (
-                                <span key={h} className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">{h}</span>
+                    <Card className="gap-0 py-2">
+                        <div className="grid grid-cols-[minmax(0,1fr)_auto_96px] gap-3 px-6 pb-2 pt-2 sm:grid-cols-[minmax(0,2fr)_1fr_1fr_minmax(120px,1fr)_24px] sm:gap-4 border-b border-border/60">
+                            {["Projeto", "Saúde", "Método", "Progresso", ""].map((h, i) => (
+                                <span key={i} className={cn("text-xs font-medium text-muted-foreground", (i === 2 || i === 4) && "hidden sm:block")}>{h}</span>
                             ))}
                         </div>
-                        {filtered.map((project, idx) => {
+                        {filtered.map((project) => {
                             const health = healthConfig[project.health] ?? healthConfig["on-time"];
                             const isClosed = project.completionRate >= 100;
                             return (
                                 <Link
                                     key={project.id}
                                     href={`/projects/${project.id}`}
-                                    className={cn("grid grid-cols-[2fr_1fr_1fr_1fr_120px_80px] gap-4 px-5 py-4 items-center hover:bg-muted/30 transition-colors group border-b border-border/30 last:border-0")}
+                                    className="group grid h-16 grid-cols-[minmax(0,1fr)_auto_96px] items-center gap-3 px-6 outline-none transition-colors hover:bg-muted/50 focus-visible:bg-muted/50 sm:grid-cols-[minmax(0,2fr)_1fr_1fr_minmax(120px,1fr)_24px] sm:gap-4 border-b border-border/40 last:border-0"
                                 >
-                                    {/* Name */}
-                                    <div className="flex items-center gap-3 min-w-0">
-                                        <div className={cn("size-8 rounded-xl flex items-center justify-center text-white shrink-0", isClosed ? "bg-muted-foreground/30" : project.color)}>
+                                    <div className="flex min-w-0 items-center gap-3">
+                                        <span className="hidden size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary sm:flex">
                                             <FolderKanban className="size-4" />
-                                        </div>
-                                        <span className="font-mono font-bold text-xs tracking-tight truncate group-hover:text-primary transition-colors">{project.name}</span>
+                                        </span>
+                                        <span className="truncate text-sm font-medium group-hover:text-primary">{project.name}</span>
                                     </div>
-
-                                    {/* Status */}
-                                    <Badge variant="outline" className={cn("text-[11px] font-mono h-5 px-2 w-fit", isClosed ? "border-muted-foreground/20 text-muted-foreground" : "border-primary/20 text-primary")}>
-                                        {isClosed ? "Encerrado" : "Ativo"}
-                                    </Badge>
-
-                                    {/* Health */}
-                                    <span className={cn("text-[11px] font-bold flex items-center gap-1.5", health.color)}>
-                                        <health.icon className="size-3 shrink-0" />
-                                        {health.label}
-                                    </span>
-
-                                    {/* Methodology */}
-                                    <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">
-                                        {project.methodology ?? "—"}
-                                    </span>
-
-                                    {/* Progress */}
-                                    <div className="flex items-center gap-2">
-                                        <div className="flex-1 h-1.5 bg-muted/50 rounded-full overflow-hidden">
+                                    {isClosed ? (
+                                        <span className="whitespace-nowrap text-[13px] font-medium text-muted-foreground">Encerrado</span>
+                                    ) : (
+                                        <span className={cn("flex items-center gap-1.5 whitespace-nowrap text-[13px] font-medium", health.color)}>
+                                            <health.icon className="size-3.5 shrink-0" />
+                                            {health.label}
+                                        </span>
+                                    )}
+                                    <span className="hidden text-[13px] text-muted-foreground sm:block">{methodLabel(project.methodology)}</span>
+                                    <div className="flex items-center gap-2.5">
+                                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
                                             <div
-                                                className={cn("h-full rounded-full", isClosed ? "bg-muted-foreground/40" : "bg-primary")}
+                                                className={cn("h-full rounded-full", isClosed ? "bg-muted-foreground" : project.health === "delayed" ? "bg-red-600 dark:bg-red-400" : "bg-primary")}
                                                 style={{ width: `${project.completionRate}%` }}
                                             />
                                         </div>
-                                        <span className="text-[11px] font-semibold font-mono text-primary shrink-0 w-8 text-right">{project.completionRate}%</span>
+                                        <span className="w-9 shrink-0 text-right text-[13px] font-medium tabular-nums">{project.completionRate}%</span>
                                     </div>
-
-                                    {/* Action */}
-                                    <div className="flex items-center justify-end">
-                                        <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-primary opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 flex items-center gap-1 transition-opacity">
-                                            Abrir <ArrowRight className="size-3" />
-                                        </span>
-                                    </div>
+                                    <ChevronRight className="hidden size-4 text-muted-foreground sm:block" aria-hidden />
                                 </Link>
                             );
                         })}
-                    </div>
+                    </Card>
                 )}
             </div>
         </div>

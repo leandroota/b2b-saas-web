@@ -7,7 +7,7 @@ Status: **Pendente** · **Em revisão** · **Feita**. Prioridade: P0 (uso diári
 | --- | --- | --- | --- | --- |
 | 1 | Home (perfil, foco imediato, publicador, atividade) | `/` | Feita | Nome do perfil 12 → 17 px; títulos de seção unificados em 17 px; cartões com 20 px de padding e 24 px de espaço; prioridades em português; publicador sem corte no celular |
 | 2 | Dashboard executivo (Admin) | `/dashboard` | Feita | Três seções com título (Desempenho, Projetos e prioridades, Time); tabela com 6 projetos + "Ver todos"; tarefas críticas em lista enxuta; sem eyebrows em caixa alta; tabela responsiva no celular; altura da página 5500 → 5050 px |
-| 3 | Projetos: lista | `/projects` | Pendente | |
+| 3 | Projetos: lista | `/projects` | Feita | Cabeçalho com subtítulo e um só botão primário; busca + 3 filtros segmentados em vez de 4 grupos soltos; cartão com nome 17 px, saúde e método em uma linha, progresso em destaque; sem ícone-marca d'água, selo "Ativo" redundante, badge "Admin" e botão de menu sem função; lista com colunas responsivas |
 | 4 | Projeto: Kanban | `/projects/[id]` aba Kanban | Pendente | |
 | 5 | Projeto: Atividades | `/projects/[id]` aba Atividades | Pendente | Largura já alinhada |
 | 6 | Tarefas: minhas tarefas | `/tasks?tab=tasks` | Pendente | |
