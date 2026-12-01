@@ -9,7 +9,7 @@ Status: **Pendente** · **Em revisão** · **Feita**. Prioridade: P0 (uso diári
 | 2 | Dashboard executivo (Admin) | `/dashboard` | Feita | Três seções com título (Desempenho, Projetos e prioridades, Time); tabela com 6 projetos + "Ver todos"; tarefas críticas em lista enxuta; sem eyebrows em caixa alta; tabela responsiva no celular; altura da página 5500 → 5050 px |
 | 3 | Projetos: lista | `/projects` | Feita | Cabeçalho com subtítulo e um só botão primário; busca + 3 filtros segmentados em vez de 4 grupos soltos; cartão com nome 17 px, saúde e método em uma linha, progresso em destaque; sem ícone-marca d'água, selo "Ativo" redundante, badge "Admin" e botão de menu sem função; lista com colunas responsivas |
 | 4 | Projeto: Kanban | `/projects/[id]` aba Kanban | Feita | Quadro em largura total (cockpit lateral oculto só nesta aba e só aparece a partir de xl nas demais); cabeçalho do projeto em uma linha (título 28 px, status e método em frase); filtros com rótulos normais e botões em cápsula; selos de prioridade com contraste AA no claro; cabeçalho enxuto no celular. Arrastar cards segue funcionando |
-| 5 | Projeto: Atividades | `/projects/[id]` aba Atividades | Pendente | Largura já alinhada |
+| 5 | Projeto: Atividades | `/projects/[id]` aba Atividades | Feita | Barra de abas com tamanho e posição fixos em todas as abas (832 px, alinhada à esquerda com o cabeçalho); publicador e timeline em cartões na mesma largura; título duplicado removido; feed filtrado pelo projeto ("Atividade do projeto"); estado vazio com orientação. Pendente de produto: o publicador ainda posta em "Workspace Geral" dentro de um projeto |
 | 6 | Tarefas: minhas tarefas | `/tasks?tab=tasks` | Pendente | |
 
 ## P1: fluxos frequentes

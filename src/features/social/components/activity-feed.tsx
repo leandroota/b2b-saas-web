@@ -98,9 +98,11 @@ type FeedItem =
 interface ActivityFeedProps {
     projectId?: string | 'all';
     communityFilter?: 'all' | 'communities-only' | string;
+    title?: string;
+    subtitle?: string;
 }
 
-export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: ActivityFeedProps) {
+export function ActivityFeed({ projectId = 'all', communityFilter = 'all', title = 'Atividade do Workspace', subtitle = 'Acompanhe o fluxo do workspace em tempo real' }: ActivityFeedProps) {
     const { currentUser, activities, projects, communityPosts, joinedCommunityIds, teamStatus } = useAppStore();
     const [mounted, setMounted] = useState(false);
     const [selectedStatus, setSelectedStatus] = useState<string | null>(null);
@@ -162,8 +164,8 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
             <div className="py-5 border-b border-border bg-transparent px-8">
                 <div className="flex items-center justify-between mb-6">
                     <div className="flex flex-col gap-1">
-                        <h2 className="text-[17px] font-semibold tracking-tight">Atividade do Workspace</h2>
-                        <p className="text-[13px] text-muted-foreground">Acompanhe o fluxo do workspace em tempo real</p>
+                        <h2 className="text-[17px] font-semibold tracking-tight">{title}</h2>
+                        <p className="text-[13px] text-muted-foreground">{subtitle}</p>
                     </div>
                     <Badge variant="secondary" className="font-mono text-[11px] bg-primary/10 text-primary border-primary/20 animate-pulse px-3 py-1">Ao vivo</Badge>
                 </div>
@@ -284,8 +286,9 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                 <div className="py-6 px-6 space-y-6">
                     {feedItems.length === 0 && (
                         <div className="flex flex-col items-center justify-center py-12 text-center space-y-3">
-                            <div className="text-3xl">🌊</div>
-                            <p className="text-sm font-bold text-muted-foreground">Nenhuma atividade ainda</p>
+                            <div className="text-3xl" aria-hidden>🌊</div>
+                            <p className="text-[17px] font-semibold">Nenhuma atividade ainda</p>
+                            <p className="text-sm text-muted-foreground">Publique uma atualização ou conclua uma tarefa para começar a linha do tempo</p>
                         </div>
                     )}
 
