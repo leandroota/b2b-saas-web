@@ -118,6 +118,9 @@ interface AppState {
     toggleRole: () => void;
     updateCurrentUser: (data: Partial<Pick<AppState['currentUser'], 'name' | 'jobTitle' | 'jobObjective'>>) => void;
 
+    // Project Actions
+    addProject: (input: { name: string; description?: string; methodology: string }) => string;
+
     // Community Actions
     joinCommunity: (communityId: string) => void;
     leaveCommunity: (communityId: string) => void;
@@ -225,6 +228,25 @@ export const useAppStore = create<AppState>((set) => ({
             c.id === communityId ? { ...c, memberCount: Math.max(0, c.memberCount - 1) } : c
         ),
     })),
+    addProject: (input) => {
+        const id = `proj_${Date.now().toString(36)}`;
+        set((state) => ({
+            projects: [
+                ...state.projects,
+                {
+                    id,
+                    name: input.name,
+                    status: 'No Prazo',
+                    color: 'text-primary',
+                    involvedMembers: [state.currentUser.email],
+                    health: 'on-time' as const,
+                    completionRate: 0,
+                    methodology: input.methodology,
+                },
+            ],
+        }));
+        return id;
+    },
     createCommunity: (community) => set((state) => {
         const newCommunity: Community = {
             ...community,

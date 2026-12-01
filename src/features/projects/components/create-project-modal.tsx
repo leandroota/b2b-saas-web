@@ -18,15 +18,15 @@ export function CreateProjectModal() {
 
     return (
         <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger render={<Button className="font-mono gap-2" />}>
+            <DialogTrigger render={<Button className="shrink-0 gap-2 px-5" />}>
                 <Plus className="size-4" />
-                Novo Projeto
+                Novo projeto
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[425px]">
+            <DialogContent className="rounded-3xl p-6 sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle className="font-mono text-xl">Novo Projeto</DialogTitle>
+                    <DialogTitle className="text-[22px] font-bold tracking-tight">Novo projeto</DialogTitle>
                     <DialogDescription>
-                        Configure seu novo ambiente de trabalho. Escolha o nome e a metodologia ideal para sua equipe.
+                        Escolha o nome e a metodologia que combinam com o seu time.
                     </DialogDescription>
                 </DialogHeader>
                 <div className="py-4">

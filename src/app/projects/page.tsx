@@ -3,12 +3,11 @@
 import { useAppStore } from "@/store/use-app-store";
 import { useState, useMemo } from "react";
 import {
-    FolderKanban, Plus, ChevronRight,
+    FolderKanban, ChevronRight,
     Search, LayoutGrid, List, CheckCircle2, AlertTriangle, TrendingUp,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { CreateProjectModal } from "@/features/projects/components/create-project-modal";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
@@ -94,10 +93,7 @@ export default function ProjectsPage() {
                         <h1 className="text-[34px] font-bold leading-tight tracking-tight text-foreground">Projetos</h1>
                         <p className="text-[15px] text-muted-foreground">{counts.active} ativos · {counts.closed} encerrados</p>
                     </div>
-                    <Button className="shrink-0 px-5">
-                        <Plus className="size-4" />
-                        Novo projeto
-                    </Button>
+                    <CreateProjectModal />
                 </div>
 
                 {/* Busca e visualização */}
