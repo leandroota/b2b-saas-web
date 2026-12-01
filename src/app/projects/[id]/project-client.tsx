@@ -33,6 +33,7 @@ import { ProjectFiles } from "@/features/projects/components/project-files";
 import { ProjectAICockpit } from "@/features/projects/components/project-ai-cockpit";
 import { ActivityFeed } from "@/features/social/components/activity-feed";
 import { Publisher } from "@/features/social/components/publisher";
+import { ProjectOverview } from "@/features/projects/components/project-overview";
 import { ExecutionInsights } from "@/features/dashboard/components/execution-insights";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { motion, AnimatePresence } from "framer-motion";
@@ -270,22 +271,18 @@ export default function ProjectPage() {
                                     <ProjectFiles />
                                 ) : activeTab === "ai-agents" ? (
                                     <ProjectAICockpit />
+                                ) : activeTab === "overview" ? (
+                                    <ProjectOverview projectId={id} />
+                                ) : activeTab === "backlog" ? (
+                                    <TaskListView tasks={projectTasks.filter((t) => t.status === "BACKLOG" || t.status === "TODO")} />
                                 ) : (
-                                    <div className="p-8 h-full overflow-auto">
-                                        <div className="rounded-[2.5rem] border-2 border-dashed border-border/40 h-full flex flex-col items-center justify-center text-center p-12 space-y-4 bg-card/5">
-                                            <div className="size-16 rounded-[1.5rem] bg-muted/30 flex items-center justify-center border border-border/50">
-                                                <Settings2 className="size-8 text-muted-foreground" />
-                                            </div>
-                                            <div className="space-y-2">
-                                                <h2 className="text-xl font-semibold font-mono tracking-tighter">Em Construção</h2>
-                                                <p className="text-muted-foreground text-[11px] font-medium uppercase tracking-[0.04em] max-w-xs mx-auto">
-                                                    O módulo {activeTab} está sendo calibrado para performance máxima.
-                                                </p>
-                                            </div>
-                                            <Button variant="secondary" className="font-bold text-[11px] h-9 px-6 rounded-xl">
-                                                Ver Roadmap
-                                            </Button>
+                                    <div className="mx-auto flex h-full max-w-xl flex-col items-center justify-center gap-2 px-6 text-center">
+                                        <div className="mb-2 flex size-14 items-center justify-center rounded-2xl bg-muted">
+                                            <Settings2 className="size-6 text-muted-foreground" aria-hidden />
                                         </div>
+                                        <h2 className="text-[17px] font-semibold">Esta área ainda não está disponível</h2>
+                                        <p className="text-sm text-muted-foreground">Estamos preparando objetivos e metas do projeto. Enquanto isso, acompanhe o andamento na Visão geral.</p>
+                                        <Button variant="secondary" className="mt-3 px-5" onClick={() => setActiveTab("overview")}>Ir para a Visão geral</Button>
                                     </div>
                                 )}
                             </motion.div>
