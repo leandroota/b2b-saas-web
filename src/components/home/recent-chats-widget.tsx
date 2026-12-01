@@ -22,7 +22,7 @@ export function RecentChatsWidget() {
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                     <MessageSquare className="size-4 text-primary" />
-                    <h2 className="text-[11px] font-semibold tracking-[0.3em] text-muted-foreground text-left">Conversas Recentes</h2>
+                    <h2 className="text-[11px] font-semibold text-muted-foreground text-left">Conversas Recentes</h2>
                 </div>
             </div>
 
@@ -61,7 +61,7 @@ export function RecentChatsWidget() {
 
                         <div className="flex flex-col flex-1 min-w-0 text-left">
                             <span className="text-[11px] font-semibold tracking-tight group-hover:text-primary transition-colors">{item.name}</span>
-                            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em] truncate">{item.context}</span>
+                            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em] truncate">{item.context}</span>
                         </div>
 
                         <div className="size-8 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity">

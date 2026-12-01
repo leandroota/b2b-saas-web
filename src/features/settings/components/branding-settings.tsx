@@ -47,14 +47,14 @@ export function BrandingSettings() {
                         <CardContent className="space-y-6">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                 <div className="space-y-2">
-                                    <Label className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Cor Primária (Highlights)</Label>
+                                    <Label className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Cor Primária (Highlights)</Label>
                                     <div className="flex gap-2">
                                         <div className="size-10 rounded-lg bg-primary border border-border shadow-inner" />
                                         <Input defaultValue="#7c3aed" className="font-mono bg-background/50 h-10" />
                                     </div>
                                 </div>
                                 <div className="space-y-2">
-                                    <Label className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Cor de Fundo (Padrão)</Label>
+                                    <Label className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Cor de Fundo (Padrão)</Label>
                                     <div className="flex gap-2">
                                         <div className="size-10 rounded-lg bg-background border border-border shadow-inner" />
                                         <Input defaultValue="#09090b" className="font-mono bg-background/50 h-10" />
@@ -74,7 +74,7 @@ export function BrandingSettings() {
                         <CardContent className="space-y-6">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                 <div className="space-y-2">
-                                    <Label className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Fonte Principal</Label>
+                                    <Label className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Fonte Principal</Label>
                                     <Select defaultValue="inter">
                                         <SelectTrigger className="bg-background/50 h-10">
                                             <SelectValue placeholder="Selecione a fonte" />
@@ -87,7 +87,7 @@ export function BrandingSettings() {
                                     </Select>
                                 </div>
                                 <div className="space-y-2">
-                                    <Label className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Arredondamento (Radius)</Label>
+                                    <Label className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Arredondamento (Radius)</Label>
                                     <Select defaultValue="0.5rem">
                                         <SelectTrigger className="bg-background/50 h-10">
                                             <SelectValue placeholder="Selecione o raio" />
@@ -117,7 +117,7 @@ export function BrandingSettings() {
                                 <CardTitle className="text-base font-mono">Exportar Asset Bundle</CardTitle>
                                 <CardDescription className="max-w-xs mx-auto">Gere um pacote com todos os logos, ícones e guias de estilo deste workspace.</CardDescription>
                             </div>
-                            <Button variant="outline" className="font-bold font-mono text-[11px] tracking-[0.2em]">Gerar ZIP</Button>
+                            <Button variant="outline" className="font-bold font-mono text-[11px]">Gerar ZIP</Button>
                         </CardContent>
                     </Card>
                 </div>
@@ -147,7 +147,7 @@ export function BrandingSettings() {
                                 </div>
                             </div>
                             <div className="absolute inset-x-0 bottom-0 p-4 border-t border-border/30 bg-muted/5">
-                                <p className="text-[11px] font-bold text-muted-foreground text-center tracking-[0.3em]">Flyproj White-Label Engine</p>
+                                <p className="text-[11px] font-bold text-muted-foreground text-center">Flyproj White-Label Engine</p>
                             </div>
                         </div>
                     </div>

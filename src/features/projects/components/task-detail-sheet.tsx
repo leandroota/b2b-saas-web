@@ -19,7 +19,7 @@ import { COLUMNS, PEOPLE, PRIORITIES, avatarUrl, personName } from "../lib/kanba
 import type { Task, TaskPriority, TaskStatus } from "../lib/task-schema";
 import { FieldSelect } from "./field-select";
 
-const fieldLabel = "text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground";
+const fieldLabel = "text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground";
 
 interface TaskDetailSheetProps {
     taskId: string | null;
@@ -62,7 +62,7 @@ function DetailBody({ task, onClose }: { task: Task; onClose: () => void }) {
     return (
         <>
             <SheetHeader>
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">{task.id}</span>
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">{task.id}</span>
                 <SheetTitle className="sr-only">{task.title}</SheetTitle>
                 <SheetDescription className="sr-only">Detalhes da tarefa {task.id}</SheetDescription>
                 <Input

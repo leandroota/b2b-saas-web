@@ -48,7 +48,7 @@ export function SettingsView() {
             <header className="shrink-0 border-b border-border/50 bg-card/30 backdrop-blur-md px-8 py-6 z-20">
                 <div className="flex items-center justify-between">
                     <div className="flex flex-col">
-                        <h1 className="text-[11px] font-semibold font-mono tracking-[0.3em] text-primary mb-1">Control Center</h1>
+                        <h1 className="text-[11px] font-semibold font-mono text-primary mb-1">Control Center</h1>
                         <div className="flex items-center gap-2">
                             <span className="text-3xl font-bold font-mono tracking-tighter text-foreground">Configurações</span>
                         </div>
@@ -57,7 +57,7 @@ export function SettingsView() {
                     <div className="flex items-center gap-4">
                         <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-primary/5 border border-primary/10">
                             <Shield className="size-3.5 text-primary" />
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">Acesso: {currentUser.role}</span>
+                            <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-primary">Acesso: {currentUser.role}</span>
                         </div>
                     </div>
                 </div>
@@ -69,28 +69,28 @@ export function SettingsView() {
                         <TabsList className="h-11 bg-muted/30 border border-border/50 p-1 gap-1 rounded-xl w-fit flex justify-center bg-clip-padding backdrop-blur-sm mx-auto">
                             <TabsTrigger
                                 value="profile"
-                                className="relative rounded-lg px-4 h-full data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm font-mono font-semibold text-[11px] tracking-[0.2em] transition-all hover:bg-background/50 hover:text-primary gap-2"
+                                className="relative rounded-lg px-4 h-full data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm font-mono font-semibold text-[11px] transition-all hover:bg-background/50 hover:text-primary gap-2"
                             >
                                 <User className="size-3" />
                                 Perfil
                             </TabsTrigger>
                             <TabsTrigger
                                 value="workspace"
-                                className="relative rounded-lg px-4 h-full data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm font-mono font-semibold text-[11px] tracking-[0.2em] transition-all hover:bg-background/50 hover:text-primary gap-2"
+                                className="relative rounded-lg px-4 h-full data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm font-mono font-semibold text-[11px] transition-all hover:bg-background/50 hover:text-primary gap-2"
                             >
                                 <Building2 className="size-3" />
                                 Workspace
                             </TabsTrigger>
                             <TabsTrigger
                                 value="team"
-                                className="relative rounded-lg px-4 h-full data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm font-mono font-semibold text-[11px] tracking-[0.2em] transition-all hover:bg-background/50 hover:text-primary gap-2"
+                                className="relative rounded-lg px-4 h-full data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm font-mono font-semibold text-[11px] transition-all hover:bg-background/50 hover:text-primary gap-2"
                             >
                                 <Users className="size-3" />
                                 Equipe
                             </TabsTrigger>
                             <TabsTrigger
                                 value="integrations"
-                                className="relative rounded-lg px-4 h-full data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm font-mono font-semibold text-[11px] tracking-[0.2em] transition-all hover:bg-background/50 hover:text-primary gap-2"
+                                className="relative rounded-lg px-4 h-full data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm font-mono font-semibold text-[11px] transition-all hover:bg-background/50 hover:text-primary gap-2"
                             >
                                 <Zap className="size-3" />
                                 Integrações
@@ -98,14 +98,14 @@ export function SettingsView() {
                             <PermissionGuard role="ADMIN">
                                 <TabsTrigger
                                     value="automation"
-                                    className="relative rounded-lg px-4 h-full data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm font-mono font-semibold text-[11px] tracking-[0.2em] transition-all hover:bg-background/50 hover:text-primary gap-2"
+                                    className="relative rounded-lg px-4 h-full data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm font-mono font-semibold text-[11px] transition-all hover:bg-background/50 hover:text-primary gap-2"
                                 >
                                     <Workflow className="size-3" />
                                     Automação
                                 </TabsTrigger>
                                 <TabsTrigger
                                     value="branding"
-                                    className="relative rounded-lg px-4 h-full data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm font-mono font-semibold text-[11px] tracking-[0.2em] transition-all hover:bg-background/50 hover:text-primary gap-2"
+                                    className="relative rounded-lg px-4 h-full data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm font-mono font-semibold text-[11px] transition-all hover:bg-background/50 hover:text-primary gap-2"
                                 >
                                     <Palette className="size-3" />
                                     Personalização
@@ -142,11 +142,11 @@ export function SettingsView() {
 
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
                                         <div className="space-y-2">
-                                            <Label className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Nome Completo</Label>
+                                            <Label className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Nome Completo</Label>
                                             <Input defaultValue={currentUser.name} className="bg-background/50" />
                                         </div>
                                         <div className="space-y-2">
-                                            <Label className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">E-mail</Label>
+                                            <Label className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">E-mail</Label>
                                             <Input defaultValue={currentUser.email} disabled className="bg-muted/50" />
                                         </div>
                                     </div>
@@ -183,11 +183,11 @@ export function SettingsView() {
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                             <div className="space-y-4">
                                                 <div className="space-y-2">
-                                                    <Label className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Nome da Organização</Label>
+                                                    <Label className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Nome da Organização</Label>
                                                     <Input defaultValue="Flyproj Acme" className="bg-background/50 h-11" />
                                                 </div>
                                                 <div className="space-y-2">
-                                                    <Label className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Workspace Slug</Label>
+                                                    <Label className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Workspace Slug</Label>
                                                     <div className="flex">
                                                         <span className="h-11 flex items-center px-3 rounded-l-md border border-r-0 border-border bg-muted/30 text-muted-foreground text-xs">
                                                             flyproj.io/
@@ -240,10 +240,10 @@ export function SettingsView() {
                                 <Table>
                                     <TableHeader className="bg-muted/30">
                                         <TableRow className="border-border/50 hover:bg-transparent">
-                                            <TableHead className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground py-4">Membro</TableHead>
-                                            <TableHead className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Cargo</TableHead>
-                                            <TableHead className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Status</TableHead>
-                                            <TableHead className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground text-right">Ações</TableHead>
+                                            <TableHead className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground py-4">Membro</TableHead>
+                                            <TableHead className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Cargo</TableHead>
+                                            <TableHead className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Status</TableHead>
+                                            <TableHead className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground text-right">Ações</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
@@ -266,7 +266,7 @@ export function SettingsView() {
                                                 </Badge>
                                             </TableCell>
                                             <TableCell>
-                                                <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-bold text-[11px] uppercase tracking-[0.1em]">
+                                                <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-bold text-[11px] uppercase tracking-[0.04em]">
                                                     <div className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                                     Ativo
                                                 </div>
@@ -295,7 +295,7 @@ export function SettingsView() {
                                                 </Badge>
                                             </TableCell>
                                             <TableCell>
-                                                <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-bold text-[11px] uppercase tracking-[0.1em]">
+                                                <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-bold text-[11px] uppercase tracking-[0.04em]">
                                                     <div className="size-1.5 rounded-full bg-emerald-500" />
                                                     Ativo
                                                 </div>

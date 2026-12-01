@@ -32,7 +32,7 @@ export function HomeHeader() {
         <header className="h-14 shrink-0 border-b border-border/60 bg-background/80 backdrop-blur-xl sticky top-0 z-40 flex items-center px-4 sm:px-6 gap-4">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 shrink-0 mr-2 sm:mr-4">
-                <div className="size-8 rounded-xl bg-primary/20 flex items-center justify-center text-primary text-xs font-semibold shadow-inner shadow-primary/10">
+                <div className="size-8 rounded-xl bg-primary/20 flex items-center justify-center text-primary text-xs font-semibold shadow-inner">
                     Fl
                 </div>
                 <span className="font-mono font-semibold text-sm tracking-tighter hidden sm:block">Flyproj</span>

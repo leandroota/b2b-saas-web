@@ -46,7 +46,7 @@ export function ProjectAICockpit() {
                         <Sparkles className="size-5 text-primary" />
                         AI Intel
                     </h2>
-                    <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.1em]">PM Super-Assistant Flow</p>
+                    <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.04em]">PM Super-Assistant Flow</p>
                 </div>
 
                 <div className="space-y-3">
@@ -54,7 +54,7 @@ export function ProjectAICockpit() {
                         <div key={agent.id} className="p-4 rounded-2xl border border-border/50 bg-card/30 hover:bg-card/50 transition-all cursor-pointer group">
                             <div className="flex items-center justify-between mb-2">
                                 <agent.icon className="size-5 text-primary" />
-                                <Badge variant="outline" className="text-[11px] font-semibold tracking-[0.1em] h-4">
+                                <Badge variant="outline" className="text-[11px] font-semibold h-4">
                                     {agent.status}
                                 </Badge>
                             </div>
@@ -79,7 +79,7 @@ export function ProjectAICockpit() {
                             animate={{ scale: 1, opacity: 1 }}
                             className="max-w-md space-y-6"
                         >
-                            <div className="size-20 rounded-[2rem] bg-primary/10 flex items-center justify-center text-primary mx-auto border border-primary/20 shadow-xl shadow-primary/5">
+                            <div className="size-20 rounded-[2rem] bg-primary/10 flex items-center justify-center text-primary mx-auto border border-primary/20 shadow-sm">
                                 <Mic className="size-10" />
                             </div>
                             <div className="space-y-2">
@@ -97,7 +97,7 @@ export function ProjectAICockpit() {
                             </div>
                             <Button
                                 onClick={simulateGeneration}
-                                className="w-full h-12 rounded-2xl bg-primary shadow-xl shadow-primary/20 font-semibold text-xs gap-2"
+                                className="w-full h-12 rounded-2xl bg-primary shadow-sm font-semibold text-xs gap-2"
                             >
                                 <Zap className="size-4" />
                                 Iniciar Processamento
@@ -113,7 +113,7 @@ export function ProjectAICockpit() {
                             </div>
                             <div className="space-y-1">
                                 <h3 className="text-xl font-semibold font-mono tracking-tighter">Sincronizando Neurônios</h3>
-                                <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.1em] animate-pulse">Extraindo Histórias, Regras e Tasks...</p>
+                                <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.04em] animate-pulse">Extraindo Histórias, Regras e Tasks...</p>
                             </div>
                         </div>
                     )}

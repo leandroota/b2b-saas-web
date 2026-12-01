@@ -98,7 +98,7 @@ export function ProjectChat() {
                         </h3>
                         <div className="flex items-center gap-1.5">
                             <div className="size-1.5 rounded-full bg-green-500 animate-pulse" />
-                            <span className="text-[11px] text-muted-foreground font-medium uppercase tracking-[0.1em]">3 ativos</span>
+                            <span className="text-[11px] text-muted-foreground font-medium uppercase tracking-[0.04em]">3 ativos</span>
                         </div>
                     </div>
                 </div>
@@ -157,7 +157,7 @@ export function ProjectChat() {
                                     <div className={cn(
                                         "px-3 py-2 rounded-2xl text-sm leading-relaxed",
                                         isMine
-                                            ? "bg-primary text-primary-foreground rounded-tr-none shadow-sm shadow-primary/20"
+                                            ? "bg-primary text-primary-foreground rounded-tr-none shadow-sm"
                                             : "bg-muted/50 border border-border/10 rounded-tl-none"
                                     )}>
                                         {message.content}

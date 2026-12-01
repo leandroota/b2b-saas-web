@@ -112,7 +112,7 @@ export function MessagingDrawer() {
                                 </div>
                                 <div>
                                     <h3 className="text-lg font-semibold font-mono tracking-tight">Mensagens</h3>
-                                    <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.1em]">Inbox Unificado</p>
+                                    <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.04em]">Inbox Unificado</p>
                                 </div>
                             </div>
                             <Button variant="ghost" size="icon-xs" onClick={closeMessaging} className="size-8 text-muted-foreground hover:text-destructive hover:bg-destructive/5">
@@ -199,7 +199,7 @@ export function MessagingDrawer() {
                                                 </div>
                                                 <p className="text-[11px] text-muted-foreground/80 truncate font-medium">{conv.lastMsg}</p>
                                                 <div className="mt-1 flex items-center gap-2">
-                                                    <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">{conv.participants} membros</span>
+                                                    <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">{conv.participants} membros</span>
                                                     {conv.unread > 0 && <Badge className="h-3.5 px-1 rounded-sm text-[11px] bg-primary font-bold transition-all animate-pulse">Novo</Badge>}
                                                 </div>
                                             </div>
@@ -229,7 +229,7 @@ export function MessagingDrawer() {
                                                 <p className="text-[11px] text-muted-foreground/80 truncate font-medium">{conv.lastMsg}</p>
                                                 <div className="mt-1 flex items-center gap-2">
                                                     <Badge variant="outline" className="text-[11px] h-3.5 px-1 border-muted-foreground/20 font-bold">{conv.context}</Badge>
-                                                    <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">{conv.participants} membros</span>
+                                                    <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">{conv.participants} membros</span>
                                                     {conv.unread > 0 && <Badge className="size-4 p-0 rounded-full flex items-center justify-center text-[11px] bg-primary ml-auto">{conv.unread}</Badge>}
                                                 </div>
                                             </div>
@@ -283,7 +283,7 @@ export function MessagingDrawer() {
                                             {activeConversation?.type === 'person' ? 'TEAM' : 'GROUP'}
                                         </Badge>
                                     </h3>
-                                    <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.1em] leading-none">
+                                    <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.04em] leading-none">
                                         {activeConversation?.context || "Carregando..."}
                                         {activeConversation?.participants && ` • ${activeConversation.participants} p.`}
                                     </p>
@@ -323,7 +323,7 @@ export function MessagingDrawer() {
                                             {msg.content}
                                         </div>
                                         <div className="flex items-center gap-1.5 px-1">
-                                            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
+                                            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">
                                                 {mounted ? new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "--:--"}
                                             </span>
                                             {isMe && <CheckCheck className="size-3 text-primary" />}
@@ -362,7 +362,7 @@ export function MessagingDrawer() {
                                 <Button
                                     onClick={handleSendMessage}
                                     disabled={!inputValue.trim()}
-                                    className="h-8 px-4 rounded-xl shadow-lg shadow-primary/10 font-bold text-[11px]"
+                                    className="h-8 px-4 rounded-xl shadow-sm font-bold text-[11px]"
                                 >
                                     <Send className="size-3.5 mr-2" />
                                     Enviar

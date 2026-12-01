@@ -24,7 +24,7 @@ export function ProjectSidebar() {
                         </div>
                         <div>
                             <h2 className="text-sm font-semibold font-mono tracking-tighter">Projeto Alpha</h2>
-                            <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.1em]">Sprint 12 em curso</p>
+                            <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.04em]">Sprint 12 em curso</p>
                         </div>
                     </div>
 
@@ -39,7 +39,7 @@ export function ProjectSidebar() {
                                 className={cn(
                                     "w-full flex items-center justify-between px-4 py-2.5 rounded-xl transition-all group",
                                     item.active
-                                        ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+                                        ? "bg-primary text-primary-foreground shadow-sm"
                                         : "text-foreground/75 hover:bg-muted/50 hover:text-foreground"
                                 )}
                             >
@@ -59,7 +59,7 @@ export function ProjectSidebar() {
                 <div className="space-y-4">
                     <div className="flex items-center gap-2 px-2">
                         <Target className="size-3.5 text-primary" />
-                        <h3 className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground">Metas da Semana</h3>
+                        <h3 className="text-[11px] font-semibold text-muted-foreground">Metas da Semana</h3>
                     </div>
 
                     <div className="p-5 rounded-3xl bg-background/50 border border-border/50 space-y-4 relative overflow-hidden group">
@@ -83,7 +83,7 @@ export function ProjectSidebar() {
 
                 {/* 3. Quick Actions */}
                 <div className="mt-auto pt-6 border-t border-border/40">
-                    <Button variant="ghost" className="w-full justify-between text-[11px] font-semibold uppercase tracking-[0.1em] group text-muted-foreground hover:text-primary">
+                    <Button variant="ghost" className="w-full justify-between text-[11px] font-semibold uppercase tracking-[0.04em] group text-muted-foreground hover:text-primary">
                         Configurações do Projeto
                         <Settings className="size-3 group-hover:rotate-45 transition-transform" />
                     </Button>

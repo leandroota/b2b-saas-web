@@ -54,7 +54,7 @@ export function CreateCommunityModal({ open, onOpenChange }: CreateCommunityModa
                         </div>
                         <div>
                             <h2 className="text-sm font-semibold tracking-tight">Novo Grupo</h2>
-                            <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.1em]">Crie um espaço de interesse compartilhado</p>
+                            <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.04em]">Crie um espaço de interesse compartilhado</p>
                         </div>
                     </div>
                 </div>
@@ -62,7 +62,7 @@ export function CreateCommunityModal({ open, onOpenChange }: CreateCommunityModa
                 <form onSubmit={handleSubmit(onSubmit)} className="px-6 py-5 space-y-5">
                     {/* Emoji Picker */}
                     <div className="space-y-2">
-                        <Label className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">Ícone</Label>
+                        <Label className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">Ícone</Label>
                         <div className="flex flex-wrap gap-2">
                             {EMOJI_OPTIONS.map((emoji) => (
                                 <button
@@ -83,7 +83,7 @@ export function CreateCommunityModal({ open, onOpenChange }: CreateCommunityModa
 
                     {/* Name */}
                     <div className="space-y-2">
-                        <Label className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">Nome do Grupo</Label>
+                        <Label className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">Nome do Grupo</Label>
                         <Input
                             {...register("name")}
                             aria-label="ex: Psicologia & UX, RPG Lovers..."
@@ -95,7 +95,7 @@ export function CreateCommunityModal({ open, onOpenChange }: CreateCommunityModa
 
                     {/* Category */}
                     <div className="space-y-2">
-                        <Label className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">Categoria</Label>
+                        <Label className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">Categoria</Label>
                         <Select onValueChange={(v: string | null) => { if (v) setValue("category", v); }}>
                             <SelectTrigger className="rounded-xl bg-muted/30 border-border/50 font-medium text-sm">
                                 <SelectValue placeholder="Selecione uma categoria" />
@@ -113,7 +113,7 @@ export function CreateCommunityModal({ open, onOpenChange }: CreateCommunityModa
 
                     {/* Description */}
                     <div className="space-y-2">
-                        <Label className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">Descrição</Label>
+                        <Label className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">Descrição</Label>
                         <Textarea
                             {...register("description")}
                             aria-label="Descreva o propósito deste grupo..."
@@ -135,7 +135,7 @@ export function CreateCommunityModal({ open, onOpenChange }: CreateCommunityModa
                         </Button>
                         <Button
                             type="submit"
-                            className="h-10 px-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-[11px] shadow-lg shadow-primary/20 active:scale-95 transition-all"
+                            className="h-10 px-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-[11px] shadow-sm active:scale-95 transition-all"
                         >
                             Criar Grupo
                         </Button>

@@ -72,7 +72,7 @@ export function InviteMemberModal({ open, onOpenChange }: InviteMemberModalProps
                         <>
                             <div className="space-y-4">
                                 <div className="space-y-2">
-                                    <Label className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">E-mail do Colaborador</Label>
+                                    <Label className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">E-mail do Colaborador</Label>
                                     <div className="relative">
                                         <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                                         <Input
@@ -86,7 +86,7 @@ export function InviteMemberModal({ open, onOpenChange }: InviteMemberModalProps
                                 </div>
 
                                 <div className="space-y-2">
-                                    <Label className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Cargo Inicial</Label>
+                                    <Label className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Cargo Inicial</Label>
                                     <Select value={role} onValueChange={(val) => val && setRole(val)}>
                                         <SelectTrigger className="bg-background/50 h-11">
                                             <SelectValue placeholder="Selecione um cargo" />

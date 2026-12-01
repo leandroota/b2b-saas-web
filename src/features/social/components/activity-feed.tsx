@@ -163,7 +163,7 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                 <div className="flex items-center justify-between mb-8">
                     <div className="flex flex-col gap-1">
                         <h2 className="text-xl font-bold font-mono tracking-tight">Atividade do Workspace</h2>
-                        <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">Acompanhamento de Fluxo em Tempo Real</p>
+                        <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">Acompanhamento de Fluxo em Tempo Real</p>
                     </div>
                     <Badge variant="secondary" className="font-mono text-[11px] bg-primary/10 text-primary border-primary/20 animate-pulse px-3 py-1">Ao vivo</Badge>
                 </div>
@@ -193,7 +193,7 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                     </div>
                                 </Link>
                             )}
-                            <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground text-center leading-tight w-full truncate">
+                            <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground text-center leading-tight w-full truncate">
                                 {myStatus ? "Você" : "Seu Status"}
                             </span>
                         </div>
@@ -250,7 +250,7 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                                 <p className="text-sm font-semibold tracking-tight text-foreground/90 truncate">{s.taskTitle}</p>
                                                 <div className="flex items-center gap-1.5 mt-1">
                                                     <FolderKanban className="size-3 text-muted-foreground" />
-                                                    <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">{s.projectName}</span>
+                                                    <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">{s.projectName}</span>
                                                 </div>
                                             </div>
                                             {!isMe && (
@@ -311,7 +311,7 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                                     <div className="space-y-0.5">
                                                         <p className="text-[11px] font-semibold text-foreground tracking-tight">{post.userName}</p>
                                                         <div className="flex items-center gap-2">
-                                                            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
+                                                            <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">
                                                                 {post.userRole} · {mounted ? formatDistanceToNow(new Date(post.createdAt), { addSuffix: true, locale: ptBR }) : ''}
                                                             </span>
                                                         </div>
@@ -402,7 +402,7 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                                 <div className="space-y-0.5">
                                                     <p className="text-[11px] font-semibold text-foreground tracking-tight">{activity.user?.name}</p>
                                                     <div className="flex items-center gap-2">
-                                                        <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
+                                                        <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">
                                                             {activity.user?.role ?? ''} · {mounted ? formatDistanceToNow(new Date(activity.createdAt), { addSuffix: true, locale: ptBR }) : ''}
                                                         </span>
                                                     </div>
@@ -424,7 +424,7 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                         {(activity.type as string) === 'DEPLOY' && (
                                             <div className="mt-4 ml-11 p-4 rounded-2xl bg-muted/30 border border-border/50 flex items-center justify-between group/deploy cursor-pointer hover:bg-muted/50 transition-all">
                                                 <div className="flex items-center gap-4">
-                                                    <div className="p-2 rounded-xl bg-primary text-primary-foreground shadow-lg shadow-primary/20">
+                                                    <div className="p-2 rounded-xl bg-primary text-primary-foreground shadow-sm">
                                                         <Rocket className="size-4" />
                                                     </div>
                                                     <div>
@@ -440,11 +440,11 @@ export function ActivityFeed({ projectId = 'all', communityFilter = 'all' }: Act
                                             <div className="mt-4 ml-11 grid grid-cols-2 gap-4">
                                                 <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/10 text-center space-y-1">
                                                     <p className="text-xl font-semibold font-mono text-emerald-700 dark:text-emerald-400">428</p>
-                                                    <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-emerald-700 dark:text-emerald-400">Testes Passados</p>
+                                                    <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-emerald-700 dark:text-emerald-400">Testes Passados</p>
                                                 </div>
                                                 <div className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/10 text-center space-y-1">
                                                     <p className="text-xl font-semibold font-mono text-amber-800 dark:text-amber-400">0</p>
-                                                    <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-amber-800 dark:text-amber-400">Bugs Críticos</p>
+                                                    <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-amber-800 dark:text-amber-400">Bugs Críticos</p>
                                                 </div>
                                             </div>
                                         )}

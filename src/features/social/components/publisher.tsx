@@ -227,7 +227,7 @@ export function Publisher() {
                         <Button
                             onClick={handlePublish}
                             disabled={!content.trim() && media.length === 0}
-                            className="h-10 px-6 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground shadow-xl shadow-primary/20 font-semibold text-[11px] gap-2 active:scale-95 transition-all disabled:opacity-50"
+                            className="h-10 px-6 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm font-semibold text-[11px] gap-2 active:scale-95 transition-all disabled:opacity-50"
                         >
                             Publicar
                             <Send className="size-3.5" />

@@ -17,7 +17,7 @@ export function ProjectFiles() {
             <div className="flex items-center justify-between">
                 <div className="space-y-1">
                     <h2 className="text-xl font-semibold font-mono tracking-tighter">Arquivo de Assets</h2>
-                    <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.1em]">Documentos, Specs e Media do Projeto</p>
+                    <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.04em]">Documentos, Specs e Media do Projeto</p>
                 </div>
                 <Button className="gap-2 font-bold text-[11px] h-9 px-4">
                     <Upload className="size-3.5" />
@@ -63,7 +63,7 @@ export function ProjectFiles() {
 
                         <div className="space-y-1 relative z-10">
                             <h3 className="font-mono font-bold text-sm truncate tracking-tight">{file.name}</h3>
-                            <div className="flex items-center gap-3 text-[11px] text-muted-foreground font-medium uppercase tracking-[0.1em]">
+                            <div className="flex items-center gap-3 text-[11px] text-muted-foreground font-medium uppercase tracking-[0.04em]">
                                 <span>{file.type}</span>
                                 <span>•</span>
                                 <span>{file.size}</span>
@@ -78,7 +78,7 @@ export function ProjectFiles() {
                     <div className="size-10 rounded-full bg-muted/50 flex items-center justify-center group-hover:scale-110 transition-transform">
                         <Plus className="size-5 text-muted-foreground" />
                     </div>
-                    <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Adicionar Novo</span>
+                    <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Adicionar Novo</span>
                 </button>
             </div>
         </div>

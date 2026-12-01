@@ -138,7 +138,7 @@ export default function ProjectPage() {
                     <div className="flex items-start justify-between">
                         <div className="space-y-2">
                             <div className="flex items-center gap-4">
-                                <div className="size-10 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
+                                <div className="size-10 rounded-xl bg-primary flex items-center justify-center shadow-sm">
                                     <Users className="size-5 text-white" />
                                 </div>
                                 <div className="flex flex-col">
@@ -152,7 +152,7 @@ export default function ProjectPage() {
                                             </DropdownMenuTrigger>
                                             <DropdownMenuContent className="w-80 rounded-2xl border-border/50 bg-card/90 backdrop-blur-xl shadow-2xl p-2 select-none" align="start">
                                                 <div className="px-3 py-2 border-b border-border/50 mb-1 flex items-center justify-between">
-                                                    <span className="text-[11px] font-semibold uppercase text-muted-foreground tracking-[0.1em]">Alternar Contexto</span>
+                                                    <span className="text-[11px] font-semibold uppercase text-muted-foreground tracking-[0.04em]">Alternar Contexto</span>
                                                     <Badge variant="secondary" className="text-[11px] h-4">Alpha v1.2</Badge>
                                                 </div>
                                                 <DropdownMenuItem
@@ -190,7 +190,7 @@ export default function ProjectPage() {
                                             {projectData.status.toUpperCase()}
                                         </Badge>
                                     </div>
-                                    <p className="text-[11px] text-muted-foreground font-semibold font-mono tracking-[0.2em] mt-1 italic">
+                                    <p className="text-[11px] text-muted-foreground font-semibold font-mono mt-1 italic">
                                         {projectData.methodology} • SPRINT ATIVO
                                     </p>
                                 </div>
@@ -251,7 +251,7 @@ export default function ProjectPage() {
                                                 <div className="max-w-4xl mx-auto px-8 py-10 space-y-8">
                                                     <div className="flex items-center gap-3 px-4 mb-4">
                                                         <div className="size-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px] shadow-primary" />
-                                                        <h3 className="text-[11px] font-semibold tracking-[0.3em] text-muted-foreground">Log de Atividades do Projeto</h3>
+                                                        <h3 className="text-[11px] font-semibold text-muted-foreground">Log de Atividades do Projeto</h3>
                                                     </div>
                                                     <ActivityFeed />
                                                 </div>
@@ -276,7 +276,7 @@ export default function ProjectPage() {
                                             </div>
                                             <div className="space-y-2">
                                                 <h2 className="text-xl font-semibold font-mono tracking-tighter">Em Construção</h2>
-                                                <p className="text-muted-foreground text-[11px] font-medium uppercase tracking-[0.1em] max-w-xs mx-auto">
+                                                <p className="text-muted-foreground text-[11px] font-medium uppercase tracking-[0.04em] max-w-xs mx-auto">
                                                     O módulo {activeTab} está sendo calibrado para performance máxima.
                                                 </p>
                                             </div>

@@ -101,7 +101,7 @@ export function AutomationRules() {
                             </div>
                             <div className="flex items-center gap-4 border-l border-border/50 pl-6 shrink-0">
                                 <div className="flex flex-col items-end gap-1.5 min-w-[80px]">
-                                    <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+                                    <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">
                                         {rule.enabled ? "Ativo" : "Inativo"}
                                     </span>
                                     <Switch
@@ -129,7 +129,7 @@ export function AutomationRules() {
                     <div className="space-y-2">
                         <div className="flex items-center gap-2 text-primary">
                             <Workflow className="size-5" />
-                            <span className="text-xs font-mono font-bold tracking-[0.2em]">Visual Builder (BETA)</span>
+                            <span className="text-xs font-mono font-bold">Visual Builder (BETA)</span>
                         </div>
                         <h3 className="text-2xl font-bold tracking-tight">Crie fluxos complexos em segundos</h3>
                         <p className="text-muted-foreground text-sm max-w-xl leading-relaxed">
@@ -158,7 +158,7 @@ export function AutomationRules() {
                             </div>
                         </div>
                         <ArrowRight className="size-5 text-primary/30 shrink-0" />
-                        <div className="p-4 rounded-2xl bg-primary border border-primary/20 shadow-xl shadow-primary/20 flex items-center gap-4 min-w-[200px]">
+                        <div className="p-4 rounded-2xl bg-primary border border-primary/20 shadow-sm flex items-center gap-4 min-w-[200px]">
                             <div className="size-10 rounded-xl bg-white/20 flex items-center justify-center border border-white/20">
                                 <Zap className="size-5 text-white" />
                             </div>
@@ -169,7 +169,7 @@ export function AutomationRules() {
                         </div>
                     </div>
 
-                    <Button variant="default" className="font-bold text-[11px] px-8 shadow-lg shadow-primary/20">
+                    <Button variant="default" className="font-bold text-[11px] px-8 shadow-sm">
                         Começar a Desenhar Planos
                     </Button>
                 </div>

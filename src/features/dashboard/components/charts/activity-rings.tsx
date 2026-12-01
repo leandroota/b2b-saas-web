@@ -79,7 +79,7 @@ export function ActivityRings({ rings, centerValue, centerLabel, className }: Ac
                     <p className="text-[4.5rem] sm:text-[5.5rem]">
                         <CountUp value={centerValue} active={active} reduced={reduced} suffix="%" className={HERO_NUMBER} suffixClassName={HERO_UNIT} />
                     </p>
-                    <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-foreground/75">{centerLabel}</p>
+                    <p className="mt-2 text-xs font-bold uppercase text-foreground/75">{centerLabel}</p>
                 </div>
             </div>
 

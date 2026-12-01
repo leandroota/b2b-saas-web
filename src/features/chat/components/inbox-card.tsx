@@ -25,7 +25,7 @@ export function InboxCard() {
                         isMessagingOpen ? "text-white" : "text-primary"
                     )} />
                     <span className={cn(
-                        "text-[11px] font-semibold font-mono tracking-[0.2em]",
+                        "text-[11px] font-semibold font-mono",
                         isMessagingOpen ? "text-white/80" : "text-primary"
                     )}>
                         Inbox Mensagens

@@ -98,8 +98,7 @@ export function ManagementDashboard() {
 
             {/* ─── Page title ─── */}
             <div>
-                <p className="text-[11px] font-semibold font-mono tracking-[0.2em] text-primary mb-0.5">Admin · Management Suite</p>
-                <h1 className="text-2xl font-semibold font-mono tracking-tighter text-foreground">Visão Executiva</h1>
+                <h1 className="text-[34px] font-bold leading-tight tracking-tight text-foreground">Visão Executiva</h1>
             </div>
 
             {/* ─── KPI row ─── */}
@@ -152,7 +151,7 @@ export function ManagementDashboard() {
                                     {kpi.alert && <span className="size-2.5 rounded-full bg-red-500 animate-pulse" />}
                                 </div>
                                 <div>
-                                    <p className="text-xs font-bold tracking-[0.14em] text-foreground">{kpi.label}</p>
+                                    <p className="text-xs font-bold text-foreground">{kpi.label}</p>
                                     <p className="mt-1 text-xs font-medium text-foreground/70">{kpi.sub}</p>
                                 </div>
                             </div>
@@ -172,7 +171,7 @@ export function ManagementDashboard() {
                 <Card className="xl:col-span-2 border-border/50 bg-card/30">
                     <CardHeader className="px-5 pt-5 pb-3 flex flex-row items-center justify-between space-y-0">
                         <div>
-                            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">Monitoramento</p>
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-primary">Monitoramento</p>
                             <h2 className="text-sm font-semibold tracking-tight">Saúde dos Projetos</h2>
                         </div>
                         {/* Filter pills */}
@@ -196,11 +195,11 @@ export function ManagementDashboard() {
                             {/* Table header */}
                             <div className="grid grid-cols-[2fr_1fr_1fr_100px_80px] gap-3 px-3 py-2">
                                 {["Projeto", "Saúde", "Método", "Progresso", ""].map(h => (
-                                    <span key={h} className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">{h}</span>
+                                    <span key={h} className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">{h}</span>
                                 ))}
                             </div>
                             {filteredProjects.length === 0 && (
-                                <p className="text-xs text-muted-foreground text-center py-6 font-bold uppercase tracking-[0.1em]">Nenhum projeto</p>
+                                <p className="text-xs text-muted-foreground text-center py-6 font-bold uppercase tracking-[0.04em]">Nenhum projeto</p>
                             )}
                             {filteredProjects.map(project => {
                                 const health = healthConfig[project.health];
@@ -226,7 +225,7 @@ export function ManagementDashboard() {
                                             {health.label}
                                         </span>
                                         {/* Methodology */}
-                                        <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                                        <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">
                                             {project.methodology ?? "—"}
                                         </span>
                                         {/* Progress */}
@@ -259,7 +258,7 @@ export function ManagementDashboard() {
                 {/* ── Critical Tasks (1/3) ── */}
                 <Card className="border-border/50 bg-card/30 flex flex-col">
                     <CardHeader className="px-5 pt-5 pb-3 space-y-0">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-red-700 dark:text-red-400">Atenção Imediata</p>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-red-700 dark:text-red-400">Atenção Imediata</p>
                         <h2 className="text-sm font-semibold tracking-tight">Tarefas Críticas</h2>
                         <p className="text-[11px] text-muted-foreground font-bold">{topCritical.length} tarefas urgente / alta</p>
                     </CardHeader>
@@ -267,7 +266,7 @@ export function ManagementDashboard() {
                         {topCritical.length === 0 && (
                             <div className="flex flex-col items-center py-8 gap-2">
                                 <CheckCircle2 className="size-8 text-emerald-700 dark:text-emerald-400" />
-                                <p className="text-xs font-bold uppercase tracking-[0.1em] text-muted-foreground">Tudo sob controle</p>
+                                <p className="text-xs font-bold uppercase tracking-[0.04em] text-muted-foreground">Tudo sob controle</p>
                             </div>
                         )}
                         {topCritical.map(task => {
@@ -280,7 +279,7 @@ export function ManagementDashboard() {
                                         <Badge variant="outline" className={cn("text-[11px] font-semibold h-5 px-2 border", prio.bg, prio.color)}>
                                             {prio.label}
                                         </Badge>
-                                        <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em] truncate">
+                                        <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em] truncate">
                                             {proj?.name ?? "—"}
                                         </span>
                                     </div>
@@ -335,17 +334,17 @@ export function ManagementDashboard() {
                 <Card className="border-border/50 bg-card/30">
                     <CardHeader className="px-5 pt-5 pb-3 space-y-0 flex flex-row items-center justify-between">
                         <div>
-                            <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-emerald-700 dark:text-emerald-400">Tempo Real</p>
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-emerald-700 dark:text-emerald-400">Tempo Real</p>
                             <h2 className="text-sm font-semibold tracking-tight">Time em Ação</h2>
                         </div>
                         <div className="flex items-center gap-1.5">
                             <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                            <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-[0.1em]">{teamStatus.length} ativos</span>
+                            <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-[0.04em]">{teamStatus.length} ativos</span>
                         </div>
                     </CardHeader>
                     <CardContent className="px-5 pb-5 space-y-2">
                         {teamStatus.length === 0 && (
-                            <p className="text-xs text-muted-foreground text-center py-6 font-bold uppercase tracking-[0.1em]">Nenhum membro ativo</p>
+                            <p className="text-xs text-muted-foreground text-center py-6 font-bold uppercase tracking-[0.04em]">Nenhum membro ativo</p>
                         )}
                         {teamStatus.map(member => {
                             const elapsed = formatDistanceToNow(new Date(member.startedAt), { locale: ptBR, addSuffix: false });
@@ -361,7 +360,7 @@ export function ManagementDashboard() {
                                     <div className="min-w-0 flex-1">
                                         <p className="text-xs font-semibold tracking-tight truncate">{member.userName}</p>
                                         <p className="text-[11px] text-muted-foreground font-bold truncate">{member.taskTitle}</p>
-                                        <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.1em]">{member.projectName} · {elapsed}</p>
+                                        <p className="text-[11px] text-muted-foreground font-bold uppercase tracking-[0.04em]">{member.projectName} · {elapsed}</p>
                                     </div>
                                     <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 transition-opacity shrink-0">
                                         <button
@@ -381,7 +380,7 @@ export function ManagementDashboard() {
                 {/* ── Quick Post to Mural ── */}
                 <Card className="border-border/50 bg-card/30">
                     <CardHeader className="px-5 pt-5 pb-3 space-y-0">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">Comunicação Rápida</p>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-primary">Comunicação Rápida</p>
                         <h2 className="text-sm font-semibold tracking-tight">Publicar no Mural</h2>
                     </CardHeader>
                     <CardContent className="px-5 pb-5 space-y-3">
@@ -414,7 +413,7 @@ export function ManagementDashboard() {
                                         initial={{ opacity: 0, scale: 0.9 }}
                                         animate={{ opacity: 1, scale: 1 }}
                                         exit={{ opacity: 0 }}
-                                        className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 text-[11px] font-semibold uppercase tracking-[0.1em]"
+                                        className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 text-[11px] font-semibold uppercase tracking-[0.04em]"
                                     >
                                         <CheckCircle2 className="size-4" />
                                         Publicado!
@@ -435,7 +434,7 @@ export function ManagementDashboard() {
 
                         {/* Quick shortcuts */}
                         <div className="pt-2 border-t border-border/40 flex items-center gap-2 flex-wrap">
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">Ações rápidas:</span>
+                            <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">Ações rápidas:</span>
                             <button
                                 onClick={() => openMessaging()}
                                 className="flex items-center gap-1.5 h-8 px-3 rounded-lg bg-muted/40 text-[11px] font-semibold text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"

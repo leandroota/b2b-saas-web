@@ -30,7 +30,7 @@ export const TaskCardView = forwardRef<HTMLDivElement, TaskCardViewProps>(functi
             className={cn(
                 "group relative select-none rounded-xl border bg-card p-3.5 text-left shadow-sm outline-none transition-shadow",
                 "cursor-grab hover:border-primary/30 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                overlay && "cursor-grabbing rotate-[2deg] scale-[1.03] border-primary/50 shadow-2xl shadow-primary/20",
+                overlay && "cursor-grabbing rotate-[2deg] scale-[1.03] border-primary/50 shadow-sm",
                 placeholder && "border-2 border-dashed border-primary/50 bg-primary/5 shadow-none",
                 className,
             )}
@@ -38,7 +38,7 @@ export const TaskCardView = forwardRef<HTMLDivElement, TaskCardViewProps>(functi
         >
             <div className={cn("space-y-3", placeholder && "invisible")}>
                 <div className="space-y-1">
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">{task.id}</span>
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">{task.id}</span>
                     <h4 className="line-clamp-3 whitespace-normal text-sm font-medium leading-snug text-foreground">{task.title}</h4>
                 </div>
                 <div className="flex items-center justify-between gap-2">

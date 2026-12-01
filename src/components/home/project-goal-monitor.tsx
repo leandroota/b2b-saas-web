@@ -21,7 +21,7 @@ export function ProjectGoalMonitor() {
             <div className="flex items-center justify-between px-2">
                 <div className="flex items-center gap-2">
                     <Target className="size-4 text-primary" />
-                    <h3 className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground">Monitor de Metas</h3>
+                    <h3 className="text-[11px] font-semibold text-muted-foreground">Monitor de Metas</h3>
                 </div>
                 <Badge variant="outline" className="text-[11px] font-semibold border-primary/20 text-primary h-5">
                     {visibleProjects.length} PROJETOS
@@ -76,12 +76,12 @@ export function ProjectGoalMonitor() {
                                         transition={{ duration: 1, ease: "easeOut" }}
                                         className={cn(
                                             "h-full rounded-full transition-all duration-1000",
-                                            isDelayed ? "bg-destructive" : isAhead ? "bg-emerald-500 shadow-[0_0_8px] shadow-emerald-500/20" : "bg-primary shadow-[0_0_8px] shadow-primary/20"
+                                            isDelayed ? "bg-destructive" : isAhead ? "bg-emerald-500 shadow-[0_0_8px] shadow-emerald-500/20" : "bg-primary shadow-[0_0_8px]"
                                         )}
                                     />
                                 </div>
 
-                                <div className="flex items-center justify-between text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
+                                <div className="flex items-center justify-between text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">
                                     <div className="flex items-center gap-1">
                                         <Clock className="size-2.5" />
                                         <span>ENTREGA EM 4D</span>

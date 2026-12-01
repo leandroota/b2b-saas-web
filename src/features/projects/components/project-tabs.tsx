@@ -75,7 +75,7 @@ export function ProjectTabs({ methodology, activeTab, onTabChange }: ProjectTabs
                     <TabsTrigger
                         key={tab.id}
                         value={tab.id}
-                        className="relative rounded-lg px-4 h-full data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm font-mono font-semibold text-[11px] tracking-[0.2em] transition-all hover:bg-background/50 hover:text-primary gap-2"
+                        className="relative rounded-lg px-4 h-full data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm font-mono font-semibold text-[11px] transition-all hover:bg-background/50 hover:text-primary gap-2"
                     >
                         <tab.icon className="size-3" />
                         {tab.label}

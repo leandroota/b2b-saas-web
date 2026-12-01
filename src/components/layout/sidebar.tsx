@@ -170,7 +170,7 @@ export function Sidebar() {
                                     className="min-w-0 flex-1 text-left"
                                 >
                                     <p className="text-xs font-semibold tracking-tight truncate leading-tight">{currentUser.name}</p>
-                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em] truncate">{currentUser.jobTitle}</p>
+                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em] truncate">{currentUser.jobTitle}</p>
                                 </motion.div>
                                 <ChevronRight className="size-3.5 text-muted-foreground shrink-0" />
                             </DropdownMenuTrigger>

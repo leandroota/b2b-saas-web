@@ -265,7 +265,7 @@ export function WikiView() {
                                     variant="default"
                                     size="sm"
                                     onClick={handleSave}
-                                    className="h-8 gap-2 text-xs font-bold bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20"
+                                    className="h-8 gap-2 text-xs font-bold bg-primary hover:bg-primary/90 shadow-sm"
                                 >
                                     <Save className="size-3.5" />
                                     Salvar
@@ -331,7 +331,7 @@ export function WikiView() {
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
                                         <div className="p-6 rounded-2xl border border-border bg-card/40 space-y-3 hover:border-primary/30 transition-colors group cursor-pointer shadow-sm">
                                             <div className="flex items-center justify-between">
-                                                <h4 className="text-xs font-bold uppercase tracking-[0.1em] text-primary">Tópicos Relacionados</h4>
+                                                <h4 className="text-xs font-bold uppercase tracking-[0.04em] text-primary">Tópicos Relacionados</h4>
                                                 <ChevronRight className="size-3 text-muted-foreground group-hover:translate-x-1 transition-transform" />
                                             </div>
                                             <ul className="space-y-2 text-sm text-muted-foreground font-mono">
@@ -345,7 +345,7 @@ export function WikiView() {
                                         </div>
                                         <div className="p-6 rounded-2xl border border-border bg-card/40 space-y-3 hover:border-secondary transition-colors group cursor-pointer shadow-sm">
                                             <div className="flex items-center justify-between">
-                                                <h4 className="text-xs font-bold uppercase tracking-[0.1em] text-muted-foreground group-hover:text-foreground transition-colors">Documentos Finais</h4>
+                                                <h4 className="text-xs font-bold uppercase tracking-[0.04em] text-muted-foreground group-hover:text-foreground transition-colors">Documentos Finais</h4>
                                                 <FileText className="size-3 text-muted-foreground group-hover:scale-110 transition-transform" />
                                             </div>
                                             <ul className="space-y-2 text-sm text-muted-foreground font-mono">

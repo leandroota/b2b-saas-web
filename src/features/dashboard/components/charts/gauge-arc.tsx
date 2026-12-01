@@ -99,7 +99,7 @@ export function GaugeArc({ value, expected, label, className }: GaugeArcProps) {
                 <p className="text-[4.25rem]">
                     <CountUp value={value} active={active} reduced={reduced} suffix="%" className={HERO_NUMBER} suffixClassName={HERO_UNIT} />
                 </p>
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-foreground/70">{label}</p>
+                <p className="text-[11px] font-bold uppercase text-foreground/70">{label}</p>
             </div>
         </div>
     );

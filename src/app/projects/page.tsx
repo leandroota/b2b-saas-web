@@ -66,18 +66,17 @@ export default function ProjectsPage() {
             <header className="shrink-0 border-b border-border/50 bg-card/30 backdrop-blur-md px-8 py-5 z-20">
                 <div className="flex items-center justify-between gap-4">
                     <div>
-                        <p className="text-[11px] font-semibold font-mono tracking-[0.2em] text-primary mb-0.5">Workspace Directory</p>
-                        <h1 className="text-2xl font-semibold font-mono tracking-tighter text-foreground">Projetos</h1>
+                        <h1 className="text-[34px] font-bold leading-tight tracking-tight text-foreground">Projetos</h1>
                     </div>
 
                     <div className="flex items-center gap-3">
                         {isAdmin && (
                             <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/5 border border-amber-500/10">
                                 <Star className="size-3.5 text-amber-800 dark:text-amber-400 animate-pulse" />
-                                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-amber-800 dark:text-amber-400">Admin</span>
+                                <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-amber-800 dark:text-amber-400">Admin</span>
                             </div>
                         )}
-                        <Button className="gap-2 font-mono font-bold text-[11px] h-9 px-5 rounded-xl shadow-lg shadow-primary/20">
+                        <Button className="gap-2 font-mono font-bold text-[11px] h-9 px-5 rounded-xl shadow-sm">
                             <Plus className="size-4" />
                             Novo Projeto
                         </Button>
@@ -179,7 +178,7 @@ export default function ProjectsPage() {
                 </div>
 
                 {/* Results count */}
-                <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+                <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">
                     {filtered.length} {filtered.length === 1 ? "projeto" : "projetos"} encontrado{filtered.length === 1 ? "" : "s"}
                     {search && <span> para "<span className="text-primary">{search}</span>"</span>}
                 </p>
@@ -201,7 +200,7 @@ export default function ProjectsPage() {
                             const isClosed = project.completionRate >= 100;
                             return (
                                 <Link key={project.id} href={`/projects/${project.id}`} className="block group">
-                                    <div className="rounded-2xl border border-border bg-card/40 p-6 space-y-4 hover:bg-card hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 relative overflow-hidden">
+                                    <div className="rounded-2xl border border-border bg-card/40 p-6 space-y-4 hover:bg-card hover:shadow-xl hover: transition-all duration-300 relative overflow-hidden">
                                         <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:scale-110 transition-transform duration-500">
                                             <FolderKanban className="size-32" />
                                         </div>
@@ -222,7 +221,7 @@ export default function ProjectsPage() {
                                                             {health.label}
                                                         </span>
                                                         {project.methodology && (
-                                                            <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">{project.methodology}</span>
+                                                            <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">{project.methodology}</span>
                                                         )}
                                                     </div>
                                                 </div>
@@ -235,7 +234,7 @@ export default function ProjectsPage() {
                                         {/* Progress bar */}
                                         <div className="space-y-1.5 relative z-10">
                                             <div className="flex justify-between items-center">
-                                                <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Conclusão</span>
+                                                <span className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Conclusão</span>
                                                 <span className="text-xs font-semibold font-mono text-primary">{project.completionRate}%</span>
                                             </div>
                                             <div className="h-1.5 w-full bg-muted/50 rounded-full overflow-hidden">
@@ -260,7 +259,7 @@ export default function ProjectsPage() {
                                                     </div>
                                                 )}
                                             </div>
-                                            <div className="flex items-center gap-2 text-primary font-mono text-[11px] font-bold uppercase tracking-[0.1em] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300">
+                                            <div className="flex items-center gap-2 text-primary font-mono text-[11px] font-bold uppercase tracking-[0.04em] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300">
                                                 Abrir
                                                 <ArrowRight className="size-3" />
                                             </div>
@@ -276,7 +275,7 @@ export default function ProjectsPage() {
                         {/* Table header */}
                         <div className="grid grid-cols-[2fr_1fr_1fr_1fr_120px_80px] gap-4 px-5 py-3 border-b border-border/50 bg-muted/20">
                             {["Projeto", "Status", "Saúde", "Método", "Progresso", ""].map((h) => (
-                                <span key={h} className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">{h}</span>
+                                <span key={h} className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">{h}</span>
                             ))}
                         </div>
                         {filtered.map((project, idx) => {
@@ -308,7 +307,7 @@ export default function ProjectsPage() {
                                     </span>
 
                                     {/* Methodology */}
-                                    <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                                    <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">
                                         {project.methodology ?? "—"}
                                     </span>
 
@@ -325,7 +324,7 @@ export default function ProjectsPage() {
 
                                     {/* Action */}
                                     <div className="flex items-center justify-end">
-                                        <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 flex items-center gap-1 transition-opacity">
+                                        <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-primary opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 flex items-center gap-1 transition-opacity">
                                             Abrir <ArrowRight className="size-3" />
                                         </span>
                                     </div>

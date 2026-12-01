@@ -52,39 +52,33 @@ export function Header() {
         return (
             <Link
                 href={item.href}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
-                    "flex flex-col items-center gap-0.5 px-1.5 sm:px-4 py-2 rounded-xl transition-all relative",
+                    "flex h-8 items-center gap-2 rounded-full px-2.5 sm:px-4 text-[13px] font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary",
                     isActive
-                        ? "text-primary"
-                        : "text-muted-foreground hover:text-foreground hover:bg-muted/40"
+                        ? "bg-card text-foreground shadow-sm ring-1 ring-foreground/5"
+                        : "text-muted-foreground hover:text-foreground"
                 )}
             >
-                <item.icon className={cn("size-5 transition-all", isActive && "text-primary")} />
-                <span className={cn(
-                    "hidden sm:block text-[11px] font-semibold transition-all",
-                    isActive ? "text-primary" : "text-muted-foreground"
-                )}>
-                    {item.label}
-                </span>
-                {isActive && (
-                    <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-6 h-0.5 bg-primary rounded-t-full" />
-                )}
+                <item.icon className={cn("size-[18px] shrink-0", isActive && "text-primary")} />
+                <span className="hidden sm:inline">{item.label}</span>
+                <span className="sr-only sm:hidden">{item.label}</span>
             </Link>
         );
     };
 
     return (
-        <header className="h-14 shrink-0 border-b border-border/60 bg-background/80 backdrop-blur-xl sticky top-0 z-40 flex items-center px-4 sm:px-6 gap-4">
+        <header className="h-14 shrink-0 border-b border-border/50 bg-background/70 backdrop-blur-2xl sticky top-0 z-40 flex items-center px-3 sm:px-6 gap-1.5 sm:gap-4">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 shrink-0 mr-2">
-                <div className="size-8 rounded-xl bg-primary/20 flex items-center justify-center text-primary text-xs font-semibold shadow-inner shadow-primary/10">
+                <div className="size-8 rounded-[10px] bg-primary flex items-center justify-center text-primary-foreground text-xs font-semibold">
                     Fl
                 </div>
                 <span className="font-mono font-semibold text-sm tracking-tighter hidden sm:block">Flyproj</span>
             </Link>
 
             {/* Center Nav */}
-            <nav className="flex-1 flex items-center justify-center gap-0.5">
+            <nav className="flex-1 flex items-center justify-center"><div className="flex items-center gap-0.5 rounded-full bg-muted/80 p-1">
                 {navItems.map((item) =>
                     item.role ? (
                         <PermissionGuard key={item.href} role={item.role}>
@@ -94,7 +88,7 @@ export function Header() {
                         <NavItem key={item.href} item={item} />
                     )
                 )}
-            </nav>
+            </div></nav>
 
             {/* Right Actions */}
             <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">

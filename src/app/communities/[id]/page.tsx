@@ -272,7 +272,7 @@ export default function CommunityDetailPage() {
                             </div>
                             <div className="pb-1">
                                 <div className="flex items-center gap-2 mb-1">
-                                    <span className="text-[11px] font-semibold tracking-[0.2em] text-white/50">
+                                    <span className="text-[11px] font-semibold text-white/50">
                                         {community.category}
                                     </span>
                                     {community.isPrivate && (
@@ -421,7 +421,7 @@ export default function CommunityDetailPage() {
                                         {posts.length === 0 ? (
                                             <div className="flex flex-col items-center py-20 gap-3">
                                                 <span className="text-5xl">{community.emoji}</span>
-                                                <p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                                                <p className="text-xs font-semibold uppercase tracking-[0.04em] text-muted-foreground">
                                                     {isJoined ? "Seja o primeiro a postar!" : "Entre no grupo para ver e criar posts"}
                                                 </p>
                                             </div>
@@ -440,7 +440,7 @@ export default function CommunityDetailPage() {
                                                                     </Avatar>
                                                                     <div>
                                                                         <p className="text-[11px] font-semibold tracking-tight">{post.userName}</p>
-                                                                        <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
+                                                                        <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">
                                                                             {post.userRole} · {formatDistanceToNow(new Date(post.createdAt), { addSuffix: true, locale: ptBR })}
                                                                         </p>
                                                                     </div>
@@ -540,8 +540,8 @@ export default function CommunityDetailPage() {
                                             <Card className="border-border/40 bg-card/30">
                                                 <CardContent className="p-4">
                                                     <div className="flex items-center justify-between mb-3">
-                                                        <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">Próximos eventos</p>
-                                                        <button onClick={() => setTab("agenda")} className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground hover:text-primary transition-colors flex items-center gap-1">
+                                                        <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-primary">Próximos eventos</p>
+                                                        <button onClick={() => setTab("agenda")} className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground hover:text-primary transition-colors flex items-center gap-1">
                                                             Ver todos <ChevronRight className="size-2.5" />
                                                         </button>
                                                     </div>
@@ -559,7 +559,7 @@ export default function CommunityDetailPage() {
                                                                 </div>
                                                                 <div className="min-w-0">
                                                                     <p className="text-[11px] font-semibold tracking-tight line-clamp-1">{ev.title}</p>
-                                                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em] mt-0.5">
+                                                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em] mt-0.5">
                                                                         {format(ev.date, "dd/MM", { locale: ptBR })} · {ev.time}
                                                                     </p>
                                                                 </div>
@@ -575,7 +575,7 @@ export default function CommunityDetailPage() {
                                             <CardContent className="p-4">
                                                 <div className="flex items-center justify-between mb-3">
                                                     <p className="text-[11px] font-semibold">Membros</p>
-                                                    <button onClick={() => setTab("membros")} className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground hover:text-primary transition-colors flex items-center gap-1">
+                                                    <button onClick={() => setTab("membros")} className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground hover:text-primary transition-colors flex items-center gap-1">
                                                         Ver todos <ChevronRight className="size-2.5" />
                                                     </button>
                                                 </div>
@@ -591,10 +591,10 @@ export default function CommunityDetailPage() {
                                                             </div>
                                                             <div className="min-w-0 flex-1">
                                                                 <p className="text-[11px] font-semibold tracking-tight truncate">{m.name}</p>
-                                                                <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em] truncate">{m.role}</p>
+                                                                <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em] truncate">{m.role}</p>
                                                             </div>
                                                             {m.online && (
-                                                                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-emerald-700 dark:text-emerald-400">online</span>
+                                                                <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-emerald-700 dark:text-emerald-400">online</span>
                                                             )}
                                                         </div>
                                                     ))}
@@ -611,12 +611,12 @@ export default function CommunityDetailPage() {
                                     {allMedia.length === 0 ? (
                                         <div className="flex flex-col items-center py-24 gap-3">
                                             <ImageIcon className="size-12 text-muted-foreground/15" />
-                                            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">Nenhuma mídia compartilhada</p>
+                                            <p className="text-xs font-semibold uppercase tracking-[0.04em] text-muted-foreground">Nenhuma mídia compartilhada</p>
                                         </div>
                                     ) : (
                                         <>
                                             <div className="flex items-center justify-between mb-5">
-                                                <p className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground">
+                                                <p className="text-[11px] font-semibold text-muted-foreground">
                                                     {allMedia.length} arquivo{allMedia.length !== 1 ? "s" : ""} compartilhado{allMedia.length !== 1 ? "s" : ""}
                                                 </p>
                                             </div>
@@ -662,13 +662,13 @@ export default function CommunityDetailPage() {
 
                                     {/* Upcoming */}
                                     <div>
-                                        <p className="text-[11px] font-semibold tracking-[0.2em] text-primary mb-4">
+                                        <p className="text-[11px] font-semibold text-primary mb-4">
                                             Próximos eventos · {upcomingEvents.length}
                                         </p>
                                         {upcomingEvents.length === 0 ? (
                                             <div className="flex flex-col items-center py-12 gap-3 border border-dashed border-border/40 rounded-2xl">
                                                 <Calendar className="size-8 text-muted-foreground/15" />
-                                                <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">Nenhum evento agendado</p>
+                                                <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">Nenhum evento agendado</p>
                                                 {isJoined && (
                                                     <button className="flex items-center gap-2 h-8 px-4 rounded-xl border border-border/50 text-[11px] font-semibold text-muted-foreground hover:border-primary/30 hover:text-primary transition-all">
                                                         <Plus className="size-3.5" />
@@ -698,7 +698,7 @@ export default function CommunityDetailPage() {
                                     {/* Past */}
                                     {pastEvents.length > 0 && (
                                         <div>
-                                            <p className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground mb-4">
+                                            <p className="text-[11px] font-semibold text-muted-foreground mb-4">
                                                 Eventos anteriores · {pastEvents.length}
                                             </p>
                                             <div className="space-y-3">
@@ -716,10 +716,10 @@ export default function CommunityDetailPage() {
                                 <div>
                                     <div className="flex items-center justify-between mb-5">
                                         <div>
-                                            <p className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground">
+                                            <p className="text-[11px] font-semibold text-muted-foreground">
                                                 {community.memberCount} membros
                                             </p>
-                                            <p className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-[0.1em] mt-0.5">
+                                            <p className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-[0.04em] mt-0.5">
                                                 {members.filter(m => m.online).length} online agora
                                             </p>
                                         </div>
@@ -741,7 +741,7 @@ export default function CommunityDetailPage() {
                                                 </div>
                                                 <div className="text-center">
                                                     <p className="text-[11px] font-semibold tracking-tight leading-tight">{m.name}</p>
-                                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em] mt-0.5 leading-tight">{m.role}</p>
+                                                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em] mt-0.5 leading-tight">{m.role}</p>
                                                 </div>
                                                 {m.online && (
                                                     <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
@@ -807,7 +807,7 @@ function EventCard({
         )}>
             {/* Date block */}
             <div className="shrink-0 w-12 flex flex-col items-center justify-center text-center">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">
                     {format(event.date, "MMM", { locale: ptBR })}
                 </span>
                 <span className="text-2xl font-semibold font-mono leading-none">
@@ -859,16 +859,16 @@ function EventCard({
                 </p>
 
                 <div className="flex items-center gap-3 flex-wrap">
-                    <span className="flex items-center gap-1 text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
+                    <span className="flex items-center gap-1 text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">
                         <Clock className="size-3" />
                         {event.time} · {event.duration}
                     </span>
-                    <span className="flex items-center gap-1 text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
+                    <span className="flex items-center gap-1 text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">
                         <Users className="size-3" />
                         {event.rsvpCount} confirmados
                     </span>
                     {event.location && (
-                        <span className="flex items-center gap-1 text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
+                        <span className="flex items-center gap-1 text-[11px] font-bold text-muted-foreground uppercase tracking-[0.04em]">
                             <MapPin className="size-3" />
                             {event.location}
                         </span>
@@ -879,7 +879,7 @@ function EventCard({
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={e => e.stopPropagation()}
-                            className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-primary hover:text-primary transition-colors"
+                            className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.04em] text-primary hover:text-primary transition-colors"
                         >
                             <Monitor className="size-3" />
                             Acessar link

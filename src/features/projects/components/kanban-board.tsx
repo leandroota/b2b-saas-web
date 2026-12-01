@@ -223,7 +223,7 @@ export function KanbanBoard({ projectId }: { projectId: string }) {
         <div className="flex h-full flex-col overflow-hidden">
             <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2 px-4 pb-3 sm:px-8" role="group" aria-label="Filtros do quadro">
                 <div className="flex items-center gap-1.5" role="group" aria-label="Filtrar por pessoa">
-                    <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Pessoa</span>
+                    <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Pessoa</span>
                     {PEOPLE.map((p) => {
                         const on = people.includes(p.id);
                         return (
@@ -245,7 +245,7 @@ export function KanbanBoard({ projectId }: { projectId: string }) {
                     })}
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por prioridade">
-                    <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">Prioridade</span>
+                    <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Prioridade</span>
                     {PRIORITIES.map((p) => {
                         const on = priorities.includes(p.id);
                         return (

@@ -10,10 +10,10 @@
 ## 2. Padrão de Arquitetura Visual (Frontend Design)
 - **NUNCA crie interfaces que pareçam um "Painel Admin Genérico"**.
 - Sempre aplique a mentalidade Premium B2B:
-  - Adote as fontes do projeto (`Space Grotesk` para Display/Títulos e `DM Sans` para leitura longa/parágrafos).
-  - O estilo Base do projeto é **Dark Mode**, com contrastes profundos e impactantes.
+  - Use a fonte do sistema da Apple (SF Pro nos dispositivos Apple; `Inter` como reserva nos demais) para títulos e texto.
+  - O projeto segue as Human Interface Guidelines da Apple: claro e escuro, acento único (azul do sistema), cartões arredondados e muito respiro.
   - O espaçamento (*whitespace*) deve ser intencional. Não encha a tela sem respiro.
-- **Evite o botão azul padrão**. Busque cores com atitude e personalizadas para B2B high-end.
+- **Cor:** Use um acento único (azul do sistema) e cores semânticas só para status (verde, âmbar, vermelho).
 
 ## 3. Padrão Arquitetural (Feature-Sliced Design)
 Siga o padrão FSD rigorosamente. Nunca coloque lógicas de negócio ou regras específicas de módulos isolados em arquivos globais.

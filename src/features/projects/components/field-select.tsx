@@ -16,7 +16,7 @@ interface FieldSelectProps {
 export function FieldSelect({ id, label, value, onChange, options, className }: FieldSelectProps) {
     return (
         <div className={cn("space-y-1.5", className)}>
-            <label htmlFor={id} className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted-foreground">
+            <label htmlFor={id} className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">
                 {label}
             </label>
             <div className="relative">

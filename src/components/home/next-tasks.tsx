@@ -40,9 +40,9 @@ export function NextTasks() {
             <div className="flex items-center justify-between px-2">
                 <div className="flex items-center gap-2">
                     <div className="size-2 rounded-full bg-primary animate-pulse" />
-                    <h3 className="text-[11px] font-semibold tracking-[0.2em] text-muted-foreground">Foco Imediato</h3>
+                    <h3 className="text-[11px] font-semibold text-muted-foreground">Foco Imediato</h3>
                 </div>
-                <Button variant="link" size="sm" className="h-auto p-0 text-[11px] font-bold uppercase tracking-[0.1em] text-primary hover:no-underline">
+                <Button variant="link" size="sm" className="h-auto p-0 text-[11px] font-bold uppercase tracking-[0.04em] text-primary hover:no-underline">
                     Ver Tudo
                     <ChevronRight className="size-3 ml-1" />
                 </Button>
@@ -63,7 +63,7 @@ export function NextTasks() {
                             className={cn(
                                 "group relative p-5 rounded-2xl border transition-all duration-500 overflow-hidden cursor-pointer",
                                 isUrgent
-                                    ? "bg-primary/5 border-primary/20 shadow-lg shadow-primary/5 hover:scale-[1.02] active:scale-[0.98]"
+                                    ? "bg-primary/5 border-primary/20 shadow-sm hover:scale-[1.02] active:scale-[0.98]"
                                     : "bg-card/30 border-border/50 hover:border-primary/30 hover:bg-card/50 hover:scale-[1.02]"
                             )}
                         >

@@ -102,7 +102,7 @@ export function CommunityCard({ community, isJoined, onJoin, onLeave }: Communit
                         <Button
                             size="sm"
                             onClick={e => { e.preventDefault(); onJoin(community.id); }}
-                            className="h-7 px-3 text-[11px] font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm shadow-primary/20 active:scale-95 transition-all"
+                            className="h-7 px-3 text-[11px] font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm active:scale-95 transition-all"
                         >
                             Participar
                         </Button>
