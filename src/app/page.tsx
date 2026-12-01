@@ -318,7 +318,7 @@ export default function Home() {
                             <Widget title="Foco Imediato" icon={Zap} action={{ label: "Ver tudo", href: "/tasks" }} delay={0.05}>
                                 {urgentTasks.length === 0 ? (
                                     <div className="flex items-center gap-3 py-2 text-muted-foreground">
-                                        <CheckCircle2 className="size-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+                                        <CheckCircle2 className="size-4 text-emerald-800 dark:text-emerald-400 shrink-0" />
                                         <p className="text-xs font-bold">Tudo em dia!</p>
                                     </div>
                                 ) : (
@@ -362,8 +362,8 @@ export default function Home() {
                                         <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-muted-foreground">Ativos</p>
                                     </div>
                                     <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-center space-y-1">
-                                        <p className="text-xl font-semibold font-mono text-emerald-700 dark:text-emerald-400 leading-none">{onTime}</p>
-                                        <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-emerald-700 dark:text-emerald-400">Prazo</p>
+                                        <p className="text-xl font-semibold font-mono text-emerald-800 dark:text-emerald-400 leading-none">{onTime}</p>
+                                        <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-emerald-800 dark:text-emerald-400">Prazo</p>
                                     </div>
                                     <div className="p-2.5 rounded-xl bg-destructive/5 border border-destructive/20 text-center space-y-1">
                                         <p className="text-xl font-semibold font-mono text-red-700 dark:text-red-400 leading-none">{delayed}</p>

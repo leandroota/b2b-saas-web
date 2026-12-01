@@ -53,7 +53,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         exit={{ y: 20, opacity: 0, scale: 0.95 }}
                         transition={{ type: "spring", damping: 28, stiffness: 260 }}
                         className={cn(
-                            "fixed bottom-[5.5rem] right-6 h-[560px] w-[400px] z-50",
+                            "fixed bottom-[5.5rem] right-4 sm:right-6 h-[560px] max-h-[calc(100dvh-7rem)] w-[calc(100vw-2rem)] sm:w-[400px] z-50",
                             "bg-background border border-border shadow-[0_32px_64px_-16px_rgba(0,0,0,0.5)]",
                             "rounded-[2rem] overflow-hidden flex flex-col",
                             "cursor-default active:cursor-grabbing"
