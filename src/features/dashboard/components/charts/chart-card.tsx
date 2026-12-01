@@ -22,7 +22,7 @@ export function ChartCard({ eyebrow, title, children, className, action }: Chart
             <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                     <p className="text-[11px] font-bold uppercase text-primary">{eyebrow}</p>
-                    <h2 className="mt-1 text-lg font-bold font-mono tracking-tight text-foreground">{title}</h2>
+                    <h3 className="mt-1 text-lg font-bold font-mono tracking-tight text-foreground">{title}</h3>
                 </div>
                 {action}
             </div>
