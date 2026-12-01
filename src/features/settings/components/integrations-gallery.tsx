@@ -97,7 +97,7 @@ export function IntegrationsGallery() {
                                 <div className="space-y-1">
                                     <div className="flex items-center gap-2">
                                         <CardTitle className="text-base font-bold">{item.name}</CardTitle>
-                                        <Badge variant="outline" className="text-[11px] font-mono py-0 h-4 border-muted-foreground/20 text-muted-foreground">
+                                        <Badge variant="secondary" className="px-2 text-[11px] font-medium text-muted-foreground">
                                             {item.category}
                                         </Badge>
                                     </div>
@@ -108,16 +108,16 @@ export function IntegrationsGallery() {
                             </div>
                             <div className="flex flex-col items-end gap-2">
                                 {item.status === "connected" ? (
-                                    <Badge className="bg-emerald-500 text-white border-0 text-[11px] font-bold px-2">
+                                    <Badge className="border-0 bg-emerald-500/15 px-2.5 text-[11px] font-semibold text-emerald-800 dark:text-emerald-400">
                                         Conectado
                                     </Badge>
                                 ) : item.status === "pending" ? (
-                                    <Badge className="bg-amber-500 text-white border-0 text-[11px] font-bold px-2 animate-pulse">
-                                        Configuração Pendente
+                                    <Badge className="border-0 bg-amber-500/15 px-2.5 text-[11px] font-semibold text-amber-800 dark:text-amber-400">
+                                        Configuração pendente
                                     </Badge>
                                 ) : (
-                                    <Badge variant="secondary" className="text-[11px] font-bold px-2">
-                                        Não Conectado
+                                    <Badge variant="secondary" className="px-2.5 text-[11px] font-semibold">
+                                        Não conectado
                                     </Badge>
                                 )}
                             </div>
