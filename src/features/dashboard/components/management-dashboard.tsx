@@ -17,6 +17,7 @@ import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { motion, AnimatePresence } from "framer-motion";
 import { ExecutiveCharts } from "./executive-charts";
+import { HERO_NUMBER } from "./charts/chart-utils";
 
 const healthConfig = {
     "on-time": { label: "No Prazo",   color: "text-emerald-500", bg: "bg-emerald-500/10 border-emerald-500/20" },
@@ -141,15 +142,17 @@ export function ManagementDashboard() {
                         alert: false,
                     },
                 ].map((kpi) => (
-                    <Card key={kpi.label} className={cn("border relative overflow-hidden", kpi.bg)}>
-                        <CardContent className="p-4">
-                            <div className="flex items-start justify-between mb-3">
-                                <kpi.icon className={cn("size-5", kpi.accent)} />
-                                {kpi.alert && <span className="size-2 rounded-full bg-red-500 animate-pulse" />}
+                    <Card key={kpi.label} className={cn("relative overflow-hidden rounded-[28px] border p-0 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.25)] backdrop-blur-xl", kpi.bg)}>
+                        <CardContent className="flex min-h-[210px] flex-col p-6">
+                            <div className="flex items-start justify-between">
+                                <span className={cn("flex size-10 items-center justify-center rounded-2xl bg-current/10", kpi.accent)}>
+                                    <kpi.icon className="size-5" />
+                                </span>
+                                {kpi.alert && <span className="size-2.5 rounded-full bg-red-500 animate-pulse" />}
                             </div>
-                            <p className="text-3xl font-black font-mono tracking-tighter">{kpi.value}</p>
-                            <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mt-0.5">{kpi.label}</p>
-                            <p className="text-[10px] text-muted-foreground/50 font-bold mt-0.5">{kpi.sub}</p>
+                            <p className={cn(HERO_NUMBER, "mt-auto pt-6 text-[5rem] xl:text-[6.5rem]")}>{kpi.value}</p>
+                            <p className="mt-2 text-xs font-bold uppercase tracking-[0.14em] text-foreground">{kpi.label}</p>
+                            <p className="mt-0.5 text-xs font-medium text-foreground/70">{kpi.sub}</p>
                         </CardContent>
                     </Card>
                 ))}
