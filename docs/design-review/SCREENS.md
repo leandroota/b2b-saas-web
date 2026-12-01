@@ -21,7 +21,7 @@ Status: **Pendente** · **Em revisão** · **Feita**. Prioridade: P0 (uso diári
 | 10 | Criar tarefa (painel lateral) | sheet | Feita |
 | 11 | Tarefas: Meu feed (perfil e capa) | `/tasks?tab=feed` | Pendente |
 | 12 | Grupos: lista | `/communities` | Feita |
-| 13 | Grupo: detalhe | `/communities/[id]` | Pendente |
+| 13 | Grupo: detalhe | `/communities/[id]` | Feita |
 | 14 | Mensagens (gaveta de chat) | drawer | Pendente |
 | 15 | Notificações (painel do sino) | dropdown | Pendente |
 
@@ -44,3 +44,4 @@ Status: **Pendente** · **Em revisão** · **Feita**. Prioridade: P0 (uso diári
 - **12. Grupos: lista:** o quadro de estatísticas (6 / 2 / 209 em caixa alta) virou uma linha de apoio no título; seções "Seus grupos" e "Descobrir" com título de 22 px (eram 12 px); categorias em cápsula segmentada em vez de nove botões com borda; cartão com nome 17 px, categoria e membros em uma linha e ação única (Participar ou Sair), sem as hashtags e a pílula de categoria; estado de participação com ícone e texto, não só cor.
 - **9. Detalhe da tarefa:** título virou campo grande e discreto (20 px, quebra em linhas, sem moldura); as quatro propriedades (status, prioridade, responsável, tag) ficaram juntas numa lista agrupada com rótulo à esquerda e valor à direita, antes da descrição; rótulos em caixa alta viraram texto normal; checklist com caixas de 20 px e contagem "1 de 2"; a sheet ocupava 75% da largura no celular (o `w-3/4` do componente vencia o `w-full`) e agora usa a largura toda, também na sheet de criar tarefa. A exclusão já pedia confirmação e foi mantida.
 - **10. Criar tarefa:** a sheet repete o desenho do detalhe da tarefa (mesma lista agrupada de propriedades, mesmos rótulos, "Status" em vez de "Coluna"); título do formulário em 22 px sem fonte monoespaçada; rótulos em texto normal; campo de título maior (48 px) por ser o único obrigatório; erro com mensagem e borda em vermelho com contraste AA; cabeçalho e corpo alinhados (px-5, também na sheet de detalhe). Validação, criação e fechamento verificados.
+- **13. Grupo: detalhe:** título do grupo de 24 para 34 px (era menor que o emoji ao lado); abas em cápsula segmentada (eram sublinhado), igual aos outros módulos; compositor em cartão com campo preenchido; todo o texto em caixa alta restante da página (cargos, "online", datas, contadores) virou texto normal; links "Ver todos", "Acessar link" e "Grupos" com alvo mínimo de 32 px; hero reorganizado para o celular (antes cortava "24 membros" e espremia o título). O texto branco do hero sobre o degradê roxo não é medido pelo verificador de contraste (fundo em imagem), então foi conferido só visualmente.
