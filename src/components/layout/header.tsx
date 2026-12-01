@@ -123,7 +123,8 @@ export function Header() {
                         side="bottom"
                         align="end"
                         sideOffset={8}
-                        className="p-0 rounded-2xl border-border/50 bg-card/95 backdrop-blur-xl shadow-2xl overflow-hidden"
+                        alignOffset={-8}
+                        className="p-0 rounded-2xl border-border/50 bg-card/95 backdrop-blur-xl shadow-2xl w-[380px]"
                     >
                         <NotificationPanel />
                     </DropdownMenuContent>
