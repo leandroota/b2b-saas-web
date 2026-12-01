@@ -27,8 +27,7 @@ const SIZE = 200;
 const C = SIZE / 2;
 const STROKE = 22;
 const R = C - STROKE / 2 - 6;
-const GAP_DEG = 3; // vão visível entre segmentos
-const CAP_DEG = (STROKE / 2 / R) * (180 / Math.PI); // meia largura da ponta arredondada
+const GAP_DEG = 3; // vão visível entre segmentos (pontas retas)
 
 /** Donut com segmentos de pontas arredondadas, vãos pequenos e destaque por hover/foco. */
 export function DonutChart({
@@ -76,7 +75,7 @@ export function DonutChart({
             />
             {total > 0 &&
               segments.map((s, i) => {
-                const pad = single ? 0 : GAP_DEG / 2 + CAP_DEG;
+                const pad = single ? 0 : GAP_DEG / 2;
                 const from = s.from + pad;
                 const to = Math.max(s.to - pad, from + 0.01);
                 const dimmed = hovered !== null && hovered !== s.key;
@@ -84,7 +83,7 @@ export function DonutChart({
                   fill: "none" as const,
                   stroke: "currentColor",
                   strokeWidth: hovered === s.key ? STROKE + 4 : STROKE,
-                  strokeLinecap: "round" as const,
+                  strokeLinecap: "butt" as const,
                   pathLength: 1,
                   strokeDasharray: 1,
                   initial: { strokeDashoffset: 1, opacity: 0 },

@@ -103,7 +103,7 @@ export function ManagementDashboard() {
             </div>
 
             {/* ─── KPI row ─── */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                 {[
                     {
                         label: "Projetos Ativos",
@@ -143,16 +143,20 @@ export function ManagementDashboard() {
                     },
                 ].map((kpi) => (
                     <Card key={kpi.label} className={cn("relative overflow-hidden rounded-[28px] border p-0 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.25)] backdrop-blur-xl", kpi.bg)}>
-                        <CardContent className="flex min-h-[210px] flex-col p-6">
-                            <div className="flex items-start justify-between">
-                                <span className={cn("flex size-10 items-center justify-center rounded-2xl bg-current/10", kpi.accent)}>
-                                    <kpi.icon className="size-5" />
-                                </span>
-                                {kpi.alert && <span className="size-2.5 rounded-full bg-red-500 animate-pulse" />}
+                        <CardContent className="flex min-h-[170px] items-stretch justify-between gap-4 p-6">
+                            <div className="flex min-w-0 flex-col justify-between gap-6">
+                                <div className="flex items-center gap-2.5">
+                                    <span className={cn("flex size-10 items-center justify-center rounded-2xl bg-current/10", kpi.accent)}>
+                                        <kpi.icon className="size-5" />
+                                    </span>
+                                    {kpi.alert && <span className="size-2.5 rounded-full bg-red-500 animate-pulse" />}
+                                </div>
+                                <div>
+                                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-foreground">{kpi.label}</p>
+                                    <p className="mt-1 text-xs font-medium text-foreground/70">{kpi.sub}</p>
+                                </div>
                             </div>
-                            <p className={cn(HERO_NUMBER, "mt-auto pt-6 text-[5rem] xl:text-[6.5rem]")}>{kpi.value}</p>
-                            <p className="mt-2 text-xs font-bold uppercase tracking-[0.14em] text-foreground">{kpi.label}</p>
-                            <p className="mt-0.5 text-xs font-medium text-foreground/70">{kpi.sub}</p>
+                            <p className={cn(HERO_NUMBER, "self-center text-[4.5rem] xl:text-[5.5rem]")}>{kpi.value}</p>
                         </CardContent>
                     </Card>
                 ))}
