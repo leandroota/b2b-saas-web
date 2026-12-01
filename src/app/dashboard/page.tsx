@@ -1,16 +1,27 @@
+import Link from "next/link";
+import { Lock } from "lucide-react";
 import { ManagementDashboard } from "@/features/dashboard/components/management-dashboard";
 import { PermissionGuard } from "@/components/auth/permission-guard";
+import { Button } from "@/components/ui/button";
 
 export default function DashboardPage() {
     return (
         <div className="flex flex-col h-full bg-background/50 overflow-hidden relative">
             <PermissionGuard role="ADMIN" fallback={
-                <div className="flex-1 flex flex-col items-center justify-center text-center space-y-4 p-12">
-                    <div className="size-20 rounded-full bg-primary/5 border border-primary/10 flex items-center justify-center">
-                        <span className="text-4xl">🔐</span>
+                <div role="status" className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center">
+                    <div className="flex size-16 items-center justify-center rounded-full bg-muted">
+                        <Lock className="size-7 text-muted-foreground" aria-hidden />
                     </div>
-                    <h2 className="text-xl font-bold font-mono tracking-tight">Acesso Restrito</h2>
-                    <p className="text-muted-foreground max-w-md">O Dashboard Executivo está disponível apenas para administradores do workspace.</p>
+                    <h1 className="mt-2 text-[22px] font-bold leading-tight tracking-tight">Acesso restrito</h1>
+                    <p className="max-w-md text-[15px] text-muted-foreground">
+                        O Dashboard Executivo é exclusivo para administradores do workspace. Peça acesso a um administrador para ver os indicadores.
+                    </p>
+                    <Link href="/" className="mt-3">
+                        <Button className="px-6">Ir para a Home</Button>
+                    </Link>
+                    <p className="mt-2 max-w-sm text-xs text-muted-foreground">
+                        Nesta demonstração, você pode trocar de papel pelo menu do seu avatar, no canto superior direito.
+                    </p>
                 </div>
             }>
                 <ManagementDashboard />
